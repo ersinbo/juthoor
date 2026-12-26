@@ -209,7 +209,7 @@ function draw(delta = 0) {
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + credit(k) +
-    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click for details. Press 0–5 to rate.</small>' + (db
+    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + (!db.hide && v.b ? (k === 'h' ?
@@ -514,7 +514,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v2d2e3b2f4acb42'
+const CACHE = 'juthoor-v158c68fb762671'
 async function route() {
   clearPreview()
   let seq = ++token,
@@ -566,7 +566,41 @@ tip.role = 'tooltip'
 tip.hidden = true
 document.body.append(tip)
 let currentWord = null, keyboardWord = false, lookupLexicon
+const wordBar=document.createElement('aside')
+wordBar.id='word-bar'
+wordBar.hidden=true
+wordBar.setAttribute('aria-label','Selected word')
+wordBar.innerHTML='<button aria-label="Next word" title="Next word">←</button><div aria-live="polite"><bdi lang="ar"></bdi><div dir="auto"></div></div><button aria-label="Previous word" title="Previous word">→</button><button class="primary">Details</button>'
+document.body.append(wordBar)
+const [nextWord,previousWord,wordDetails]=wordBar.querySelectorAll('button')
+let pinned=false
+function pinWord(el){
+  previewWord(el,true,true)
+  const r=el.getBoundingClientRect()
+  if(r.bottom>wordBar.getBoundingClientRect().top-6||r.top<0)el.scrollIntoView({block:'center'})
+}
+function openWordDetails(){
+  if(!currentWord)return
+  const i=Number(currentWord.dataset.index),id=active.x.id,at=page,wasPinned=pinned
+  if(wasPinned)dlg.addEventListener('close',()=>{
+    if(location.hash.startsWith('#read/')&&active.x.id===id&&page===at&&!dlg.open){
+      const el=main.querySelector('.word[data-index="'+i+'"]')
+      if(el)pinWord(el)
+    }
+  },{once:true})
+  lookup(i)
+}
+wordDetails.onclick=openWordDetails
+nextWord.onclick=()=>moveWord('ArrowLeft')
+previousWord.onclick=()=>moveWord('ArrowRight')
+document.addEventListener('click',e=>{
+  if(pinned&&!wordBar.contains(e.target)&&!e.target.closest('.reading .word'))clearPreview()
+},true)
 function clearPreview(){
+  pinned=false
+  wordBar.hidden=true
+  document.body.classList.remove('hasWordBar')
+  currentWord?.removeAttribute('aria-pressed')
   currentWord?.removeAttribute('aria-describedby')
   currentWord = null
   keyboardWord = false
@@ -581,17 +615,28 @@ function placePreview(){
   const above=r.top-tip.offsetHeight-5
   tip.style.top=Math.max(4,above>=4?above:Math.min(innerHeight-tip.offsetHeight-4,r.bottom+5))+'px'
 }
-function previewWord(el,keyboard=false){
+function previewWord(el,keyboard=false,pin=false){
   if(!el?.isConnected || dlg.open)return
   if(currentWord!==el)clearPreview()
   currentWord=el
   keyboardWord=keyboard
-  el.setAttribute('aria-describedby',tip.id)
+  pinned=pin
+  if(pin){
+    el.setAttribute('aria-pressed','true')
+    el.removeAttribute('aria-describedby')
+    tip.hidden=true
+    wordBar.hidden=false
+    document.body.classList.add('hasWordBar')
+    wordBar.querySelector('bdi').textContent=words[Number(el.dataset.index)]
+    previousWord.disabled=Number(el.dataset.index)===0&&(db.continuous||page===0)
+    nextWord.disabled=Number(el.dataset.index)===words.length-1&&(db.continuous||page===active.pages.length-1)
+  }else el.setAttribute('aria-describedby',tip.id)
   const i=Number(el.dataset.index), w=words[i], a=infos[i]
   const card=db.cards[cardId(w,a)]
   const gloss=card?.m?.trim()||a?.gloss||a?.phrase
   const show=value=>{
     if(currentWord!==el || dlg.open)return
+    if(pinned){wordBar.querySelector('[dir=auto]').textContent=value;return}
     tip.textContent=value
     tip.hidden=false
     placePreview()
@@ -605,21 +650,21 @@ function previewWord(el,keyboard=false){
   }).catch(()=>show('Dictionary unavailable'))
 }
 main.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||dlg.open)return
+  if(pinned||e.pointerType==='touch'||dlg.open)return
   const el=e.target.closest('.reading .word')
   if(el && (el!==currentWord||keyboardWord))previewWord(el)
   else if(!el&&currentWord)clearPreview()
 })
 main.addEventListener('pointerout',e=>{
-  if(!keyboardWord && e.target===currentWord)clearPreview()
+  if(!pinned&&!keyboardWord && e.target===currentWord)clearPreview()
 })
 main.addEventListener('focusin',e=>{
-  if(e.target.matches('.reading .word:focus-visible'))previewWord(e.target,true)
+  if(!pinned&&e.target.matches('.reading .word:focus-visible'))previewWord(e.target,true)
 })
-main.addEventListener('focusout',e=>{if(keyboardWord&&currentWord===e.target)clearPreview()})
+main.addEventListener('focusout',e=>{if(!pinned&&keyboardWord&&currentWord===e.target)clearPreview()})
 window.addEventListener('scroll',placePreview,{passive:true})
 window.addEventListener('resize',placePreview)
-window.addEventListener('blur',clearPreview)
+window.addEventListener('blur',()=>{if(!pinned)clearPreview()})
 function adjacentLine(el,step){
   const r=el.getBoundingClientRect(), x=r.left+r.width/2
   let i=Number(el.dataset.index)+step,best=null,top,dist=Infinity
@@ -639,16 +684,21 @@ function adjacentLine(el,step){
 document.addEventListener('keydown',e=>{
   if(!location.hash.startsWith('#read/')||dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
      e.target.matches('input,textarea,select,[contenteditable]'))return
+  if(e.key==='Enter'&&currentWord&&!wordBar.contains(e.target)&&(e.target===document.body||e.target.matches('.word'))){e.preventDefault();openWordDetails();return}
   if(e.key==='Escape'){clearPreview();return}
   if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)||!$('.reading .word'))return
   e.preventDefault()
-  const step=['ArrowLeft','ArrowDown'].includes(e.key)?1:-1
+  moveWord(e.key)
+})
+function moveWord(key){
+  const keepPin=pinned
+  const step=['ArrowLeft','ArrowDown'].includes(key)?1:-1
   const wordAt=i=>main.querySelector('.word[data-index="'+i+'"]')
   const el=currentWord||$('.reading .word:focus')
   let next
   if(!el)next=wordAt(0)
   else{
-    next=e.key==='ArrowUp'||e.key==='ArrowDown'?adjacentLine(el,step):wordAt(Number(el.dataset.index)+step)
+    next=key==='ArrowUp'||key==='ArrowDown'?adjacentLine(el,step):wordAt(Number(el.dataset.index)+step)
     if(!next&&!db.continuous&&page+step>=0&&page+step<active.pages.length){
       draw(step)
       next=wordAt(step>0?0:words.length-1)
@@ -658,8 +708,8 @@ document.addEventListener('keydown',e=>{
   const box=next.getBoundingClientRect()
   if(box.top<65||box.bottom>innerHeight-90)next.scrollIntoView({block:'center'})
   next.focus({preventScroll:true})
-  previewWord(next,true)
-})
+  if(keepPin)pinWord(next);else previewWord(next,true)
+}
 
 window.onhashchange = route;
 route()

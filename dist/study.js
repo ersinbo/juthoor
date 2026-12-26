@@ -135,7 +135,7 @@ function renderArabic(part) {
     contexts.push(part.a.length <= 340 ? part.a : part.a.split(/[.؟!\n]/).find(t => t.includes(w))?.slice(0, 340))
     let c = db.cards[cardId(w, a)]
     return '<button class="word ' + (c ? 'saved level' + Number(c.rating) : '') + '" data-index="' + idx +
-      '" onclick="lookup(' + idx + ')">' +
+      '" onclick="pinWord(this)">' +
       (db.plain ? w.replace(/\p{M}/gu, '') : w) + '</button>'
   })
 }

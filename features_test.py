@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.goto(sys.argv[1]);click('Open reader →');p.wait_for_selector('.word');check()
   first=p.locator('.word').first
   first.hover();p.keyboard.press('2');p.wait_for_selector('.word.level2');assert len(state()['reviews'])==1
-  first.click();click('Qur’an examples & root connections');p.wait_for_selector('#examples summary')
+  first.click();click('Details');click('Qur’an examples & root connections');p.wait_for_selector('#examples summary')
   assert 'More root connections' in p.inner_text('#examples')
   p.locator('#examples summary').first.click();p.wait_for_selector('#examples mark');check()
   click('Close');click('Reading options');click('Hide diacritics');assert first.inner_text()=='كتب'
