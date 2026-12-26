@@ -1,0 +1,4 @@
+const name='juthoor-v1',assets=['./','index.html','app.js','style.css','garden.svg','manifest.webmanifest','icons/juthoor.svg','icons/juthoor-192.png','icons/juthoor-512.png','fonts/NotoNaskhArabic-Regular.ttf','samples.json','chapters.json','nawawi40.json','arabic.json','english-saheeh.json','root-index.json','lex.json','NOTICE.txt','ROOT-NOTICE.txt','dictionary-LICENSE.txt','fonts/LICENSE.txt']
+self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(assets)).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('juthoor-')&&k!==name).map(k=>caches.delete(k)))).then(()=>clients.claim()))
+self.onfetch=e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}
