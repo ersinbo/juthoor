@@ -121,7 +121,7 @@ function readerTools() {
   const pages = active.pages
   return '<details class="readingTools"><summary>Reading options'+infoButton('Reading options')+'</summary>' + readerPrefs() + actions(btn('Focus mode',
       'focusReader()'), btn(db.continuous ? 'Page mode' : 'Continuous reading', 'changeMode()'), btn('Export to Anki',
-      'anki(true)'), btn('Listen to page', 'speak(words.join(\' \'))'), btn('Stop audio',
+      'anki(true)'), btn('Listen to page', 'speakReading()'), btn('Stop audio',
       'stopRecording();window.speechSynthesis?.cancel()')) +
     '<label>Page <select class="pageSelect" onchange="jump(Number(this.value))">' + pages.map((ps, i) => '<option value="' +
       i + '" ' + (i === page ? 'selected' : '') + '>' + (i + 1) + (ps[0].n ? ' · verse ' + ps[0].n : '') + '</option>').join(
@@ -237,21 +237,20 @@ let filteredCards = [],
 
 function vocabulary() {
   const all = cards(),
-    roots = [...new Set(all.map(c => c.r).filter(Boolean))].sort()
+    groups=savedFamilies(), roots=[...groups.keys()].sort()
   if (!roots.includes(vocabState.root)) vocabState.root = ''
   main.innerHTML = row(title('Vocabulary'), go('Review ' + due().length, 'review', 'primary')) + actions(btn('Download CSV',
       'csv()'), btn('Export to Anki', 'anki(false)'), btn('Review history', 'historyPanel()')) +
     '<input type="search" dir="auto" aria-label="Search vocabulary" placeholder="Search words, lemmas, notes or meanings" id="query"><div class="actions"><select id="difficulty" aria-label="Level"><option value="all">All levels</option><option value="new">Unrated</option>' +
     levels.map((_, i) => '<option value="' + i + '">' + visibleLevel(i) + '</option>').join('') +
-    '</select><select id="family" aria-label="Root"><option value="">All roots</option>' + roots.map(r => '<option>' + esc(
-      r) + '</option>').join('') +
+    '</select><select id="family" aria-label="Root"><option value="">All roots</option>' + roots.map(r => '<option value="'+esc(r)+'">' + esc(r)+' ('+groups.get(r).length+')</option>').join('') +
     '</select><select aria-label="Sort" id="sort"><option value="lemma">By lemma</option><option value="due">Due first</option><option value="recent">Recently rated</option></select></div><div id="results"></div>'
   const recent = new Map(db.reviews.map(r => [r[0], r[2]]))
 
   function show() {
     const q = norm(vocabState.q.toLowerCase()),
       s = vocabState
-    filteredCards = all.filter(c => (s.level === 'all' || String(c.rating ?? 'new') === s.level) && (!s.root || c.r === s
+    filteredCards = all.filter(c => (s.level === 'all' || String(c.rating ?? 'new') === s.level) && (!s.root || rootKey(c.r) === s
       .root) && norm([c.w, c.lemma, c.m, c.r, c.note, c.pos].join(' ').toLowerCase()).includes(q))
     filteredCards.sort((a, b) => s.sort === 'due' ? a.due - b.due : s.sort === 'recent' ? (recent.get(b.id) || 0) - (recent
       .get(a.id) || 0) : String(a.lemma || a.w).localeCompare(b.lemma || b.w, 'ar'))
@@ -286,6 +285,7 @@ function cardContext(i) {
   const a = infos[i],
     part = a?.part
   return {
+    recording:a?.recording,
     example: contexts[i] || '',
     english: part?.b || '',
     source: active.x.en + (part?.n ? ' · ' + part.n : ''),
@@ -332,7 +332,7 @@ function anki(reader) {
       pool = [...map.values()]
     } else if ($('#scope').checked) {
       const s = vocabState
-      pool = pool.filter(c => (!s.root || c.r === s.root) && norm([c.w, c.lemma, c.m, c.r, c.note, c.pos].join(' ')
+      pool = pool.filter(c => (!s.root || rootKey(c.r) === s.root) && norm([c.w, c.lemma, c.m, c.r, c.note, c.pos].join(' ')
         .toLowerCase()).includes(norm(s.q.toLowerCase())))
     }
     pool = pool.filter(c => chosen.includes(c.rating))
@@ -523,7 +523,7 @@ const helpText = new Map(Object.entries({
   'Next word':'Move one word forward in Arabic reading order. Shortcut: Left arrow.',
   'Previous word':'Move one word back in Arabic reading order. Shortcut: Right arrow.',
   'Close word panel':'Clear the pinned selection and return to hover previews.',
-  'Listen':'Hear this Arabic word using your device’s speech voice.',
+  'Listen':'Hear a SILMA clip when available or your selected Arabic voice.',
   'Play audio':'Stream the recorded pronunciation from Quran.com. Requires internet.',
   'Play recording':'Stream the recorded pronunciation from Quran.com. Requires internet.',
   'Save word':'Keep this word in Vocabulary without changing its review level.',
@@ -540,7 +540,7 @@ const helpText = new Map(Object.entries({
   'Page mode':'Divide the reading into pages and resume at the current section.',
   'Hide diacritics':'Hide vowel marks while reading. The original Arabic text is preserved.',
   'Show diacritics':'Restore the original vowel marks in this reading.',
-  'Listen to page':'Read the displayed Arabic aloud using your device’s voice.',
+  'Listen to page':'Hear the current passage. Short readings use SILMA, Qur’an pages stream Alafasy recitation and other passages use your selected Arabic voice.',
   'Stop audio':'Stop the current recording or device speech.',
   'Export to Anki':'Choose the levels and examples to include in a flashcard import file.',
   'Download CSV':'Download all saved vocabulary as a spreadsheet-compatible file.',

@@ -186,6 +186,7 @@ async function reader(id, seq) {
 }
 
 function draw(delta = 0) {
+  stopRecording()
   clearPreview()
   scrolling?.disconnect();
   page += delta;
@@ -236,16 +237,81 @@ function resizeText(n) {
   save()
 }
 
-function speak(w) {
-  if (!window.speechSynthesis) return alert('Speech is unavailable on this device.');
-  let u = new SpeechSynthesisUtterance(w);
-  u.lang = 'ar';
-  u.onerror = e => {
-    if (!['interrupted', 'canceled'].includes(e.error)) alert(
-      'Arabic speech unavailable. Check your device’s Arabic voices.')
-  };
-  speechSynthesis.cancel();
+function speed(){
+  return [0.7,0.85,1,1.15].includes(db.speechRate)?db.speechRate:1
+}
+function deviceVoices(){
+  return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^ar([-_]|$)/i.test(v.lang))
+}
+function selectedVoice(){
+  const voices=deviceVoices()
+  return voices.find(v=>v.voiceURI===db.voiceURI)||voices.find(v=>/neural|premium|enhanced|natural/i.test(v.name))||
+    voices.find(v=>/^ar-SA/i.test(v.lang))||voices[0]
+}
+function voiceOptions(){
+  const select=$('#arabicVoice')
+  if(!select)return
+  const voices=deviceVoices()
+  select.replaceChildren(new Option('Automatic Arabic voice',''))
+  for(const v of voices)select.add(new Option(v.name+' · '+v.lang,v.voiceURI))
+  select.value=voices.some(v=>v.voiceURI===db.voiceURI)?db.voiceURI:''
+  select.onchange=()=>{db.voiceURI=select.value;save()}
+}
+function audioSettings(){
+  const box=document.createElement('section')
+  box.className='panel audio-settings'
+  box.innerHTML='<h2>Arabic audio</h2><p>Short readings use the desktop SILMA voice. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
+    '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
+    '<label>Device voice <select id="arabicVoice"></select></label>'+
+    actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
+    '<p class="muted"><a href="speech/NOTICE.txt">Speech credits</a></p>'
+  $('.panel').after(box)
+  $('#speechRate').value=String(speed())
+  $('#speechRate').onchange=e=>{db.speechRate=Number(e.target.value);save()}
+  voiceOptions()
+}
+window.speechSynthesis?.addEventListener('voiceschanged',voiceOptions)
+function speak(w,key=w,deviceOnly=false){
+  stopRecording()
+  const src=key&&Object.hasOwn(clips,key)&&clips[key]
+  if(!deviceOnly&&src){
+    const audio=new Audio(src)
+    player=audio
+    audio.playbackRate=speed()
+    audio.play().catch(()=>{if(player===audio)speak(w,null,true)})
+    return
+  }
+  if(!window.speechSynthesis)return alert('Speech is unavailable on this device.')
+  const voice=selectedVoice()
+  const u=new SpeechSynthesisUtterance(w)
+  if(voice)u.voice=voice
+  u.lang=voice?.lang||'ar-SA'
+  u.rate=speed()
+  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Arabic speech unavailable. Check your device’s Arabic voices.')}
   speechSynthesis.speak(u)
+}
+function speakReading(){
+  const x=active.x
+  const parts=db.continuous?active.pages.flat():active.pages[page]
+  if(x.id.startsWith('q')){
+    const num=n=>String(n).padStart(3,'0')
+    const chapter=Number(x.id.slice(1))+1
+    const queue=parts.map(p=>'https://verses.quran.com/Alafasy/mp3/'+num(chapter)+num(p.n)+'.mp3')
+    if(chapter!==1&&chapter!==9&&parts[0].n===1&&parts[0].a.startsWith('بِسْمِ'))queue.unshift('https://verses.quran.com/Alafasy/mp3/001001.mp3')
+    stopRecording()
+    const audio=new Audio()
+    player=audio
+    function next(){
+      if(player!==audio||!queue.length)return
+      audio.src=queue.shift()
+      audio.playbackRate=speed()
+      audio.play().catch(()=>{if(player===audio)msg('Recitation unavailable. Check your connection.')})
+    }
+    audio.onended=next
+    next()
+    return
+  }
+  speak(parts.map(p=>p.a).join('\n'),x.id.startsWith('s')?x.id:null)
 }
 dlg.addEventListener('close', stopRecording);
 function readings(w,a,lex){
@@ -301,7 +367,7 @@ async function lookup(i, existing) {
   window.playSelected = () => playWord(a.recording);
   window.say = () => {
     stopRecording();
-    speak(w)
+    speak(w,w,!!a?.recording)
   };
   window.choose = j => {
     [lemma, root.value, meaning.value] = options[j];
@@ -363,17 +429,45 @@ function review(show = false) {
     $('.panel .actions').id = 'answerLevels';
     $('.panel .actions').insertAdjacentHTML('beforebegin', '<p>' + esc(c.english) + '</p>')
   }
-  window.hear = () => speak(c.w);
+  window.hear = () => c.recording?playWord(c.recording):speak(c.w);
   window.rate = i => {
     schedule(c, i);
     save();
     review()
   }
 }
+function rootKey(root){
+  return (root||'').normalize('NFC').replace(/[\p{M}ـ\s·-]/gu,'')
+}
+function savedFamilies(){
+  const groups=new Map()
+  for(const card of cards()){
+    const root=rootKey(card.r)
+    if(!root)continue
+    if(!groups.has(root))groups.set(root,[])
+    groups.get(root).push(card)
+  }
+  return groups
+}
+function familyEntries(list){
+  return list.map(c=>'<div class="family-entry">'+ar(c.w)+'<span dir="auto">'+esc(c.m||'No meaning saved')+'</span><small>'+esc(visibleLevel(c.rating))+'</small></div>').join('')
+}
+function showFamily(root){
+  const key=rootKey(root),box=$('#saved-family')
+  const same=box.dataset.root===key
+  if(!same)box.open=false
+  box.dataset.root=key
+  box.hidden=!key
+  if(!key)return
+  const list=savedFamilies().get(key)||[]
+  box.innerHTML='<summary>'+list.length+' saved '+(list.length===1?'word':'words')+' with this root</summary>'+
+    (list.length?familyEntries(list):'<p class="muted">Save or rate a word to start this family.</p>')
+}
 async function roots(id, seq) {
   let data = await load('root-index');
   if (seq !== token) return
-  let names = [...new Set([...cards().map(c => c.r).filter(Boolean), ...Object.keys(data.roots), ...Object.keys(data
+  const groups=savedFamilies()
+  let names = [...new Set([...groups.keys(), ...Object.keys(data.roots), ...Object.keys(data
     .families)])]
   main.innerHTML = title('Root families') +
     '<p class="muted">Quranic Arabic Corpus v0.4 · <a href="ROOT-NOTICE.txt">Source notice</a></p>'
@@ -383,14 +477,13 @@ async function roots(id, seq) {
       search: r + ' ' + (data.families[r] || []).map(x => x.lemma + ' ' + x.gloss).join(' ')
     })), ({
       r
-    }) => '<a class="item row" href="#roots/' + encodeURIComponent(r) + '">' + ar(r) + '<small>' + (data.families[r]
+    }) => '<a class="item row" href="#roots/' + encodeURIComponent(r) + '">' + ar(r) + '<small>'+ (groups.get(r)?.length||0)+' saved · ' + (data.families[r]
       ?.length || 0) + ' related forms →</small></a>');
     return
   }
   let r = decodeURIComponent(id),
     o = data.roots[r]?.occurrences || []
-  main.innerHTML += go('← All roots', 'roots') + '<div class="ar center big">' + esc(r) + '</div>' + cards().filter(c => c
-      .r === r).map(c => '<div class="item">' + ar(c.w) + ' ' + esc(c.m) + '</div>').join('') + (data.families[r] || [])
+  main.innerHTML += go('← All roots', 'roots') + '<div class="ar center big">' + esc(r) + '</div>' + '<h2>Saved words ('+(groups.get(rootKey(r))?.length||0)+')</h2>'+familyEntries(groups.get(rootKey(r))||[])+'<h2 class="top">Related forms</h2>' + (data.families[r] || [])
     .map(f => '<div class="item">' + row(ar(f.lemma), esc(f.gloss)) + '</div>').join('') + '<h2>' + o.length +
     ' Qur’an occurrences</h2>' + o.map(v => '<a class="item row" href="#read/q' + (v.chapter - 1) + '/' + v.ayah + '">' +
       ar(v.surface) + ' ' + v.chapter + ':' + v.ayah + '</a>').join('')
@@ -425,10 +518,10 @@ function settings() {
     '<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
   $('.panel').insertAdjacentHTML('beforeend', readerPrefs());
   $('.panel').insertAdjacentHTML('afterend', colorsPanel());
-  $('main input[type=file]').onchange = restore;
+  audioSettings();$('main input[type=file]').onchange = restore;
   window.caches?.open(CACHE).then(async c => {
     let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 29 ? 'Offline library cached' :
+    if ($('#offline')) $('#offline').textContent = n.length >= 31+new Set(Object.values(clips)).size ? 'Offline library cached' :
       'Offline library not ready yet.'
   }).catch(() => {})
 }
@@ -495,6 +588,7 @@ async function restore(e) {
           .due, c.interval, c.ease, c.repetitions
         ].every(Number.isFinite) && typeof c.r === 'string' && typeof c.m === 'string' && (c.note == null || typeof c
           .note === 'string')) || a.size != null && !Number.isFinite(a.size)) throw Error()
+    if(Object.values(a.cards).some(c=>c.recording!=null&&(!Array.isArray(c.recording?.[0])||!c.recording[0].every(t=>typeof t==='string'&&/^\d+:\d+:\d+$/.test(t)))))throw Error()
     if (a.limit && ![60, 120, 240, 480].includes(a.limit)) throw Error()
     if (Object.values(a.cards).some(c => ['pos', 'lemma', 'phrase', 'english', 'source', 'example', 'formation'].some(k =>
         c[k] != null && typeof c[k] !== 'string'))) throw Error()
@@ -514,8 +608,9 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vd5469f773ede4e'
+const CACHE = 'juthoor-ve8db54433e21ac'
 async function route() {
+  stopRecording()
   clearPreview()
   let seq = ++token,
     [t, id] = location.hash.slice(1).split('/');
@@ -579,8 +674,8 @@ wordBar.innerHTML=`
   <div class="word-body">
     <div class="word-title" aria-live="polite"><bdi lang="ar"></bdi><div id="picked-meaning" dir="auto"></div></div>
     <div class="word-actions"><button>Listen</button><button>Save word</button><button class="primary">Details</button></div>
-    <small id="word-audio" role="status"></small>
-    <dl id="word-facts"></dl>
+    <small id="word-audio" aria-live="polite"></small>
+    <dl id="word-facts"></dl><details id="saved-family"></details>
     <div id="word-context"></div>
     <details id="grammar-section"><summary><span>Grammar${infoButton('Grammar')}</span></summary><div id="grammar-lesson"></div></details>
     <div class="word-status"><strong>Rate this word${infoButton('Rate this word')}</strong><small id="picked-level"></small></div>
@@ -608,6 +703,7 @@ function wordFacts(i){
   $('#word-facts').innerHTML=fact('Lemma',lemma?ar(lemma):'Unavailable')+
     fact('Root',root?'<a href="#roots/'+encodeURIComponent(root)+'" title="Open root family">'+ar(root)+' ↗</a>':'—')+
     fact('Part of speech',esc(part||'Unclassified'))+fact('In this reading',count+(count===1?' time':' times'))
+  showFamily(root)
   $('#word-context').innerHTML=rowText('Dictionary',gloss!==meaning?gloss:'')+
     rowText('Estimated match',a?.phrase!==meaning?a?.phrase:'')
   $('#grammar-lesson').innerHTML=grammarLesson(w,a)
@@ -619,7 +715,7 @@ function wordFacts(i){
   saveWord.onclick=()=>saveReaderWord(i)
   listenWord.textContent=a?.recording?'Play audio':'Listen'
   listenWord.onclick=()=>{if(a?.recording)playWord(a.recording);else speak(w)}
-  $('#word-audio').innerHTML=a?.recording?'<span id="playStatus">Quran.com · online'+(a.recording[1]?' · shared recording '+esc(a.recording[1]):'')+'</span>':''
+  $('#word-audio').innerHTML=a?.recording?'<span id="playStatus">Quran.com · online'+(a.recording[1]?' · shared recording '+esc(a.recording[1]):'')+'</span>':Object.hasOwn(clips,w)?'SILMA · offline':'Device voice'
   $('#word-notes').innerHTML=rowText('Notes',c?.note)+formationPanel(a,c)
 }
 function keepVisible(el){

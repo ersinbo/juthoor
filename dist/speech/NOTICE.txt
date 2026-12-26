@@ -1,0 +1,13 @@
+Synthetic speech generated with the Juthoor SILMA worker.
+SILMA TTS 1.0.5: MIT code, Apache-2.0 weights.
+https://huggingface.co/silma-ai/silma-tts
+Reference: male ClArTTS narrator (CC BY 4.0). See attribution below.
+SILMA revision: 226dd7a65cadf51f9a6dbe3953fc89003b3844d5
+Vocos revision: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+Local synthesis, no API billing.
+Male reference: MBZUAI ClArTTS test row 2, ch_02_arabic_tts_dataset_192.wav
+Classical Arabic narration from a LibriVox audiobook.
+Dataset: https://huggingface.co/datasets/MBZUAI/ClArTTS
+License: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Attribution: Ajinkya Kulkarni, Atharva Kulkarni, Sara Abedalmon'em Mohammad Shatnawi, Hanan Aldarmaki. ClArTTS, Interspeech 2023, DOI 10.21437/Interspeech.2023-2224.
+Modification: sample exported to PCM16 WAV, used to condition synthesized speech.

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ ${1:-} == --rebuild ]]; then
   desktop="${2:?Provide the desktop project directory}"
-  for script in build.py prepare.py corpus.py recordings.py align.py; do
+  for script in build.py prepare.py corpus.py recordings.py align.py voice.py; do
     "$desktop/.venv311/bin/python" -B "$script" "$desktop"
   done
 fi

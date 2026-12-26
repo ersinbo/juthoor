@@ -184,6 +184,7 @@ function progress() {
 let player
 
 function stopRecording() {
+  window.speechSynthesis?.cancel()
   if (player) {
     player.pause();
     player = null
@@ -199,6 +200,7 @@ function playWord(recording) {
     if (step >= queue.length) return
     let code = queue[step++].split(':').map(n => n.padStart(3, '0')).join('_')
     const track = new Audio('https://audio.qurancdn.com/wbw/' + code + '.mp3')
+    track.playbackRate=speed()
     player = track
     track.onended = () => {
       if (player === track) next()

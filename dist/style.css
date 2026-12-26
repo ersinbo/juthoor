@@ -64,3 +64,8 @@ body button.info-dot:hover,body button.info-dot:focus-visible,#word-bar button.i
 #word-bar .word-heading button:last-child{margin-left:0}
 @media(max-width:600px){#word-facts{grid-template-columns:repeat(2,1fr)}}
 .readingTools>summary .info-dot,.passage>summary .info-dot{float:right;margin:2px 3px 0 8px}
+#saved-family{border-top:1px solid var(--line);font-size:13px;margin:0 0 6px}
+#saved-family summary{font-weight:600;padding:9px 0;color:var(--ink)}
+.family-entry{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.family-entry bdi{font:23px/1.5 Naskh}.family-entry span{flex:1}.family-entry small{white-space:nowrap}
+.audio-settings label{display:block;margin:10px 0}.audio-settings select{display:block;margin:6px 0;max-width:100%}

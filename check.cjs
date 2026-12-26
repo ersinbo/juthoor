@@ -61,3 +61,9 @@ for (const [i,expected] of [10/1440,1,1,1,4,7].entries()) {
  assert.equal(card.interval,expected)
  if(i===3){ctx.schedule(card,i);assert.equal(card.interval,6);ctx.schedule(card,i);assert.equal(card.interval,15)}
 }
+const clips=JSON.parse(fs.readFileSync('dist/voices.js','utf8').trim().slice('const clips='.length,-1))
+for(const key of ['s0','s1',...passages.s0.map(x=>x[0]),...passages.s1.map(x=>x[0])]){
+ assert.ok(/^speech\/[a-f0-9]+\.mp3$/.test(clips[key]),key)
+ assert.ok(fs.statSync('dist/'+clips[key]).size>2000)
+}
+console.log(Object.keys(clips).length,'offline speech clips')
