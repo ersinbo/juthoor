@@ -50,6 +50,7 @@ const cards = () => Object.values(db.cards),
   actions = (...a) => '<div class="actions">' + a.join('') + '</div>'
 
 function dialog(html) {
+  clearPreview()
   dlg.innerHTML = row('<strong>Juthoor</strong>', btn('Close', 'dlg.close()')) + html;
   dlg.showModal();
   dlg.scrollTop = 0
@@ -185,6 +186,7 @@ async function reader(id, seq) {
 }
 
 function draw(delta = 0) {
+  clearPreview()
   scrolling?.disconnect();
   page += delta;
   let {
@@ -207,7 +209,7 @@ function draw(delta = 0) {
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + credit(k) +
-    readerTools() + '<div id="stats"></div><small>Select a word or hover and press 0–5 to rate it.</small>' + (db
+    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click for details. Press 0–5 to rate.</small>' + (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + (!db.hide && v.b ? (k === 'h' ?
@@ -246,6 +248,20 @@ function speak(w) {
   speechSynthesis.speak(u)
 }
 dlg.addEventListener('close', stopRecording);
+function readings(w,a,lex){
+  let options=[]
+  for (let a of [norm(w), norm(w).replace(/^[وفبكل]?ال/, ''), norm(w).replace(/^[وفبكل]/, ''), norm(w).replace(
+      /(?:ون|ين|ات|ها|هم|نا|ه)$/, '')])
+    if (Array.isArray(lex[a])) options.push(...lex[a])
+  let stem = a?.lemma ? lex[norm(a.lemma)] : undefined,
+    match = stem?.find(x => a.root && x[1] === a.root) || stem?.[0]
+  if (a?.lemma) options.unshift([a.lemma, a.root || match?.[1] || '', a.gloss || match?.[2] || a.phrase || options[0]?.[
+    2] || '', a.pos ||
+    ''
+  ])
+  options = options.filter((x, j) => options.findIndex(y => y.join('|') === x.join('|')) === j)
+  return options
+}
 let lookupRequest = 0
 async function lookup(i, existing) {
   const request = ++lookupRequest
@@ -254,19 +270,9 @@ async function lookup(i, existing) {
     k = existing?.id || cardId(w, a),
     c = db.cards[k]
   dialog('<p class="ar center">' + esc(w) + '</p>Looking up…')
-  let lex = await load('lex').catch(() => ({})),
-    options = []
-  for (let a of [norm(w), norm(w).replace(/^[وفبكل]?ال/, ''), norm(w).replace(/^[وفبكل]/, ''), norm(w).replace(
-      /(?:ون|ين|ات|ها|هم|نا|ه)$/, '')])
-    if (Array.isArray(lex[a])) options.push(...lex[a])
+  let lex = await load('lex').catch(() => ({}))
   if (!dlg.open || request !== lookupRequest) return
-  let stem = a?.lemma ? lex[norm(a.lemma)] : undefined,
-    match = stem?.find(x => a.root && x[1] === a.root) || stem?.[0]
-  if (a?.lemma) options.unshift([a.lemma, a.root || match?.[1] || '', a.gloss || match?.[2] || a.phrase || options[0]?.[
-    2] || '', a.pos ||
-    ''
-  ])
-  options = options.filter((x, j) => options.findIndex(y => y.join('|') === x.join('|')) === j)
+  const options = readings(w,a,lex)
   let [lemma, r, m] = options[0] || [w, '', ''];
   lemma = c?.lemma || lemma
   dlg.innerHTML = row('<strong>Word details</strong>', btn('Close', 'dlg.close()')) + '<div class="center ar big">' + esc(
@@ -508,8 +514,9 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v9a0c932ff4fd2a'
+const CACHE = 'juthoor-v2d2e3b2f4acb42'
 async function route() {
+  clearPreview()
   let seq = ++token,
     [t, id] = location.hash.slice(1).split('/');
   scrolling?.disconnect();
@@ -552,6 +559,108 @@ async function route() {
     main.innerHTML = 'Unable to open this section. ' + btn('Retry', 'route()')
   }
 }
+// One shared preview for the whole reader, including continuous mode.
+const tip = document.createElement('div')
+tip.id = 'word-preview'
+tip.role = 'tooltip'
+tip.hidden = true
+document.body.append(tip)
+let currentWord = null, keyboardWord = false, lookupLexicon
+function clearPreview(){
+  currentWord?.removeAttribute('aria-describedby')
+  currentWord = null
+  keyboardWord = false
+  tip.hidden = true
+}
+function placePreview(){
+  if(!currentWord || tip.hidden)return
+  const r=currentWord.getBoundingClientRect()
+  if(r.bottom<0 || r.top>innerHeight){clearPreview();return}
+  const x=r.left+(r.width-tip.offsetWidth)/2
+  tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x))+'px'
+  const above=r.top-tip.offsetHeight-5
+  tip.style.top=Math.max(4,above>=4?above:Math.min(innerHeight-tip.offsetHeight-4,r.bottom+5))+'px'
+}
+function previewWord(el,keyboard=false){
+  if(!el?.isConnected || dlg.open)return
+  if(currentWord!==el)clearPreview()
+  currentWord=el
+  keyboardWord=keyboard
+  el.setAttribute('aria-describedby',tip.id)
+  const i=Number(el.dataset.index), w=words[i], a=infos[i]
+  const card=db.cards[cardId(w,a)]
+  const gloss=card?.m?.trim()||a?.gloss||a?.phrase
+  const show=value=>{
+    if(currentWord!==el || dlg.open)return
+    tip.textContent=value
+    tip.hidden=false
+    placePreview()
+  }
+  if(gloss)return show(gloss)
+  if(lookupLexicon)return show(readings(w,a,lookupLexicon)[0]?.[2]||'No meaning available')
+  show('Looking up…')
+  load('lex').then(lex=>{
+    lookupLexicon=lex
+    show(readings(w,a,lex)[0]?.[2]||'No meaning available')
+  }).catch(()=>show('Dictionary unavailable'))
+}
+main.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||dlg.open)return
+  const el=e.target.closest('.reading .word')
+  if(el && (el!==currentWord||keyboardWord))previewWord(el)
+  else if(!el&&currentWord)clearPreview()
+})
+main.addEventListener('pointerout',e=>{
+  if(!keyboardWord && e.target===currentWord)clearPreview()
+})
+main.addEventListener('focusin',e=>{
+  if(e.target.matches('.reading .word:focus-visible'))previewWord(e.target,true)
+})
+main.addEventListener('focusout',e=>{if(keyboardWord&&currentWord===e.target)clearPreview()})
+window.addEventListener('scroll',placePreview,{passive:true})
+window.addEventListener('resize',placePreview)
+window.addEventListener('blur',clearPreview)
+function adjacentLine(el,step){
+  const r=el.getBoundingClientRect(), x=r.left+r.width/2
+  let i=Number(el.dataset.index)+step,best=null,top,dist=Infinity
+  while(i>=0&&i<words.length){
+    const candidate=main.querySelector('.word[data-index="'+i+'"]')
+    const box=candidate.getBoundingClientRect()
+    if(Math.abs(box.top-r.top)>r.height/2){
+      if(top!=null&&Math.abs(box.top-top)>r.height/2)break
+      top=box.top
+      const d=Math.abs(box.left+box.width/2-x)
+      if(d<dist){best=candidate;dist=d}
+    }
+    i+=step
+  }
+  return best
+}
+document.addEventListener('keydown',e=>{
+  if(!location.hash.startsWith('#read/')||dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+     e.target.matches('input,textarea,select,[contenteditable]'))return
+  if(e.key==='Escape'){clearPreview();return}
+  if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)||!$('.reading .word'))return
+  e.preventDefault()
+  const step=['ArrowLeft','ArrowDown'].includes(e.key)?1:-1
+  const wordAt=i=>main.querySelector('.word[data-index="'+i+'"]')
+  const el=currentWord||$('.reading .word:focus')
+  let next
+  if(!el)next=wordAt(0)
+  else{
+    next=e.key==='ArrowUp'||e.key==='ArrowDown'?adjacentLine(el,step):wordAt(Number(el.dataset.index)+step)
+    if(!next&&!db.continuous&&page+step>=0&&page+step<active.pages.length){
+      draw(step)
+      next=wordAt(step>0?0:words.length-1)
+    }
+  }
+  if(!next)return
+  const box=next.getBoundingClientRect()
+  if(box.top<65||box.bottom>innerHeight-90)next.scrollIntoView({block:'center'})
+  next.focus({preventScroll:true})
+  previewWord(next,true)
+})
+
 window.onhashchange = route;
 route()
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => msg('Offline access unavailable'))

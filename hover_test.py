@@ -1,0 +1,52 @@
+import sys
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome')
+ for width in [390,1280]:
+  p=b.new_page(viewport={'width':width,'height':845})
+  p.set_default_timeout(6500)
+  errors=[]
+  p.on('pageerror',lambda e: errors.append(str(e)))
+  p.goto(sys.argv[1]+'#read/s0')
+  words=p.locator('.word')
+  tip=p.locator('#word-preview')
+  words.first.hover()
+  expect(tip).to_have_text('wrote')
+  words.nth(1).hover()
+  expect(tip).to_have_text('the writer')
+  p.keyboard.press('ArrowLeft')
+  expect(tip).to_have_text('a book')
+  p.keyboard.press('3')
+  expect(words.nth(2)).to_have_class('word saved level3')
+  p.keyboard.press('ArrowRight')
+  expect(tip).to_have_text('the writer')
+  y=words.nth(1).bounding_box()['y']
+  p.keyboard.press('ArrowDown')
+  assert p.locator('.word:focus').bounding_box()['y']>y
+  p.keyboard.press('ArrowUp')
+  expect(tip).to_be_visible()
+  p.keyboard.press('Escape')
+  expect(tip).to_be_hidden()
+  words.first.click()
+  expect(tip).to_be_hidden()
+  field=p.locator('dialog form input').first
+  field.fill('custom meaning')
+  p.keyboard.press('ArrowLeft')
+  p.get_by_text('Save word',exact=True).click()
+  p.mouse.move(2,2)
+  words.first.hover()
+  expect(tip).to_have_text('custom meaning')
+  p.mouse.move(2,2)
+  expect(tip).to_be_hidden()
+  p.goto(sys.argv[1]+'#read/q1')
+  p.wait_for_selector('#verse1')
+  words.last.hover()
+  p.keyboard.press('ArrowLeft')
+  expect(p.locator('.reading')).to_contain_text('Page 2 /')
+  expect(words.first).to_be_focused()
+  p.keyboard.press('ArrowRight')
+  expect(p.locator('.reading')).to_contain_text('Page 1 /')
+  expect(words.last).to_be_focused()
+  assert not errors,errors
+  print('Hover and arrows passed',width)
+  p.close()

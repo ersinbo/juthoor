@@ -26,3 +26,5 @@ The build uses build.py for approved resources and dictionary candidates, prepar
 Data notices are distributed with the site. See [Tanzil and QuranEnc](dist/NOTICE.txt), [Quranic Arabic Corpus](dist/ROOT-NOTICE.txt), [CAMeL morphology data](dist/dictionary-LICENSE.txt), [Noto Naskh Arabic](dist/fonts/LICENSE.txt) and [Hadith JSON](https://github.com/AhmedBaset/hadith-json/tree/v1.2.0). The deployed website needs only dist. Keep personal exports, caches, keys and model files outside this repository.
 
 See [desktop comparison](COMPARISON.md) for reader shortcuts, supported workflows, limitations and browser tests.
+
+Hover over an Arabic word to preview its meaning. Left moves forward in Arabic reading order, Right moves back, and Up or Down selects the nearest word on the adjacent line. Press Enter to open details, Escape to hide the preview, or 0–5 to rate. Run `python hover_test.py URL` to check navigation, saved meanings and page transitions.

@@ -377,7 +377,7 @@ document.addEventListener('keydown', e => {
     return
   }
   if (!location.hash.startsWith('#read/')) return
-  const el = $('.word:hover') || $('.word:focus');
+  const el = currentWord || $('.word:hover') || $('.word:focus');
   if (!el) return
   e.preventDefault()
   const i = Number(el.dataset.index),

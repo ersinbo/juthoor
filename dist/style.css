@@ -13,3 +13,6 @@ body .level2{background:var(--bg2);color:var(--fg2)}
 body .level3{background:var(--bg3);color:var(--fg3)}
 body .level4{background:var(--bg4);color:var(--fg4)}
 body .level5{background:var(--bg5);color:var(--fg5)}
+#word-preview{position:fixed;z-index:10;pointer-events:none;max-width:min(320px,calc(100vw - 16px));max-height:30vh;overflow:hidden;padding:7px 13px;border-radius:10px;background:#153f35;color:#fffdf4;font:600 15px/1.45 system-ui;box-shadow:0 4px 16px #112c2433;overflow-wrap:anywhere;white-space:pre-line}
+.dark #word-preview{background:#e5f1e8;color:#153f35}
+.reading .word[aria-describedby="word-preview"]{outline:2px solid var(--accent);outline-offset:1px}
