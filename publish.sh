@@ -9,6 +9,8 @@ if [[ ${1:-} == --rebuild ]]; then
 fi
 node --check dist/app.js
 node --check dist/study.js
+node --check dist/tools.js
+node --check dist/formation.js
 node --check dist/sw.js
 node check.cjs
 # Hash static assets so a new release never reuses a previous offline cache.

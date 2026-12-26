@@ -128,11 +128,15 @@ function renderArabic(part) {
     const a = part.info?.[i++],
       idx = words.length
     words.push(w);
-    infos.push(a);
+    infos.push({
+      ...a,
+      part
+    });
     contexts.push(part.a.length <= 340 ? part.a : part.a.split(/[.؟!\n]/).find(t => t.includes(w))?.slice(0, 340))
     let c = db.cards[cardId(w, a)]
-    return '<button class="word ' + (c ? 'saved level' + Number(c.rating) : '') + '" onclick="lookup(' + idx + ')">' +
-      w + '</button>'
+    return '<button class="word ' + (c ? 'saved level' + Number(c.rating) : '') + '" data-index="' + idx +
+      '" onclick="lookup(' + idx + ')">' +
+      (db.plain ? w.replace(/\p{M}/gu, '') : w) + '</button>'
   })
 }
 
@@ -169,12 +173,13 @@ function schedule(c, i) {
 
 function progress() {
   const list = cards(),
-    today = new Date().toDateString()
+    today = new Date().toISOString().slice(0, 10)
   return '<section class="panel">' + row('<h2>Progress</h2>', go('Vocabulary', 'vocabulary')) + '<p>' + Object.values(db.pos)
     .filter(p => p.done).length + ' completed · ' + list.length + ' saved words · ' + db.reviews.length + ' reviews</p>' +
     actions(...levels.map((l, i) => '<span class="badge level' + i + '">' + l + ' ' + list.filter(c => c.rating === i)
-      .length + '</span>')) + '<p class="muted">' + db.reviews.filter(r => new Date(r[2]).toDateString() === today).length +
-    ' reviews today · ' + list.filter(c => c.rating == null).length + ' unrated</p></section>'
+      .length + '</span>')) + '<p class="muted">' + db.reviews.filter(r => new Date(r[2]).toISOString().slice(0, 10) ===
+      today).length +
+    ' reviews today (UTC) · ' + list.filter(c => c.rating == null).length + ' unrated</p>' + weekly() + '</section>'
 }
 let player
 

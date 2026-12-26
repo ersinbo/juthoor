@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   with p.expect_download() as dl:click('Download backup')
   data=json.load(open(dl.value.path()));assert len(data['data']['reviews'])==2
   data['data']['texts']=[dict(id='u999',en='Injected text',body='كتاب',ar='كتاب')]
-  p.on('dialog',lambda d:d.accept());p.set_input_files('main input',dict(name='test.json',mimeType='application/json',buffer=json.dumps(data).encode()));p.wait_for_selector('.hero')
+  p.on('dialog',lambda d:d.accept());p.set_input_files('main input[type=file]',dict(name='test.json',mimeType='application/json',buffer=json.dumps(data).encode()));p.wait_for_selector('.hero')
   assert 'Injected text' not in p.inner_text('main')
   p.context.set_offline(True);p.reload();p.wait_for_selector('.hero');click('Resume →');p.wait_for_selector('.word')
   click('Library');click('Qur’an');click('2. Al-Baqara');p.wait_for_selector('.word');click('Next page →');p.reload();p.wait_for_selector('.word');assert 'Page 2 /' in p.inner_text('main');assert not errors,errors

@@ -19,3 +19,11 @@ for line in db.read_text().split('###STEMS###')[1].split('###')[0].strip().split
  a=[d['lex'].split('_')[0].split('-')[0],r if r.isalpha() and '#' not in r else '',d['gloss'].replace('_',' '),d['pos']]
  lex.setdefault(k,{})[tuple(a)]=float(d.get('pos_lex_logprob',-99))
 write('lex.json',{k:sorted(v,key=v.get,reverse=True)[:6] for k,v in lex.items()})
+# Reuse the desktop editor's curated connections and Anki templates.
+import ast
+tree=ast.parse((src/'app/services/islamic_connections.py').read_text())
+notes=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and n.targets[0].id=='CONNECTIONS')
+write('extras.json',dict(notes=notes,templates={f:(src/'app/static/anki'/f).read_text() for f in ('front.html','back.html','style.css')}))
+formation=ast.parse((src/'app/services/word_formation.py').read_text())
+rules={n.targets[0].id:ast.literal_eval(n.value) for n in formation.body if isinstance(n,ast.Assign) and n.targets[0].id in ('PATTERNS','PREFIXES')}
+(dst/'formation.js').write_text('const formationRules = '+json.dumps(rules,ensure_ascii=False,indent=2)+';\n')

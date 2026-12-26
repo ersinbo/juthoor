@@ -10,7 +10,8 @@ const $ = s => document.querySelector(s),
   }, memo = {}, load = f => memo[f] ??= get(f).catch(e => {
     delete memo[f];
     throw e
-  }), key = 'juthoor-1', levels = ['Again', 'Seen', 'Hard', 'Good', 'Easy', 'Very easy'], links = ['Library', 'Vocabulary',
+  }), key = 'juthoor-1', levels = ['Unknown', 'Seen', 'Hard', 'Good', 'Easy', 'Very easy'], links = ['Library',
+    'Vocabulary',
     'Roots', 'Review'
   ], day = 86400000
 let db = JSON.parse(localStorage.getItem(key) || 'null') || {
@@ -70,7 +71,8 @@ function library() {
 
 function tile(x) {
   return '<a class="tile" href="#read/' + x.id + '"><span class="ar">' + esc(x.ar) + '</span><h3 dir="auto">' + esc(x.en) +
-    '</h3><small>' + esc(x.desc || 'Personal text') + (db.pos[x.id]?.done ? ' · Completed' : '') + '</small></a>'
+    '</h3><small>' + esc(x.desc || 'Personal text') + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ? ' · Page ' + (db
+      .pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>'
 }
 
 function home() {
@@ -104,7 +106,7 @@ function home() {
 function searchable(list, render) {
   main.innerHTML +=
     '<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';
-  let input = $('input');
+  let input = $('main input');
 
   function filter() {
     let q = norm(input.value.toLowerCase());
@@ -126,7 +128,8 @@ function collection(t) {
     i,
     search: [x.en, x.ar, x.desc, i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
-    ar(x.ar)) + '<small>' + esc(x.desc) + (db.pos[x.id]?.done ? ' · Completed' : '') + '</small></a>')
+    ar(x.ar)) + '<small>' + esc(x.desc) + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
+    ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
 }
 
 function credit(k) {
@@ -161,28 +164,28 @@ async function reader(id, seq) {
   }
   await annotate(id, parts);
   if (seq !== token) return
-  let pages = [],
-    count = 0;
-  for (let p of parts) {
-    let n = p.a.split(/\s+/).length;
-    if (!pages.length || count + n > 120) {
-      pages.push([]);
-      count = 0
-    }
-    pages.at(-1).push(p);
-    count += n
-  }
+  const pages = paginate(parts)
   active = {
     x,
-    pages
+    pages,
+    counts: occurrences(parts)
   };
   page = Math.min(db.pos[id]?.page || 0, pages.length - 1);
+  if (Number.isInteger(db.pos[id]?.start)) page = Math.max(0, pages.findIndex(ps => ps.some(p => p.order === db.pos[id]
+    .start)))
   let verse = +location.hash.split('/')[2];
   if (verse) page = Math.max(0, pages.findIndex(p => p.some(v => v.n === verse)));
   draw()
+  if (verse) {
+    document.getElementById('verse' + verse)?.scrollIntoView({
+      block: 'center'
+    })
+    history.replaceState(null, '', '#read/' + id)
+  }
 }
 
 function draw(delta = 0) {
+  scrolling?.disconnect();
   page += delta;
   let {
     x,
@@ -190,24 +193,33 @@ function draw(delta = 0) {
   } = active, k = x.id[0], p = db.pos[x.id] = {
     ...db.pos[x.id],
     page,
+    start: pages[page][0].order,
     total: pages.length
   };
+  p.familiarity = familiarity();
   db.last = x.id;
   save();
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = row(go('← Library', ''), actions(btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
-      'English on' : 'English off', 'db.hide=!db.hide;draw()'))) + '<article class="panel reading">' + row(
-      '<h2 dir="auto">' + esc(x.en) + '</h2>', '<small>Page ' + (page + 1) + ' / ' + pages.length + '</small>') + credit(k) +
-    '<small>Select any Arabic word to look it up or save it.</small>' + pages[page].map(v => '<section>' + (v.n ? '<small>' +
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(go('← Library', ''), actions(btn('A−',
+      'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
+      'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
+      '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
+        1) + ' / ' + pages.length + '</small>') + credit(k) +
+    readerTools() + '<div id="stats"></div><small>Select a word or hover and press 0–5 to rate it.</small>' + (db
+      .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
+        .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + (!db.hide && v.b ? (k === 'h' ?
         '<details open><summary>Full hadith translation</summary><p>' + esc(v.b) + '</p></details>' : '<p>' + esc(v.b) +
         '</p>') + (v.notes ? '<details><summary>Translator notes</summary>' + esc(v.notes) + '</details>' : '') : '') +
-      '</section>').join('') + '<div class="top">' + row(page ? btn('← Previous', 'draw(-1)') : '', page < pages.length - 1 ?
+      '</section>').join('') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
+      .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
     '</div></article>';
-  scrollTo(0, 0)
+  $('#stats').innerHTML = pageStats();
+  scrollTo(0, 0);
+  trackScroll()
 }
 
 function finish() {
@@ -250,8 +262,10 @@ async function lookup(i, existing) {
   if (!dlg.open || request !== lookupRequest) return
   let stem = a?.lemma ? lex[norm(a.lemma)] : undefined,
     match = stem?.find(x => a.root && x[1] === a.root) || stem?.[0]
-  if (a?.lemma) options.unshift([a.lemma, a.root || match?.[1] || '', a.gloss || match?.[2] || a.phrase || '', a.pos ||
-    ''])
+  if (a?.lemma) options.unshift([a.lemma, a.root || match?.[1] || '', a.gloss || match?.[2] || a.phrase || options[0]?.[
+    2] || '', a.pos ||
+    ''
+  ])
   options = options.filter((x, j) => options.findIndex(y => y.join('|') === x.join('|')) === j)
   let [lemma, r, m] = options[0] || [w, '', ''];
   lemma = c?.lemma || lemma
@@ -259,23 +273,39 @@ async function lookup(i, existing) {
       w) + '</div>' + soundControls(a) + grammarPanel(a) + '<div class="actions ratings">' + levels.map((x, j) => btn(x,
       'mark(' + j + ')', 'level' + j)).join('') + '</div>' + '<p class="muted">Possible readings · select to use</p>' +
     actions(...options.slice(0, 6).map(([l, r, m, pos], i) => btn(esc(l + ' · ' + pos + ' · ' + m), 'choose(' + i +
-    ')'))) + '<form><label>Meaning<input dir="auto" value="' + esc(c?.m ?? m) +
+      ')'))) + '<form><label>Meaning<input dir="auto" value="' + esc(c?.m ?? m) +
     '"></label><label>Root<input dir="rtl" value="' + esc(c?.r ?? r) + '"></label><label>Notes<input dir="auto" value="' +
     esc(c?.note) + '"></label>' + actions('<button class="primary">Save word</button>', c ? btn('Remove',
       'event.preventDefault();dropCard()') : '') + '</form>'
+  dlg.querySelectorAll('.ratings button').forEach((b, j) => {
+    b.setAttribute('aria-pressed', String(j === c?.rating));
+    b.title = 'Shortcut ' + j
+  })
+  const form = $('dialog form')
+  form.insertAdjacentHTML('beforebegin', formationPanel(a, c) + (existing ? '' : selectedContext(i)) +
+    '<details id="linksBox"><summary>Qur’an examples &amp; root connections</summary><div id="examples">Searching…</div></details>'
+    )
+  form.querySelector('.actions').insertAdjacentHTML('beforebegin',
+    '<details class="passage"><summary>Lemma and part of speech</summary><label>Lemma<input id="lemma" dir="rtl" value="' +
+    esc(lemma) + '"></label><label>Part of speech<input id="pos" value="' + esc(c?.pos || a?.pos || options[0]?.[3] ||
+      '') + '"></label></details>')
   let f = $('dialog form'),
     [meaning, root, note] = f.elements
+  bindExamples(w, root, () => $('#lemma').value, request)
   window.playSelected = () => playWord(a.recording);
   window.say = () => {
     stopRecording();
     speak(w)
   };
   window.choose = j => {
-    [lemma, root.value, meaning.value] = options[j]
+    [lemma, root.value, meaning.value] = options[j];
+    $('#lemma').value = lemma;
+    $('#pos').value = options[j][3]
   }
   window.dropCard = () => {
-    if (confirm('Remove this card?')) {
+    if (confirm('Remove this card and its review history?')) {
       delete db.cards[k];
+      db.reviews = db.reviews.filter(r => r[0] !== k);
       save();
       dlg.close();
       route()
@@ -285,42 +315,33 @@ async function lookup(i, existing) {
     db.cards[k] = {
       id: k,
       w,
-      example: existing?.example || contexts[i] || '',
+      ...(existing ? {} : cardContext(i)),
       due: Date.now(),
       interval: 0,
       ease: 2.5,
       repetitions: 0,
       ...c,
-      lemma: lemma || c?.lemma || w,
+      lemma: $('#lemma').value.trim() || w,
+      pos: $('#pos').value.trim(),
       m: meaning.value,
       r: root.value,
+      formation: ($('#lemma').value !== lemma || root.value !== (c?.r ?? r)) ? '' : c?.formation || explain(a),
       note: note.value
     };
     if (Number.isInteger(rating)) schedule(db.cards[k], rating);
     save();
     dlg.close();
-    if (location.hash.startsWith('#read')) {const y=scrollY;draw();scrollTo(0,y)}
-    else route();
+    if (location.hash.startsWith('#read')) {
+      const y = scrollY;
+      draw();
+      scrollTo(0, y)
+    } else route();
     msg('Word saved')
   };
   f.onsubmit = e => {
     e.preventDefault();
     mark()
   }
-}
-
-function vocab() {
-  let a = cards();
-  main.innerHTML = row(title('Vocabulary'), go('Review ' + due().length, 'review', 'primary')) + '<p>' + a.length +
-    ' saved words · ' + db.reviews.length + ' reviews</p>' + actions(btn('Download CSV', 'csv()'), btn('Anki TSV',
-      'csv(true)'));
-  window.openCard = i => lookup(0, a[i]);
-  searchable(a.map((c, i) => ({
-    ...c,
-    i,
-    search: [c.w, c.r, c.m, c.note].join(' ')
-  })), c => '<button style="width:100%" class="item row" onclick="openCard(' + c.i + ')">' + ar(c.w) + '<span>' + esc(c
-    .m) + '</span><small>' + esc(c.r) + ' · ' + (levels[c.rating] || 'New') + '</small></button>')
 }
 
 function review(show = false) {
@@ -332,6 +353,10 @@ function review(show = false) {
         '<p class="ar">' + esc(c.example) + '</p>' : '') + actions(...levels.map((x, i) => btn(x, 'rate(' + i + ')',
         'level' + i))) : btn('Reveal answer', 'review(true)', 'primary')) : '<h2>All caught up</h2>' + go('Read a text',
       '', 'primary')) + '</div>';
+  if (show && c) {
+    $('.panel .actions').id = 'answerLevels';
+    $('.panel .actions').insertAdjacentHTML('beforebegin', '<p>' + esc(c.english) + '</p>')
+  }
   window.hear = () => speak(c.w);
   window.rate = i => {
     schedule(c, i);
@@ -392,10 +417,12 @@ function settings() {
     '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. New text imports are disabled.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
     credit('q') + credit('h') +
     '<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
-  $('input').onchange = restore;
+  $('.panel').insertAdjacentHTML('beforeend', readerPrefs());
+  $('.panel').insertAdjacentHTML('afterend', colorsPanel());
+  $('main input[type=file]').onchange = restore;
   window.caches?.open(CACHE).then(async c => {
     let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 26 ? 'Offline library cached' :
+    if ($('#offline')) $('#offline').textContent = n.length >= 29 ? 'Offline library cached' :
       'Offline library not ready yet.'
   }).catch(() => {})
 }
@@ -429,6 +456,8 @@ function desktop(t) {
       a.cards[id] = {
         id,
         w: c.surface,
+        lemma: c.lemma || c.surface,
+        pos: c.pos || '',
         r: roots.get(c.root_id) || '',
         m: c.meaning ?? c.automatic_meaning,
         note: c.notes,
@@ -438,7 +467,7 @@ function desktop(t) {
         due: utc(c.due)
       }
     }
-  for (let v of t.reviews) {
+  for (let v of [...t.reviews].sort((a, b) => utc(a.reviewed) - utc(b.reviewed))) {
     let id = ids.get(v.lexeme_id),
       i = ratings.indexOf(v.rating);
     a.reviews.push([id || 'desktop:' + v.lexeme_id, i, utc(v.reviewed)]);
@@ -460,13 +489,17 @@ async function restore(e) {
           .due, c.interval, c.ease, c.repetitions
         ].every(Number.isFinite) && typeof c.r === 'string' && typeof c.m === 'string' && (c.note == null || typeof c
           .note === 'string')) || a.size != null && !Number.isFinite(a.size)) throw Error()
+    if (a.limit && ![60, 120, 240, 480].includes(a.limit)) throw Error()
+    if (Object.values(a.cards).some(c => ['pos', 'lemma', 'phrase', 'english', 'source', 'example', 'formation'].some(k =>
+        c[k] != null && typeof c[k] !== 'string'))) throw Error()
     a.texts = db.texts;
     for (let k of Object.keys(a.pos))
       if (k.startsWith('u')) delete a.pos[k];
     for (let x of db.texts)
       if (db.pos[x.id]) a.pos[x.id] = db.pos[x.id];
     if (a.last.startsWith('u')) a.last = 's0';
-    if (confirm('Replace learning progress with ' + Object.keys(a.cards).length + ' cards?')) {
+    if (confirm('Replace learning progress with ' + Object.keys(a.cards).length + ' cards and ' + a.reviews.length +
+        ' reviews? This replaces ' + cards().length + ' cards and ' + db.reviews.length + ' reviews.')) {
       localStorage.setItem(key, JSON.stringify(a));
       location.hash = '';
       location.reload()
@@ -475,12 +508,15 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v40cb4a60532b52'
+const CACHE = 'juthoor-v9a0c932ff4fd2a'
 async function route() {
   let seq = ++token,
     [t, id] = location.hash.slice(1).split('/');
+  scrolling?.disconnect();
   dlg.close();
+  document.body.classList.remove('focusReader');
   document.body.classList.toggle('dark', !!db.dark);
+  appearance();
   document.body.style.setProperty('--size', (db.size || 30) + 'px');
   $('nav').innerHTML = links.map((x, i) => '<a class="' + ((i ? x.toLowerCase() === t : !['review', 'roots', 'vocabulary',
     'settings'
@@ -509,7 +545,7 @@ async function route() {
     else if (t === 'roots') await roots(id, seq);
     else if (t === 'review') review();
     else if (t === 'settings') settings();
-    else if (t === 'vocabulary') vocab();
+    else if (t === 'vocabulary') vocabulary();
     else home()
   } catch (e) {
     console.error(e);
