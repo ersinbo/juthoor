@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   def check():assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),p.url
   check();click('Open reader →');p.locator('.word').first.click();click('Details');p.wait_for_selector('.analysis');assert 'كتب' in p.inner_text('dialog')
   click('Hard');p.wait_for_selector('.word.level2');p.reload();p.wait_for_selector('.word.level2')
-  p.locator('.word').nth(1).click();click('Details');click('Save word');click('Review');click('Reveal answer');click('Good');p.reload();p.wait_for_selector('h2');assert 'All caught up' in p.inner_text('main')
+  p.locator('.word').nth(1).click();click('Details');p.locator('dialog').get_by_text('Save word',exact=True).click();click('Review');click('Reveal answer');click('Good');p.reload();p.wait_for_selector('h2');assert 'All caught up' in p.inner_text('main')
   click('Library');click('Qur’an');click('1. Al-Faatiha');p.wait_for_selector('.word');check();assert p.locator('.reading .ar').first.evaluate('e=>getComputedStyle(e).direction')=='rtl'
   p.locator('.word').first.click();click('Details');p.wait_for_selector('.analysis');assert 'سمو' in p.inner_text('dialog');assert 'Estimated English match' in p.inner_text('dialog');assert p.get_by_text('Play recording',exact=True).is_visible();click('Close')
   click('Library');click('Nawawi’s Forty');click('1. Hadith 1');p.wait_for_selector('.word');check();p.locator('.word').first.click();click('Details');p.wait_for_selector('.analysis');click('Close')

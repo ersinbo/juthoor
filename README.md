@@ -30,3 +30,5 @@ See [desktop comparison](COMPARISON.md) for reader shortcuts, supported workflow
 Hover over an Arabic word to preview its meaning. Left moves forward in Arabic reading order, Right moves back, and Up or Down selects the nearest word on the adjacent line. Press Enter to open details, Escape to hide the preview, or 0–5 to rate. Run `python hover_test.py URL` to check navigation, saved meanings and page transitions.
 
 Click or tap a word to pin it. Use the on-screen arrows, arrow keys or another word to move the selection. Details opens the complete entry. Click outside the words and selection bar or press Escape to dismiss.
+
+The pinned panel shows the lemma, linked root, part of speech, grammar, meaning and occurrence count for the open reading. Use its six rating buttons, Save word or pronunciation controls without leaving the passage. Details opens editing and Qur’an examples.

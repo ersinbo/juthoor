@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   assert len(state()['reviews'])==1;click('Close');click('Vocabulary')
   p.select_option('#difficulty','3');assert '0 of 1' in p.inner_text('#results')
   p.select_option('#difficulty','2');p.locator('#results button').first.click();click('Lemma and part of speech')
-  p.fill('#pos','verb 3');p.fill('#lemma','كَتَبَ');click('Save word')
+  p.fill('#pos','verb 3');p.fill('#lemma','كَتَبَ');p.locator('dialog').get_by_text('Save word',exact=True).click()
   p.wait_for_selector('#results button');assert 'verb 3' in p.inner_text('#results')
   assert len(state()['reviews'])==1
   click('Review history');p.wait_for_selector('dialog .item');click('Close');p.click('#settings')

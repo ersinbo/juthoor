@@ -380,30 +380,21 @@ document.addEventListener('keydown', e => {
   const el = currentWord || $('.word:hover') || $('.word:focus');
   if (!el) return
   e.preventDefault()
-  const i = Number(el.dataset.index),
-    w = words[i],
-    a = infos[i],
-    id = cardId(w, a)
-  const c = db.cards[id] ??= {
-    id,
-    w,
-    lemma: a?.lemma || w,
-    r: a?.root || '',
-    m: a?.gloss || a?.phrase || '',
-    note: '',
-    interval: 0,
-    ease: 2.5,
-    repetitions: 0,
-    ...cardContext(i)
-  }
-  schedule(c, Number(e.key));
-  save()
-  document.querySelectorAll('.word').forEach((b, j) => {
-    if (cardId(words[j], infos[j]) === id) b.className = 'word saved level' + e.key
-  })
-  refreshSummary();
-  msg(w + ' · ' + visibleLevel(c.rating))
+  saveReaderWord(Number(el.dataset.index),Number(e.key))
 })
+function saveReaderWord(i,rating){
+  const {w,a,id,lemma,root,meaning,pos}=pickedInfo(i)
+  const c=db.cards[id]??={id,w,lemma:lemma||w,r:root||'',m:meaning,note:'',interval:0,ease:2.5,
+    repetitions:0,due:Date.now(),...cardContext(i),pos:pos||''}
+  if(Number.isInteger(rating))schedule(c,rating)
+  save()
+  document.querySelectorAll('.reading .word').forEach((b,j)=>{
+    if(cardId(words[j],infos[j])===id)b.className='word saved'+(c.rating==null?'':' level'+c.rating)
+  })
+  refreshSummary()
+  if(pinned&&currentWord?.dataset.index===String(i))wordFacts(i)
+  else msg(w+' · '+visibleLevel(c.rating))
+}
 
 function explain(a) {
   if (!a) return ''

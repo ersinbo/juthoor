@@ -16,6 +16,22 @@ body .level5{background:var(--bg5);color:var(--fg5)}
 #word-preview{position:fixed;z-index:10;pointer-events:none;max-width:min(320px,calc(100vw - 16px));max-height:30vh;overflow:hidden;padding:7px 13px;border-radius:10px;background:#153f35;color:#fffdf4;font:600 15px/1.45 system-ui;box-shadow:0 4px 16px #112c2433;overflow-wrap:anywhere;white-space:pre-line}
 .dark #word-preview{background:#e5f1e8;color:#153f35}
 .reading .word[aria-describedby="word-preview"]{outline:2px solid var(--accent);outline-offset:1px}
-#word-bar:not([hidden]){position:fixed;z-index:9;bottom:18px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 26px #102e2829;background:var(--card)}
-#word-bar>div{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere;max-height:23vh;overflow:auto;line-height:1.35;font-size:15px}#word-bar bdi{font:26px/1.5 Naskh}#word-bar button[aria-label]{font-size:21px;padding:8px 13px}.reading .word[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px;box-shadow:inset 0 -4px #dca549}.hasWordBar main{padding-bottom:calc(26vh + 140px)}
-@media(max-width:850px){#word-bar:not([hidden]){bottom:calc(70px + env(safe-area-inset-bottom));gap:5px;padding:8px}#word-bar button{padding:10px}#word-bar button[aria-label]{padding:7px 10px}.focusReader #word-bar:not([hidden]){bottom:12px}}
+.reading .word[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px;box-shadow:inset 0 -4px #dca549}
+#word-bar:not([hidden]){position:fixed;z-index:9;right:max(22px,calc((100vw - 1200px)/2));top:96px;width:334px;max-height:calc(100dvh - 116px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 26px #102e281a;background:var(--card);overflow-wrap:anywhere;font-size:14px}
+.word-heading,.word-actions,.word-status{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.word-heading{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;z-index:1}
+.word-heading>div{text-align:center;flex:1;font-weight:650;line-height:1.35;max-height:17dvh;overflow:auto}
+.word-heading bdi{font:32px/1.6 Naskh}.word-heading button{font-size:19px;width:34px;padding:6px 0}.word-heading button:last-child{background:none;color:var(--mute)}
+.word-body{padding:14px 16px}.word-body small{font-size:12px}
+#word-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--soft);border-radius:12px;padding:12px}
+#word-facts dt{color:var(--mute);font-size:12px}#word-facts dd{margin:0;font-weight:600;text-transform:capitalize}
+#word-facts bdi{font:26px/1.45 Naskh}#word-facts a{text-decoration:underline;text-underline-offset:4px}
+#word-context p,#word-notes p{margin:8px 0}.word-status{margin:12px 0 7px}
+#quick-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#quick-levels button,.word-actions button{font-size:12px;padding:10px 3px;border-radius:9px}
+#quick-levels button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.word-actions{margin-top:12px}.word-actions button{flex:1}
+@media(min-width:1050px){.hasWordBar main{max-width:1250px;padding-right:388px}.hasWordBar .reading{margin-inline:auto}}
+@media(max-width:1049px){#word-bar:not([hidden]){top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(590px,calc(100vw - 20px));max-height:43dvh}.hasWordBar main{padding-bottom:60dvh}.word-body{padding:9px 12px}.word-heading{padding:6px 10px}.word-heading bdi{font-size:25px}#word-facts{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}#word-facts bdi{font-size:22px}#word-facts dd{font-size:13px}#word-facts dt{font-size:11px}}
+@media(max-width:850px){#word-bar:not([hidden]){bottom:calc(68px + env(safe-area-inset-bottom))}.focusReader #word-bar:not([hidden]){bottom:10px}}
+@media(max-width:1049px){.word-actions{position:sticky;bottom:-1px;padding:5px 0;background:var(--card);margin-top:5px}.word-body{padding-bottom:2px}.word-body button{scroll-margin-block:85px 56px}}

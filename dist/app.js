@@ -514,7 +514,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v158c68fb762671'
+const CACHE = 'juthoor-v6893391658d20b'
 async function route() {
   clearPreview()
   let seq = ++token,
@@ -570,14 +570,63 @@ const wordBar=document.createElement('aside')
 wordBar.id='word-bar'
 wordBar.hidden=true
 wordBar.setAttribute('aria-label','Selected word')
-wordBar.innerHTML='<button aria-label="Next word" title="Next word">←</button><div aria-live="polite"><bdi lang="ar"></bdi><div dir="auto"></div></div><button aria-label="Previous word" title="Previous word">→</button><button class="primary">Details</button>'
+wordBar.innerHTML=`
+  <div class="word-heading">
+    <button aria-label="Next word" title="Next word">←</button>
+    <div aria-live="polite"><bdi lang="ar"></bdi><div id="picked-meaning" dir="auto"></div></div>
+    <button aria-label="Previous word" title="Previous word">→</button>
+    <button aria-label="Close word panel" title="Close">×</button>
+  </div>
+  <div class="word-body">
+    <dl id="word-facts"></dl>
+    <div id="word-context"></div>
+    <div class="word-status"><strong>Learning status</strong><small id="picked-level"></small></div>
+    <div id="quick-levels"></div>
+    <div class="word-actions"><button>Listen</button><button>Save word</button><button class="primary">Details</button></div>
+    <small id="word-audio" role="status"></small>
+    <div id="word-notes"></div>
+  </div>`
 document.body.append(wordBar)
-const [nextWord,previousWord,wordDetails]=wordBar.querySelectorAll('button')
+const [nextWord,previousWord,closeWord]=wordBar.querySelectorAll('.word-heading button')
+const [listenWord,saveWord,wordDetails]=wordBar.querySelectorAll('.word-actions button')
 let pinned=false
+closeWord.onclick=()=>clearPreview()
+function pickedInfo(i){
+  const w=words[i],a=infos[i],id=cardId(w,a),c=db.cards[id]
+  const [lemma,root,gloss,pos]=readings(w,a,lookupLexicon||{})[0]||[]
+  return {w,a,id,c,lemma:c?.lemma||lemma||a?.lemma,root:c?.r??a?.root??root,
+    pos:c?.pos||a?.pos||pos,gloss:a?.gloss||gloss||'',meaning:c?.m?.trim()||a?.gloss||a?.phrase||gloss||''}
+}
+function wordFacts(i){
+  const {w,a,id,c,lemma,root,pos,gloss,meaning}=pickedInfo(i)
+  const part=(pos||'').split(' + ').map(p=>tags[p]||p.replaceAll('_',' ')).join(' + ')
+  const count=active.counts.get(id)||1
+  const fact=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+  const rowText=(label,value)=>value?'<p><small>'+label+'</small> '+esc(value)+'</p>':''
+  $('#word-facts').innerHTML=fact('Lemma',lemma?ar(lemma):'Unavailable')+
+    fact('Root',root?'<a href="#roots/'+encodeURIComponent(root)+'" title="Open root family">'+ar(root)+' ↗</a>':'—')+
+    fact('Part of speech',esc(part||'Unclassified'))+fact('In this reading',count+(count===1?' time':' times'))
+  $('#word-context').innerHTML=rowText('Dictionary',gloss!==meaning?gloss:'')+
+    rowText('Estimated match',a?.phrase!==meaning?a?.phrase:'')+rowText('Grammar',describe(a?.features))
+  $('#picked-level').textContent=visibleLevel(c?.rating)
+  $('#quick-levels').innerHTML=levels.map((_,n)=>'<button class="level'+n+'" aria-pressed="'+(c?.rating===n)+'" title="Shortcut '+n+'">'+n+' '+visibleLevel(n)+'</button>').join('')
+  $('#quick-levels').querySelectorAll('button').forEach((b,n)=>b.onclick=()=>saveReaderWord(i,n))
+  saveWord.disabled=!!c
+  saveWord.textContent=c?'Saved ✓':'Save word'
+  saveWord.onclick=()=>saveReaderWord(i)
+  listenWord.textContent=a?.recording?'Play audio':'Listen'
+  listenWord.onclick=()=>{if(a?.recording)playWord(a.recording);else speak(w)}
+  $('#word-audio').innerHTML=a?.recording?'<span id="playStatus">Quran.com · online'+(a.recording[1]?' · shared recording '+esc(a.recording[1]):'')+'</span>':''
+  $('#word-notes').innerHTML=rowText('Notes',c?.note)+formationPanel(a,c)
+}
+function keepVisible(el){
+  const r=el.getBoundingClientRect(), panel=wordBar.getBoundingClientRect()
+  const bottom=matchMedia('(min-width:1050px)').matches?innerHeight:panel.top
+  if(r.bottom>bottom-6||r.top<0)window.scrollBy(0,r.top+r.height/2-bottom/2)
+}
 function pinWord(el){
   previewWord(el,true,true)
-  const r=el.getBoundingClientRect()
-  if(r.bottom>wordBar.getBoundingClientRect().top-6||r.top<0)el.scrollIntoView({block:'center'})
+  keepVisible(el)
 }
 function openWordDetails(){
   if(!currentWord)return
@@ -597,6 +646,7 @@ document.addEventListener('click',e=>{
   if(pinned&&!wordBar.contains(e.target)&&!e.target.closest('.reading .word'))clearPreview()
 },true)
 function clearPreview(){
+  if(pinned)stopRecording()
   pinned=false
   wordBar.hidden=true
   document.body.classList.remove('hasWordBar')
@@ -617,7 +667,7 @@ function placePreview(){
 }
 function previewWord(el,keyboard=false,pin=false){
   if(!el?.isConnected || dlg.open)return
-  if(currentWord!==el)clearPreview()
+  if(currentWord!==el){if(pin&&pinned){currentWord?.removeAttribute('aria-pressed');stopRecording()}else clearPreview()}
   currentWord=el
   keyboardWord=keyboard
   pinned=pin
@@ -636,10 +686,21 @@ function previewWord(el,keyboard=false,pin=false){
   const gloss=card?.m?.trim()||a?.gloss||a?.phrase
   const show=value=>{
     if(currentWord!==el || dlg.open)return
-    if(pinned){wordBar.querySelector('[dir=auto]').textContent=value;return}
+    if(pinned){
+      $('#picked-meaning').textContent=value
+      wordFacts(i)
+      wordBar.scrollTop=0
+      return
+    }
     tip.textContent=value
     tip.hidden=false
     placePreview()
+  }
+  if(pin&&!lookupLexicon&&(!a?.gloss||!a?.lemma)){
+    load('lex').then(lex=>{
+      lookupLexicon=lex
+      if(currentWord===el&&pinned&&!dlg.open)wordFacts(i)
+    }).catch(()=>{})
   }
   if(gloss)return show(gloss)
   if(lookupLexicon)return show(readings(w,a,lookupLexicon)[0]?.[2]||'No meaning available')
