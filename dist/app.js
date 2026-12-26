@@ -45,7 +45,7 @@ const cards = () => Object.values(db.cards),
   btn = (label, action, cl = '') => '<button class="' + cl + '" onclick="' + action + '">' + label + '</button>',
   go = (label, path, cl = '') => '<a class="btn ' + cl + '" href="#' + path + '">' + label + '</a>',
   ar = x => '<bdi lang="ar">' + esc(x) + '</bdi>',
-  title = x => '<h1 dir="auto">' + esc(x) + '</h1>',
+  title = x => '<h1 dir="auto">' + esc(x) + (helpText.has(x)?infoButton(x):'') + '</h1>',
   row = (a, b) => '<div class="row">' + a + b + '</div>',
   actions = (...a) => '<div class="actions">' + a.join('') + '</div>'
 
@@ -418,7 +418,7 @@ function csv(anki = false) {
 function settings() {
   main.innerHTML = title('Settings') + '<div class="panel"><h2>Reading</h2>' + actions(btn('Toggle dark mode',
       'db.dark=!db.dark;save();route()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
-    '<div class="ar center">جذور اللغة العربية</div></div><div class="panel"><h2>Backup and transfer</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
+    '<div class="ar center">جذور اللغة العربية</div></div><div class="panel"><h2>Backup and transfer'+infoButton('Backup and transfer')+'</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
     btn('Download backup', 'backup()', 'primary') +
     '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. New text imports are disabled.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
     credit('q') + credit('h') +
@@ -514,7 +514,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v789ad00629daa2'
+const CACHE = 'juthoor-vd5469f773ede4e'
 async function route() {
   clearPreview()
   let seq = ++token,
@@ -582,13 +582,14 @@ wordBar.innerHTML=`
     <small id="word-audio" role="status"></small>
     <dl id="word-facts"></dl>
     <div id="word-context"></div>
-    <details id="grammar-section"><summary>Grammar</summary><div id="grammar-lesson"></div></details>
-    <div class="word-status"><strong>Rate this word</strong><small id="picked-level"></small></div>
+    <details id="grammar-section"><summary><span>Grammar${infoButton('Grammar')}</span></summary><div id="grammar-lesson"></div></details>
+    <div class="word-status"><strong>Rate this word${infoButton('Rate this word')}</strong><small id="picked-level"></small></div>
     <div id="quick-levels" role="group" aria-label="Learning level"></div>
     <div id="word-notes"></div>
   </div>`
 document.body.append(wordBar)
 const [nextWord,previousWord,closeWord]=wordBar.querySelectorAll('.word-heading button')
+closeWord.insertAdjacentHTML('beforebegin',infoButton('Word controls'))
 const [listenWord,saveWord,wordDetails]=wordBar.querySelectorAll('.word-actions button')
 let pinned=false
 closeWord.onclick=()=>clearPreview()
@@ -602,7 +603,7 @@ function wordFacts(i){
   const {w,a,id,c,lemma,root,pos,gloss,meaning}=pickedInfo(i)
   const part=(pos||'').split(' + ').map(p=>tags[p]||p.replaceAll('_',' ')).join(' + ')
   const count=active.counts.get(id)||1
-  const fact=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'
+  const fact=(label,value)=>'<div><dt>'+label+infoButton(label)+'</dt><dd>'+value+'</dd></div>'
   const rowText=(label,value)=>value?'<p><small>'+label+'</small> '+esc(value)+'</p>':''
   $('#word-facts').innerHTML=fact('Lemma',lemma?ar(lemma):'Unavailable')+
     fact('Root',root?'<a href="#roots/'+encodeURIComponent(root)+'" title="Open root family">'+ar(root)+' ↗</a>':'—')+
@@ -645,7 +646,7 @@ wordDetails.onclick=openWordDetails
 nextWord.onclick=()=>moveWord('ArrowLeft')
 previousWord.onclick=()=>moveWord('ArrowRight')
 document.addEventListener('click',e=>{
-  if(pinned&&!wordBar.contains(e.target)&&!e.target.closest('.reading .word'))clearPreview()
+  if(pinned&&!e.target.closest('.info-dot')&&!wordBar.contains(e.target)&&!e.target.closest('.reading .word'))clearPreview()
 },true)
 function clearPreview(){
   if(pinned)stopRecording()
@@ -774,6 +775,7 @@ function moveWord(key){
   if(keepPin)pinWord(next);else previewWord(next,true)
 }
 
+installHelp()
 window.onhashchange = route;
 route()
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => msg('Offline access unavailable'))

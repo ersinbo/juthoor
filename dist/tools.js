@@ -63,7 +63,7 @@ function redraw() {
 }
 
 function colorsPanel() {
-  return '<section class="panel"><h2>Word colors</h2>' + actions(...Object.keys(learningPalettes).map((k, i) => btn(
+  return '<section class="panel"><h2>Word colors'+infoButton('Word colors')+'</h2>' + actions(...Object.keys(learningPalettes).map((k, i) => btn(
       learningPalettes[k].name, 'useColors(' + i + ')'))) + '<p class="muted">Customize the current ' + (db.dark ? 'dark' :
       'light') + ' theme.</p><div class="actions">' + palette().map((v, i) => '<label class="badge level' + i + '">' +
       visibleLevel(i) + '<input type="color" value="' + v + '" onchange="setColor(' + i + ',this.value)"></label>').join(
@@ -119,7 +119,7 @@ function pageStats() {
 
 function readerTools() {
   const pages = active.pages
-  return '<details class="readingTools"><summary>Reading options</summary>' + readerPrefs() + actions(btn('Focus mode',
+  return '<details class="readingTools"><summary>Reading options'+infoButton('Reading options')+'</summary>' + readerPrefs() + actions(btn('Focus mode',
       'focusReader()'), btn(db.continuous ? 'Page mode' : 'Continuous reading', 'changeMode()'), btn('Export to Anki',
       'anki(true)'), btn('Listen to page', 'speak(words.join(\' \'))'), btn('Stop audio',
       'stopRecording();window.speechSynthesis?.cancel()')) +
@@ -419,7 +419,7 @@ function explain(a) {
 
 function formationPanel(a, c) {
   const value = c?.formation || explain(a)
-  return value ? '<details class="passage"><summary>How this word is formed</summary><p dir="auto">' + esc(value) +
+  return value ? '<details class="passage"><summary>How this word is formed'+infoButton('How this word is formed')+'</summary><p dir="auto">' + esc(value) +
     '</p><small>Based on stored morphology. Check the reading in context.</small></details>' : ''
 }
 let scrolling
@@ -500,4 +500,113 @@ function readingBadge(x) {
   const f = db.pos[x.id]?.familiarity
   if (!f || !Number.isSafeInteger(f.count) || !Number.isSafeInteger(f.known)) return ''
   return ' · ' + f.count + ' words · ' + Math.round(100 * f.known / Math.max(1, f.count)) + '% known at last read'
+}
+
+// Shared contextual help. Keep one tooltip outside scrolling reader panels.
+const helpText = new Map(Object.entries({
+  'Word controls':'Listen plays the word. Save adds it to vocabulary without a rating. Details opens editing, examples and related words.',
+  'Lemma':'The dictionary form of this word. For example, “books” is looked up under “book”.',
+  'Root':'The Arabic letters shared by related words. Follow the link to explore the family, such as كِتَاب and كَاتِب from ك ت ب.',
+  'Part of speech':'The job of this word in the passage, such as a noun, verb or preposition. A plus sign separates attached parts.',
+  'In this reading':'Counts occurrences of this entry in the entire open reading, including other pages. It does not count clicks.',
+  'Grammar':'Open the explanation of case, endings, gender and other features available for this occurrence.',
+  'How this word is formed':'See how the root, recognized patterns and attached parts contribute to this word’s form.',
+  'Rate this word':'Choose how easily you recalled the meaning. A rating saves the word and schedules its next review. Keys 0–5 do the same.',
+  'Reading options':'Change spacing, diacritics and page length, switch reading modes, listen or export cards.',
+  'Vocabulary':'Search and edit saved words, filter by root or difficulty, and export your cards.',
+  'Review':'Recall the meaning before revealing it. Your rating determines when the card returns.',
+  'Root families':'Search Arabic roots and English meanings, then open a family to see related forms and Qur’an occurrences.',
+  'Your library':'Choose a collection or resume your last passage. Your reading position is saved in this browser.',
+  'Progress':'See completed readings, saved vocabulary and review activity. Each rating counts as one review.',
+  'Backup and transfer':'Download your progress before changing devices. Import replaces the receiving browser’s progress.',
+  'Word colors':'Choose a palette or adjust individual level colours. Changing colours does not change ratings.',
+  'Next word':'Move one word forward in Arabic reading order. Shortcut: Left arrow.',
+  'Previous word':'Move one word back in Arabic reading order. Shortcut: Right arrow.',
+  'Close word panel':'Clear the pinned selection and return to hover previews.',
+  'Listen':'Hear this Arabic word using your device’s speech voice.',
+  'Play audio':'Stream the recorded pronunciation from Quran.com. Requires internet.',
+  'Play recording':'Stream the recorded pronunciation from Quran.com. Requires internet.',
+  'Save word':'Keep this word in Vocabulary without changing its review level.',
+  'Saved ✓':'This word is already in Vocabulary. Use Details to edit it.',
+  'Details':'Edit the meaning, lemma, root and notes, or explore examples in context.',
+  'In this passage':'See the selected word in its surrounding text and the available English translation.',
+  'Qur’an examples & root connections':'Find matching words, related roots and curated notes across the Qur’an.',
+  'A−':'Make the Arabic text smaller.',
+  'A+':'Make the Arabic text larger.',
+  'English on':'Show the English translation under each passage.',
+  'English off':'Hide the translation to practise reading Arabic.',
+  'Focus mode':'Hide site navigation to give the passage more room. Press Escape to return.',
+  'Continuous reading':'Read the full text by scrolling instead of turning pages.',
+  'Page mode':'Divide the reading into pages and resume at the current section.',
+  'Hide diacritics':'Hide vowel marks while reading. The original Arabic text is preserved.',
+  'Show diacritics':'Restore the original vowel marks in this reading.',
+  'Listen to page':'Read the displayed Arabic aloud using your device’s voice.',
+  'Stop audio':'Stop the current recording or device speech.',
+  'Export to Anki':'Choose the levels and examples to include in a flashcard import file.',
+  'Download CSV':'Download all saved vocabulary as a spreadsheet-compatible file.',
+  'Review history':'See your latest 100 ratings and their times in UTC.',
+  'Reveal answer':'Show the meaning and rate how well you remembered it.',
+  'Download backup':'Save a private JSON copy of your progress and preferences.',
+  'Level':'Filter vocabulary by its most recent rating.',
+  'Sort':'Order vocabulary by lemma, next review or recent ratings.',
+  'Settings':'Adjust reading preferences and colours or transfer your progress.',
+  'Page':'Jump to a different page of the current reading.',
+  'Words per page':'Set a target page length. Whole verses stay together.',
+  'Line spacing':'Control the vertical space between Arabic lines.'
+}))
+const ratingHelp=[
+  'Unknown · Review again in 10 minutes. Resets the repetition count.',
+  'Seen · You recognize the word but cannot recall it yet. Review in at least one day.',
+  'Hard · Recall took effort. Review in at least one day.',
+  'Good · You recalled the meaning. The first two Good intervals are one and six days.',
+  'Easy · You remembered quickly. The next interval is at least four days.',
+  'Very easy · You know it confidently. The next interval is at least seven days.'
+]
+function infoButton(label){
+  return '<button type="button" class="info-dot" data-help="'+esc(label)+'" aria-label="About '+esc(label)+'"></button>'
+}
+function installHelp(){
+  const bubble=document.createElement('div')
+  bubble.id='control-help'
+  bubble.setAttribute('role','tooltip')
+  bubble.hidden=true
+  let owner
+  function hide(){
+    owner?.removeAttribute('aria-describedby')
+    owner=null
+    bubble.hidden=true
+  }
+  function show(el){
+    if(!el||el.matches('.word'))return
+    const level=el.closest('#quick-levels,.ratings,#answerLevels')&&el.className.match(/\blevel(\d)\b/)
+    const label=el.dataset.help||el.getAttribute('aria-label')||(el.tagName==='SELECT'?el.closest('label')?.firstChild?.textContent:el.textContent)?.trim()
+    const text=level?ratingHelp[Number(level[1])]:helpText.get(label)
+    if(!text)return
+    hide()
+    owner=el
+    if(el.title)el.removeAttribute('title')
+    el.setAttribute('aria-describedby',bubble.id)
+    ;(el.closest('dialog')||document.body).append(bubble)
+    bubble.textContent=text
+    bubble.hidden=false
+    const r=el.getBoundingClientRect(),width=bubble.offsetWidth,height=bubble.offsetHeight
+    bubble.style.left=Math.max(8,Math.min(innerWidth-width-8,r.left+(r.width-width)/2))+'px'
+    const y=r.top>height+12?r.top-height-8:r.bottom+8
+    bubble.style.top=Math.max(6,Math.min(innerHeight-height-6,y))+'px'
+  }
+  const target=e=>e.target.closest('button,summary,select,nav a,#settings')
+  document.addEventListener('pointerover',e=>{if(e.pointerType!=='touch'&&target(e)!==owner)show(target(e))})
+  document.addEventListener('pointerout',e=>{if(owner&&owner.contains(e.target)&&!owner.contains(e.relatedTarget))hide()})
+  document.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(target(e))})
+  document.addEventListener('focusout',e=>{if(owner===e.target)hide()})
+  document.addEventListener('click',e=>{
+    const dot=e.target.closest('.info-dot')
+    if(dot){e.preventDefault();e.stopPropagation();show(dot)}
+    else hide()
+  },true)
+  document.addEventListener('keydown',e=>{if(owner&&e.key==='Escape'){hide();e.preventDefault();e.stopImmediatePropagation()}},true)
+  window.addEventListener('scroll',hide,true)
+  window.addEventListener('resize',hide)
+  window.addEventListener('blur',hide)
+  window.addEventListener('hashchange',hide)
 }

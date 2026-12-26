@@ -174,7 +174,7 @@ function schedule(c, i) {
 function progress() {
   const list = cards(),
     today = new Date().toISOString().slice(0, 10)
-  return '<section class="panel">' + row('<h2>Progress</h2>', go('Vocabulary', 'vocabulary')) + '<p>' + Object.values(db.pos)
+  return '<section class="panel">' + row('<h2>Progress'+infoButton('Progress')+'</h2>', go('Vocabulary', 'vocabulary')) + '<p>' + Object.values(db.pos)
     .filter(p => p.done).length + ' completed · ' + list.length + ' saved words · ' + db.reviews.length + ' reviews</p>' +
     actions(...levels.map((l, i) => '<span class="badge level' + i + '">' + l + ' ' + list.filter(c => c.rating === i)
       .length + '</span>')) + '<p class="muted">' + db.reviews.filter(r => new Date(r[2]).toISOString().slice(0, 10) ===

@@ -55,3 +55,12 @@ body .level5{background:var(--bg5);color:var(--fg5)}
 #quick-levels .level3 span{background:var(--bg3);color:var(--fg3)}
 #quick-levels .level4 span{background:var(--bg4);color:var(--fg4)}
 #quick-levels .level5 span{background:var(--bg5);color:var(--fg5)}
+body button.info-dot,#word-bar button.info-dot{display:inline-grid;place-items:center;vertical-align:middle;border:1px solid currentColor;color:var(--mute);background:transparent;border-radius:50%;width:17px;height:17px;font:700 12px/1 Georgia,serif;padding:0;margin:0 0 0 5px;cursor:help;flex:none}
+.info-dot::before{content:'i'}
+body button.info-dot:hover,body button.info-dot:focus-visible,#word-bar button.info-dot:hover{background:var(--accent);color:white;text-decoration:none}
+#control-help{position:fixed;z-index:1000;margin:0;pointer-events:none;max-width:min(265px,calc(100vw - 16px));padding:10px 13px;border-radius:10px;background:#153f35;color:#fffdf6;font:500 14px/1.45 system-ui;text-align:left;box-shadow:0 5px 20px #0002;overflow-wrap:anywhere}
+.dark #control-help{background:#edf5ee;color:#153f35}
+#word-bar .word-heading .info-dot{margin-left:auto;width:20px;height:20px}
+#word-bar .word-heading button:last-child{margin-left:0}
+@media(max-width:600px){#word-facts{grid-template-columns:repeat(2,1fr)}}
+.readingTools>summary .info-dot,.passage>summary .info-dot{float:right;margin:2px 3px 0 8px}
