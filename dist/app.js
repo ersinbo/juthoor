@@ -514,7 +514,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v6893391658d20b'
+const CACHE = 'juthoor-v789ad00629daa2'
 async function route() {
   clearPreview()
   let seq = ++token,
@@ -572,18 +572,19 @@ wordBar.hidden=true
 wordBar.setAttribute('aria-label','Selected word')
 wordBar.innerHTML=`
   <div class="word-heading">
-    <button aria-label="Next word" title="Next word">←</button>
-    <div aria-live="polite"><bdi lang="ar"></bdi><div id="picked-meaning" dir="auto"></div></div>
-    <button aria-label="Previous word" title="Previous word">→</button>
+    <button aria-label="Next word" title="Next word">← Next</button>
+    <button aria-label="Previous word" title="Previous word">Prev →</button>
     <button aria-label="Close word panel" title="Close">×</button>
   </div>
   <div class="word-body">
-    <dl id="word-facts"></dl>
-    <div id="word-context"></div>
-    <div class="word-status"><strong>Learning status</strong><small id="picked-level"></small></div>
-    <div id="quick-levels"></div>
+    <div class="word-title" aria-live="polite"><bdi lang="ar"></bdi><div id="picked-meaning" dir="auto"></div></div>
     <div class="word-actions"><button>Listen</button><button>Save word</button><button class="primary">Details</button></div>
     <small id="word-audio" role="status"></small>
+    <dl id="word-facts"></dl>
+    <div id="word-context"></div>
+    <details id="grammar-section"><summary>Grammar</summary><div id="grammar-lesson"></div></details>
+    <div class="word-status"><strong>Rate this word</strong><small id="picked-level"></small></div>
+    <div id="quick-levels" role="group" aria-label="Learning level"></div>
     <div id="word-notes"></div>
   </div>`
 document.body.append(wordBar)
@@ -607,9 +608,10 @@ function wordFacts(i){
     fact('Root',root?'<a href="#roots/'+encodeURIComponent(root)+'" title="Open root family">'+ar(root)+' ↗</a>':'—')+
     fact('Part of speech',esc(part||'Unclassified'))+fact('In this reading',count+(count===1?' time':' times'))
   $('#word-context').innerHTML=rowText('Dictionary',gloss!==meaning?gloss:'')+
-    rowText('Estimated match',a?.phrase!==meaning?a?.phrase:'')+rowText('Grammar',describe(a?.features))
+    rowText('Estimated match',a?.phrase!==meaning?a?.phrase:'')
+  $('#grammar-lesson').innerHTML=grammarLesson(w,a)
   $('#picked-level').textContent=visibleLevel(c?.rating)
-  $('#quick-levels').innerHTML=levels.map((_,n)=>'<button class="level'+n+'" aria-pressed="'+(c?.rating===n)+'" title="Shortcut '+n+'">'+n+' '+visibleLevel(n)+'</button>').join('')
+  $('#quick-levels').innerHTML=levels.map((_,n)=>'<button class="level'+n+'" aria-pressed="'+(c?.rating===n)+'" title="Shortcut '+n+'"><span aria-hidden="true">'+(c?.rating===n?'✓':n)+'</span>'+visibleLevel(n)+'</button>').join('')
   $('#quick-levels').querySelectorAll('button').forEach((b,n)=>b.onclick=()=>saveReaderWord(i,n))
   saveWord.disabled=!!c
   saveWord.textContent=c?'Saved ✓':'Save word'
@@ -667,7 +669,7 @@ function placePreview(){
 }
 function previewWord(el,keyboard=false,pin=false){
   if(!el?.isConnected || dlg.open)return
-  if(currentWord!==el){if(pin&&pinned){currentWord?.removeAttribute('aria-pressed');stopRecording()}else clearPreview()}
+  if(currentWord!==el){$('#grammar-section').open=false;if(pin&&pinned){currentWord?.removeAttribute('aria-pressed');stopRecording()}else clearPreview()}
   currentWord=el
   keyboardWord=keyboard
   pinned=pin
@@ -677,7 +679,7 @@ function previewWord(el,keyboard=false,pin=false){
     tip.hidden=true
     wordBar.hidden=false
     document.body.classList.add('hasWordBar')
-    wordBar.querySelector('bdi').textContent=words[Number(el.dataset.index)]
+    wordBar.querySelector('.word-title bdi').textContent=words[Number(el.dataset.index)]
     previousWord.disabled=Number(el.dataset.index)===0&&(db.continuous||page===0)
     nextWord.disabled=Number(el.dataset.index)===words.length-1&&(db.continuous||page===active.pages.length-1)
   }else el.setAttribute('aria-describedby',tip.id)

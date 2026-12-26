@@ -18,20 +18,40 @@ body .level5{background:var(--bg5);color:var(--fg5)}
 .reading .word[aria-describedby="word-preview"]{outline:2px solid var(--accent);outline-offset:1px}
 .reading .word[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px;box-shadow:inset 0 -4px #dca549}
 #word-bar:not([hidden]){position:fixed;z-index:9;right:max(22px,calc((100vw - 1200px)/2));top:96px;width:334px;max-height:calc(100dvh - 116px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 26px #102e281a;background:var(--card);overflow-wrap:anywhere;font-size:14px}
-.word-heading,.word-actions,.word-status{display:flex;align-items:center;gap:6px;justify-content:space-between}
-.word-heading{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;z-index:1}
-.word-heading>div{text-align:center;flex:1;font-weight:650;line-height:1.35;max-height:17dvh;overflow:auto}
-.word-heading bdi{font:32px/1.6 Naskh}.word-heading button{font-size:19px;width:34px;padding:6px 0}.word-heading button:last-child{background:none;color:var(--mute)}
-.word-body{padding:14px 16px}.word-body small{font-size:12px}
-#word-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--soft);border-radius:12px;padding:12px}
+.word-heading,.word-status,.word-actions{display:flex;align-items:center;gap:7px}
+.word-heading{position:sticky;top:0;z-index:1;background:var(--card);padding:9px 16px;border-bottom:1px solid var(--line)}
+.word-heading button{padding:7px 10px;font-size:13px;border-radius:8px;color:var(--ink);background:var(--soft)}
+.word-heading button:last-child{margin-left:auto;background:transparent;font-size:23px;padding:0 6px}
+.word-body{padding:10px 17px 16px}.word-title{text-align:center}.word-title bdi{font:36px/1.45 Naskh}.word-title div{font-size:17px;font-weight:650}
+.word-actions{margin:12px 0}.word-actions button{flex:1;padding:10px 2px;font-size:13px;border:1px solid var(--accent);border-radius:9px}
+.word-actions button:not(.primary){background:var(--card);color:var(--ink)}.word-actions button:disabled{opacity:1;border-color:transparent;background:var(--soft);color:var(--mute)}
+.word-body small{font-size:12px}#word-audio:not(:empty){display:block;margin-bottom:8px}
+#word-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
 #word-facts dt{color:var(--mute);font-size:12px}#word-facts dd{margin:0;font-weight:600;text-transform:capitalize}
-#word-facts bdi{font:26px/1.45 Naskh}#word-facts a{text-decoration:underline;text-underline-offset:4px}
-#word-context p,#word-notes p{margin:8px 0}.word-status{margin:12px 0 7px}
-#quick-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#quick-levels button,.word-actions button{font-size:12px;padding:10px 3px;border-radius:9px}
-#quick-levels button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
-.word-actions{margin-top:12px}.word-actions button{flex:1}
+#word-facts bdi{font:25px/1.35 Naskh}#word-facts a{text-decoration:underline;text-underline-offset:4px}
+#word-context p,#word-notes p{margin:6px 0}
+#grammar-section{background:var(--soft);border-radius:11px;margin-top:3px}
+#grammar-section summary{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+#grammar-section summary::-webkit-details-marker{display:none}
+#grammar-section summary:after{content:'＋';font-size:18px;line-height:1}
+#grammar-section[open] summary:after{content:'−'}
+#grammar-lesson{padding:0 14px 5px}#grammar-lesson>div{border-top:1px solid var(--line);padding:10px 0}
+#grammar-lesson p{margin:3px 0;font-size:14px;line-height:1.55}#grammar-lesson p.ar{font:23px/1.8 Naskh}
+.word-status{justify-content:space-between;margin:18px 0 9px}
+#quick-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#quick-levels button{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px;font:600 13px system-ui}
+#quick-levels button span{width:24px;line-height:24px;border-radius:50%;font-weight:700}
+#quick-levels button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+#quick-levels button[aria-pressed=true] span{background:var(--accent);color:white}
+#word-bar button:hover:not(:disabled),#grammar-section summary:hover{filter:brightness(.95);text-decoration:none}
+#word-bar :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#word-notes details{margin-top:16px;padding-top:12px}
 @media(min-width:1050px){.hasWordBar main{max-width:1250px;padding-right:388px}.hasWordBar .reading{margin-inline:auto}}
-@media(max-width:1049px){#word-bar:not([hidden]){top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(590px,calc(100vw - 20px));max-height:43dvh}.hasWordBar main{padding-bottom:60dvh}.word-body{padding:9px 12px}.word-heading{padding:6px 10px}.word-heading bdi{font-size:25px}#word-facts{grid-template-columns:repeat(4,1fr);padding:8px;gap:5px}#word-facts bdi{font-size:22px}#word-facts dd{font-size:13px}#word-facts dt{font-size:11px}}
+@media(max-width:1049px){#word-bar:not([hidden]){top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(590px,calc(100vw - 20px));max-height:48dvh}.hasWordBar main{padding-bottom:65dvh}.word-body{padding:8px 13px 15px}.word-heading{padding:5px 12px}.word-title{display:flex;align-items:center;justify-content:center;gap:12px}.word-title bdi{font-size:28px}.word-title div{font-size:15px}.word-actions{margin:7px 0 10px}#word-facts{grid-template-columns:repeat(4,1fr);padding:8px 0;gap:6px}#word-facts bdi{font-size:22px}#word-facts dd{font-size:13px}#word-facts dt{font-size:11px}.word-body button,.word-body summary{scroll-margin-block:55px 10px}}
 @media(max-width:850px){#word-bar:not([hidden]){bottom:calc(68px + env(safe-area-inset-bottom))}.focusReader #word-bar:not([hidden]){bottom:10px}}
-@media(max-width:1049px){.word-actions{position:sticky;bottom:-1px;padding:5px 0;background:var(--card);margin-top:5px}.word-body{padding-bottom:2px}.word-body button{scroll-margin-block:85px 56px}}
+#quick-levels .level0 span{background:var(--bg0);color:var(--fg0)}
+#quick-levels .level1 span{background:var(--bg1);color:var(--fg1)}
+#quick-levels .level2 span{background:var(--bg2);color:var(--fg2)}
+#quick-levels .level3 span{background:var(--bg3);color:var(--fg3)}
+#quick-levels .level4 span{background:var(--bg4);color:var(--fg4)}
+#quick-levels .level5 span{background:var(--bg5);color:var(--fg5)}

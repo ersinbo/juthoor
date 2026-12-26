@@ -223,3 +223,113 @@ const sampleGlosses = {
   s1: 'in|the morning|went out|Layla|to|the garden|saw|a tree|large|and flowers|beautiful|sat|under|the tree|and read|a story|short|was|the weather|calm|and the sun|warm|said|every|day|an opportunity|to learn|something|new'
     .split('|')
 }
+
+// Explain the selected occurrence, keeping grammatical case distinct from
+// syntactic role unless the reading has a checked example.
+function grammarLesson(w,a){
+  const f=a?.features||{},codes=typeof f==='string'?f.split(' · '):[]
+  const pos=(a?.pos||'').split(' + ')
+  const rows=[]
+  function add(label,text){if(text)rows.push('<div><strong>'+esc(label)+'</strong><p>'+esc(text)+'</p></div>')}
+  const has=t=>codes.includes(t)
+  const verb=pos.includes('V')||pos.includes('verb')
+  const noun=pos.includes('N')||pos.includes('noun')
+  const adj=pos.includes('ADJ')||pos.includes('adj')
+  const tagsOfWord=codes.find(x=>/^[123]?[MF]?[SDP]$/.test(x))||''
+  const gender=({m:'M',f:'F'})[f.gen]||tagsOfWord.match(/[MF]/)?.[0]||(has('M')?'M':has('F')?'F':'')
+  const number=({s:'S',d:'D',p:'P'})[f.num]||tagsOfWord.slice(-1)
+  const person=Number(f.per)||Number(tagsOfWord[0])
+  const grammaticalCase=({a:'ACC',n:'NOM',g:'GEN'})[f.cas]||codes.find(x=>['ACC','NOM','GEN'].includes(x))
+  const indefinite=f.stt==='i'||has('INDEF')
+  const article=pos.includes('DET')||f.prc0==='Al_det'
+  const ending=w.includes('ً')?'an':w.includes('ٌ')?'un':w.includes('ٍ')?'in':''
+  const sentence=a?.part?.a||''
+  const example=sampleGrammar[active.x.id]?.[Number(currentWord?.dataset.index)]
+  if(example)add('In this sentence',example)
+  if(ending&&indefinite)add('Ending · tanwīn','The double vowel mark gives the ending “-'+ending+'” when read in connected speech. Here it marks an indefinite form.'+(ending==='an'&&w.endsWith('ا')?' The final alif supports the written ending.':''))
+  if(grammaticalCase==='ACC')add('Accusative · مَنْصُوب','Direct objects normally take this case. It can also mark other roles, such as expressions of time or manner.')
+  if(grammaticalCase==='NOM')add('Nominative · مَرْفُوع','This is the usual case for the subject of a verb and for the topic of a nominal sentence.')
+  if(grammaticalCase==='GEN')add('Genitive · مَجْرُور','A noun takes this case after a preposition or as the second noun in a possessive construction (iḍāfa).')
+  if(article)add('Definite article · الـ','The attached article points to a specific or identifiable noun. On an adjective it can mark agreement with a definite noun.')
+  else if(indefinite)add('Indefinite · نَكِرَة','The form does not identify a particular item.'+(noun&&number==='S'?' English often uses “a” or “an” here.':''))
+  else if(f.stt==='d')add('Definite · مَعْرِفَة','The form refers to something identifiable in context.')
+  if(pos.includes('P')||pos.includes('prep')||/_prep$/.test(f.prc1||''))add('Preposition','A preposition connects a noun or pronoun to the rest of the sentence and governs the genitive case.')
+  if(pos.includes('CONJ')||pos.includes('conj'))add('Conjunction','This links words or clauses. Arabic can attach a conjunction directly to the next word.')
+  if(pos.includes('PRON')||pos.includes('pron')||f.enc0&&f.enc0!=='0'&&f.enc0!=='na')add('Pronoun','A pronoun stands for someone or something. When attached to a noun it can indicate possession, and on a verb it can indicate the object.')
+  if(pos.includes('NEG')||pos.includes('part_neg'))add('Negation','This particle makes the following expression negative.')
+  if(pos.includes('REL'))add('Relative pronoun','This introduces a clause describing a person or thing, like “who” or “which”.')
+  if(pos.includes('DEM'))add('Demonstrative','This points to someone or something, like “this” or “that”.')
+  if(adj)add('Adjective · صِفَة','A descriptive adjective usually follows its noun and agrees with it in case and definiteness.')
+  if(verb||has('PERF')||has('IMPF')||has('IMPV')){
+    if(f.asp==='p'||has('PERF'))add('Perfect · مَاضٍ','The action is presented as a whole, usually as something that happened in the past.')
+    if(f.asp==='i'||has('IMPF'))add('Imperfect · مُضَارِع','This form can describe an ongoing, habitual or future action. Context determines the time.')
+    if(f.asp==='c'||has('IMPV'))add('Imperative · أَمْر','This form directly asks or tells someone to do something.')
+    if(f.vox==='p'||has('PASS'))add('Passive voice','The verb focuses on what happened to the grammatical subject without naming the doer.')
+    else if(f.vox==='a')add('Active voice','The subject performs the action.')
+  }
+  if(has('PCPL'))add('Participle',has('PASS')?'This derived form describes someone or something affected by the action.':'This derived form describes a participant in an action or a resulting state.')
+  if(has('VN'))add('Verbal noun · مَصْدَر','This names the action itself without assigning a tense.')
+  if(person)add(['','First person','Second person','Third person'][person],['','Refers to the speaker, alone or with others.','Refers to the person or people being addressed.','Refers to someone or something being spoken about.'][person])
+  if(number)add(({S:'Singular · مُفْرَد',D:'Dual · مُثَنَّى',P:'Plural · جَمْع'})[number],({S:'This form marks one person or thing.',D:'This form marks exactly two people or things.',P:'This form marks a group of more than two.'})[number])
+  if(gender)add(gender==='M'?'Masculine · مُذَكَّر':'Feminine · مُؤَنَّث',noun?'Grammatical gender affects agreement with adjectives and other related words. It applies to objects as well as people.':'This form carries grammatical gender through agreement.')
+  if(!rows.length)add('Limited analysis','No detailed grammar was verified for this occurrence. Use the surrounding words to check its role.')
+  return rows.join('')+(sentence?'<div><strong>In context</strong><p class="ar" lang="ar">'+highlight(sentence.split(/[.؟!\n]/).find(x=>x.includes(w))||w,w)+'</p></div>':'')
+}
+const sampleGrammar={
+ s0:[
+ 'كَتَبَ means “he wrote”. The final fatḥa belongs to the past-tense verb. The next word names the writer.',
+ 'Who wrote? الْكَاتِبُ is the subject of كَتَبَ. The final ḍamma (ـُ) marks the nominative.',
+ 'What did the writer write? كِتَابًا means “a book”, the direct object of كَتَبَ (wrote). الْكَاتِبُ (the writer) is the subject.',
+ 'فِي means “in”. Together with الْمَكْتَبَةِ it tells us where the writing happened.',
+ 'The preposition فِي puts الْمَكْتَبَةِ in the genitive. Listen for the final -i in connected speech.',
+ 'ذَهَبَ means “went”. The next noun tells us who went.',
+ 'الطَّالِبُ is the subject of ذَهَبَ. The final -u marks the nominative.',
+ 'إِلَى introduces the destination. The noun that follows it is genitive.',
+ 'Here الْمَكْتَبَةِ is the destination. The ending -i follows the preposition إِلَى.',
+ 'The subject of قَرَأَ is understood from the verb and the preceding sentence. It is the student who read.',
+ 'What did the student read? كِتَابًا is the direct object of قَرَأَ (read). The adjective جَدِيدًا (new) agrees with it.',
+ 'جَدِيدًا describes كِتَابًا. Both are masculine, singular, indefinite and accusative.',
+ 'عَنِ means “about”. The final -i helps connect the preposition to the next word beginning with the definite article.',
+ 'اللُّغَةِ follows عَنِ, so it is genitive. The next word describes which language.',
+ 'الْعَرَبِيَّةِ describes اللُّغَةِ. It shares the noun’s feminine singular form, definiteness and genitive case.',
+ 'عَلَى means “on”. The sentence starts with the location before naming what is there.',
+ 'الْمَكْتَبِ follows عَلَى and is genitive. Here it means “desk”, distinct from مَكْتَبَة (library).',
+ 'قَلَمٌ names the first thing on the desk. It is nominative even though the location comes first.',
+ 'The initial وَ means “and”. كِتَابٌ joins قَلَمٌ and shares its nominative case.',
+ 'الْقِرَاءَةُ means “reading”. It names the activity that the sentence is about.',
+ 'تَفْتَحُ means “opens”. Its feminine singular form agrees with الْقِرَاءَةُ.',
+ 'أَبْوَابَ is the direct object of تَفْتَحُ. It is also the first noun in “the doors of knowledge”, so it has no tanwīn.',
+ 'الْمَعْرِفَةِ is the second noun of أَبْوَابَ الْمَعْرِفَةِ. Its genitive ending expresses “of knowledge”.'
+ ],
+ s1:[
+ 'فِي introduces a time expression here, “in the morning”.',
+ 'الصَّبَاحِ follows فِي and takes a genitive ending.',
+ 'The final تْ in خَرَجَتْ marks a feminine singular subject. The following name identifies her.',
+ 'لَيْلَى is the subject of خَرَجَتْ. The final alif maqṣūra does not show a short case vowel.',
+ 'إِلَى introduces the destination of Layla’s journey.',
+ 'الْحَدِيقَةِ follows إِلَى, so the noun is genitive.',
+ 'رَأَتْ means “she saw”. The feminine ending refers back to Layla.',
+ 'شَجَرَةً is what Layla saw. It is the direct object of رَأَتْ.',
+ 'كَبِيرَةً describes شَجَرَةً and agrees with it in gender, number, case and definiteness.',
+ 'وَ joins زُهُورًا to شَجَرَةً. Both are things Layla saw.',
+ 'جَمِيلَةً describes زُهُورًا. A nonhuman plural commonly takes a feminine singular adjective.',
+ 'جَلَسَتْ means “she sat”. The final تْ refers back to Layla.',
+ 'تَحْتَ tells us where she sat. It forms a phrase with the following genitive noun.',
+ 'الشَّجَرَةِ completes تَحْتَ الشَّجَرَةِ, “under the tree”.',
+ 'وَ connects the actions “sat” and “read”. The final تْ marks the same feminine subject.',
+ 'قِصَّةً is the direct object of قَرَأَتْ. It answers “What did she read?”',
+ 'قَصِيرَةً describes قِصَّةً and shares its feminine singular, indefinite, accusative form.',
+ 'كَانَ places the description in the past. Its subject is nominative and its predicate accusative.',
+ 'الْجَوُّ is the nominative subject of كَانَ.',
+ 'هَادِئًا is the predicate of كَانَ. The accusative ending here marks a description, not a direct object.',
+ 'وَ starts a second description. الشَّمْسُ is the feminine noun that دَافِئَةً describes.',
+ 'دَافِئَةً agrees with الشَّمْسُ in gender and continues the description introduced by كَانَ.',
+ 'قَالَتْ introduces Layla’s words. The ending تْ marks a feminine singular speaker.',
+ 'كُلُّ means “every” here. The following noun completes the phrase and takes the genitive.',
+ 'يَوْمٍ completes كُلُّ يَوْمٍ, “every day”. The ending -in marks the genitive.',
+ 'فُرْصَةٌ tells us what every day is. Arabic needs no present-tense “is” here.',
+ 'The initial لِـ means “for”. تَعَلُّمِ is a verbal noun meaning “learning”.',
+ 'شَيْءٍ completes تَعَلُّمِ شَيْءٍ, literally “the learning of something”.',
+ 'جَدِيدٍ describes شَيْءٍ. Both are indefinite and genitive.'
+ ]
+}
