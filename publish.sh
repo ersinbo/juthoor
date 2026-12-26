@@ -8,6 +8,7 @@ if [[ ${1:-} == --rebuild ]]; then
   done
 fi
 node --check dist/app.js
+node --check dist/anki.js
 node --check dist/study.js
 node --check dist/tools.js
 node --check dist/formation.js

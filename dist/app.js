@@ -521,7 +521,7 @@ function settings() {
   audioSettings();$('main input[type=file]').onchange = restore;
   window.caches?.open(CACHE).then(async c => {
     let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 31+new Set(Object.values(clips)).size ? 'Offline library cached' :
+    if ($('#offline')) $('#offline').textContent = n.length >= 36+new Set(Object.values(clips)).size ? 'Offline library cached' :
       'Offline library not ready yet.'
   }).catch(() => {})
 }
@@ -608,7 +608,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-ve8db54433e21ac'
+const CACHE = 'juthoor-v202f05e7a02f5f'
 async function route() {
   stopRecording()
   clearPreview()

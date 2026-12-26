@@ -300,12 +300,8 @@ function anki(reader) {
       '"><input class="pick" type="checkbox" value="' + i + '" ' + ([2, 3].includes(i) ? 'checked' : '') + '>' +
       visibleLevel(i) + '</label>').join('') + '</div><p><label><input id="scope" type="checkbox" ' + (reader ? 'checked' :
       '') + '>' + (reader ? 'Current page only' : 'Apply vocabulary search and root filter') +
-    '</label></p><label><input id="empty" type="checkbox"> Include missing meanings</label><p id="count"></p>' + btn(
-      'Download Anki CSV', 'exportAnki()', 'primary') +
-    '<details id="templates"><summary>Anki setup &amp; card templates</summary><p>Create a Juthoor Arabic note type with these fields in order. Match on the first field and update existing notes. Enable HTML.</p><code>JuthoorID, Arabic, English, ExampleArabic, ExampleEnglish, Root, PartOfSpeech, Source, WordFormation</code><div id="templateBody"></div></details>'
-    )
-  let selected = []
-
+    '</label></p><label><input id="empty" type="checkbox"> Include missing meanings</label>' + ankiPanel())
+  const panel = setupAnki()
   function update() {
     const chosen = [...dlg.querySelectorAll('.pick:checked')].map(e => Number(e.value))
     let pool = cards()
@@ -322,6 +318,7 @@ function anki(reader) {
           if (c && !map.has(id)) map.set(id, {
             ...c,
             w,
+            recording: a?.recording,
             example: p.a,
             english: p.b,
             source: active.x.en + (p.n ? ' · ' + p.n : ''),
@@ -337,24 +334,15 @@ function anki(reader) {
     }
     pool = pool.filter(c => chosen.includes(c.rating))
     const missing = pool.filter(c => !c.m.trim())
-    selected = pool.filter(c => c.m.trim() || $('#empty').checked)
-    $('#count').textContent = selected.length + ' cards ready' + (missing.length ? ' · Missing meanings: ' + missing.map(c =>
-      c.w).join(', ') : '')
-    $('dialog .primary').disabled = !selected.length
+    panel(pool.filter(c => c.m.trim() || $('#empty').checked),missing)
   }
-  dlg.querySelectorAll('input').forEach(el => el.onchange = update);
+  dlg.querySelectorAll('.pick,#scope,#empty').forEach(el => el.onchange = update)
   update()
-  window.exportAnki = () => {
-    const rows = selected.map(c => ['juthoor-web-' + encodeURIComponent(c.id), esc(c.w), esc(c.m), highlight(c.example ||
-      '', c.w).replaceAll('<mark>', '<b>').replaceAll('</mark>', '</b>'), esc(c.english), esc(c.r), esc(c.pos), esc(c
-      .source), esc(c.formation)].map(v => '"' + v.replace(/\r?\n/g, '<br>').replaceAll('"', '""') + '"').join(','))
-    download('juthoor-anki.csv', '#separator:Comma\n#html:true\n' + rows.join('\r\n'))
-  }
   $('#templates').ontoggle = async () => {
     const el = $('#templateBody');
     if (!el) return;
     const data = await load('extras');
-    el.innerHTML = Object.entries(data.templates).map(([k, v]) => '<label>' + k + '<textarea readonly>' + esc(v) +
+    el.innerHTML = Object.entries(data.templates).map(([k, v]) => '<label>' + k + '<textarea readonly>' + esc(v+(k==='front.html'?'{{Audio}}':'')) +
       '</textarea></label>').join('')
   }
 }

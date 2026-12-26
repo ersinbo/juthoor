@@ -67,3 +67,4 @@ for(const key of ['s0','s1',...passages.s0.map(x=>x[0]),...passages.s1.map(x=>x[
  assert.ok(fs.statSync('dist/'+clips[key]).size>2000)
 }
 console.log(Object.keys(clips).length,'offline speech clips')
+assert(fs.readFileSync('dist/vendor/anki-template.bin').subarray(0,15).toString()==='SQLite format 3')
