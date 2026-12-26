@@ -1,13 +1,26 @@
-# Juthoor browser edition
+# Juthoor · جذور
 
-The complete static app is in dist. Run `python3 -m http.server 8783 --directory dist` and open http://localhost:8783. No server database, API keys, analytics or AI requests. Browser speech depends on installed voices and may use a device service. The public site is https://juthoor-arabic.transparentdolphin6.chatgpt.site/
+A static Arabic reader for GitHub Pages. The 158 fixed readings include two short texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+
+## Reading and progress
+
+Select a word to inspect its analysis. Choose a reading, edit a meaning or note and save, or rate it immediately. Again, Seen, Hard, Good, Easy and Very easy follow the scheduling rules in the desktop app. Word colours and the progress panel reflect these ratings. Use Vocabulary for CSV and Anki TSV exports.
+
+Settings → Download backup transfers browser progress privately. Before switching domains or devices, download a backup on the old site. On the new site open Settings and choose the JSON file. Import replaces progress after confirmation. Original desktop JSON exports can seed vocabulary and review history. Text imports are disabled. Texts already stored in the same browser remain readable. The desktop database, accounts and private corrections are never inputs to publication. There is no automatic cloud sync. Clearing site data deletes local progress.
+
+The first online visit installs the offline cache. Check Settings before disconnecting. Recorded pronunciations stream from Quran.com only when requested. Device speech depends on the available Arabic voices and may use a network service.
 
 ## Updates
 
-Edit dist directly. Change the cache version in both app.js and sw.js on each release. Check both with node --check. Test with a new browser profile and an existing profile. Commit changes to Git. For the hosted Sites project, ask Codex to publish the updated source for the ID in .openai/hosting.json. Publishing needs Sites credentials and a saved deployment version. A Git push alone does not publish this public Site. For a separate GitHub Pages deployment, push this web repository to main and select GitHub Actions under Settings → Pages. The included workflow uploads only dist. Do not push the desktop repository or private backups.
+The target repository is `ersinbo/juthoor`. Choose GitHub Actions under Settings → Pages once. The workflow validates each push to main and deploys only dist. No server, runtime AI calls or paid services are required.
 
-Refresh public resources with `python3 build.py /path/to/Arabic_lute` using the original installed resources. Review changes before publishing. Preserve data notices. The reader uses Noto Naskh Arabic, the original samples, Tanzil via Quran JSON, QuranEnc Saheeh International 1.1.2, hadith-json v1.2.0, the existing Quranic Arabic Corpus root index and a compact stem index derived from the installed CAMeL morphology database. See Settings for attribution. Glosses are candidates, not contextual translations. The web scheduler follows app/services/spaced_repetition.py.
+* Run `node check.cjs` to validate the reading data. Run `./publish.sh --check` to refresh the offline cache version and validate without committing or pushing.
+* For ordinary updates commit source changes and run `./publish.sh`. This checks the build, commits tracked dist updates if needed and pushes HEAD to main. It never force-pushes.
+* Run `./publish.sh --rebuild /absolute/path/to/Arabic_lute` on the desktop with its installed .venv311 and data resources to regenerate and publish. Review any source changes before running. Only public datasets and the two sample files are included. Keep additional material out of these directories unless it is cleared for publication. Update the reading manifest, translations, test counts and sample glosses together if expanding the library.
+* To test a release, open it in a fresh browser profile, check Settings, rate a word, reload and verify its colour. Test both a Qur’an and a hadith reading offline. If a deployment fails, inspect the Pages workflow run before retrying.
 
-## Storage
+## Data
 
-Use Settings → Download backup and transfer the file privately. Imports replace local web state. The desktop JSON export can seed browser texts, saved and reviewed vocabulary, schedules and review history. Desktop-only analysis, exact reading offsets, preferences and account connections stay on desktop. Web files are not desktop restore files. Browser storage has a quota and may be cleared. Use one tab at a time. Avoid shared browser profiles. No automatic synchronization. Offline use requires successful first cache installation. No paid services configured.
+The build uses build.py for approved resources and dictionary candidates, prepare.py for sentence analysis, corpus.py for verse-level grammar, recordings.py for checked recording locations and align.py for local English phrase alignment. Running the language models can take several minutes. The alignment script uses the desktop multilingual model on the supplied translations. Phrase links are automatic estimates. Ambiguous forms and low-confidence matches can fall back to dictionary lookup. English translations and Arabic source text remain unchanged.
+
+Data notices are distributed with the site. See [Tanzil and QuranEnc](dist/NOTICE.txt), [Quranic Arabic Corpus](dist/ROOT-NOTICE.txt), [CAMeL morphology data](dist/dictionary-LICENSE.txt), [Noto Naskh Arabic](dist/fonts/LICENSE.txt) and [Hadith JSON](https://github.com/AhmedBaset/hadith-json/tree/v1.2.0). The deployed website needs only dist. Keep personal exports, caches, keys and model files outside this repository.

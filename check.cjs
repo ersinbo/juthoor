@@ -1,0 +1,63 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const read = f => JSON.parse(fs.readFileSync('dist/' + f + '.json'))
+const recordings = read('recordings')
+const arabic = read('arabic'),
+  en = read('english-saheeh'),
+  grammar = read('grammar').verses,
+  passages = read('readings'),
+  links = read('align')
+assert.equal(arabic.length, 114)
+assert.equal(en.length, 114)
+assert.equal(read('nawawi40').hadiths.length, 42)
+assert.equal(Object.keys(passages).length, 44)
+let total = 0,
+  matched = 0,
+  count = 0,
+  aligned = 0
+for (const [i, c] of arabic.entries()) {
+  assert.equal(c.verses.length, en[i].verses.length)
+  assert.equal(c.verses.length, links['q' + i].length)
+  for (const [j, v] of c.verses.entries()) {
+    assert.equal(v.id, en[i].verses[j].id)
+    const words = [...v.text.matchAll(/[\p{Script=Arabic}\p{M}]+/gu)].filter(m => /[ء-يٱ]/.test(m[0].replace(/ـ/g, '')))
+    const row = grammar[i][j]
+    assert.equal(row.length, words.length)
+    assert.equal(recordings[i][j].length, row.length)
+    total += row.length;
+    matched += row.filter(Boolean).length;
+    count++
+    for (const [offset, phrase] of Object.entries(links['q' + i][j])) {
+      assert.ok(Number(offset) < v.text.length && phrase.length > 0)
+      aligned++
+    }
+  }
+}
+assert.equal(count, 6236)
+assert.ok(matched / total > .95)
+assert.ok(aligned > 10000)
+for (let i = 0; i < 42; i++) {
+  assert.ok(links['h' + i]);
+  assert.ok(passages['h' + i].length)
+}
+const sw = fs.readFileSync('dist/sw.js', 'utf8')
+for (const x of sw.split('assets=')[1].split(']')[0].matchAll(/'([^']+)'/g)) assert.ok(fs.existsSync('dist/' + x[1]), x[1])
+assert.ok(!fs.readFileSync('dist/app.js', 'utf8').includes('Add text'))
+console.log({
+  count,
+  total,
+  matched,
+  aligned
+})
+
+// Exercise the same six review transitions used in the reader.
+const vm = require('node:vm')
+const ctx = {day:86400000,db:{reviews:[]}}
+vm.createContext(ctx)
+vm.runInContext(fs.readFileSync('dist/study.js','utf8'),ctx)
+for (const [i,expected] of [10/1440,1,1,1,4,7].entries()) {
+ const card={id:'test',ease:2.5,repetitions:0,interval:0}
+ ctx.schedule(card,i)
+ assert.equal(card.interval,expected)
+ if(i===3){ctx.schedule(card,i);assert.equal(card.interval,6);ctx.schedule(card,i);assert.equal(card.interval,15)}
+}

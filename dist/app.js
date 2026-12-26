@@ -1,75 +1,521 @@
-const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=x=>x.replace(/[\p{M}ـ۞۩]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي'),get=async f=>{let r=await fetch(f+'.json');if(!r.ok)throw Error(f);return r.json()},memo={},load=f=>memo[f]??=get(f).catch(e=>{delete memo[f];throw e}),key='juthoor-1',levels=['Again','Seen','Hard','Good','Easy','Very easy'],links=['Library','Vocabulary','Roots','Review'],day=86400000
-let db=JSON.parse(localStorage.getItem(key)||'null')||{cards:{},texts:[],pos:{},reviews:[],last:'s0'},samples,chapters,hadith,active,words=[],page=0,token=0,timer
-function msg(t){clearTimeout(timer);$('[role=status]').textContent=t;timer=setTimeout(()=>$('[role=status]').textContent='',4000)}
-function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch(e){alert('Storage full or blocked. Export a backup before leaving.');throw e}}
-const cards=()=>Object.values(db.cards),due=()=>cards().filter(c=>c.due<=Date.now()).sort((a,b)=>a.due-b.due),btn=(label,action,cl='')=>'<button class="'+cl+'" onclick="'+action+'">'+label+'</button>',go=(label,path,cl='')=>'<a class="btn '+cl+'" href="#'+path+'">'+label+'</a>',ar=x=>'<bdi lang="ar">'+esc(x)+'</bdi>',title=x=>'<h1 dir="auto">'+esc(x)+'</h1>',row=(a,b)=>'<div class="row">'+a+b+'</div>',actions=(...a)=>'<div class="actions">'+a.join('')+'</div>'
-function dialog(html){dlg.innerHTML=row('<strong>Juthoor</strong>',btn('Close','dlg.close()'))+html;dlg.showModal();dlg.scrollTop=0}
-function library(){return [...db.texts,...samples,...chapters.map((c,i)=>({id:'q'+i,en:c.transliteration,ar:c.name,desc:c.translation+' · '+c.total_verses+' verses'})),...hadith.map((h,i)=>({id:'h'+i,en:'Hadith '+(i+1),ar:'الحديث '+(i+1),desc:h.english.text.slice(0,65)+'…'}))]}
-function tile(x){return '<a class="tile" href="#read/'+x.id+'"><span class="ar">'+esc(x.ar)+'</span><h3 dir="auto">'+esc(x.en)+'</h3><small>'+esc(x.desc||'Personal text')+(db.pos[x.id]?.done?' · Completed':'')+'</small></a>'}
-function home(){
- let x=library().find(x=>x.id===db.last)||samples[0],p=db.pos[x.id]
- main.innerHTML=row(title('Your library'),go('＋ Add text','add','primary'))+'<div class="hero"><article><div class="label">'+(p?'Continue reading':'Start reading')+'</div><div class="ar" style="text-align:left">'+esc(x.ar)+'</div><h2 dir="auto">'+esc(x.en)+'</h2>'+(p?'<div class="bar"><div style="width:'+Math.round((p.done?1:p.page/p.total)*100)+'%"></div></div>Page '+(p.page+1)+' of '+p.total+'<br>':'')+go(p?'Resume →':'Open reader →','read/'+x.id)+'</article></div>'+row('<h2>Collections</h2>',go(due().length+' due for review','review'))+'<div class="grid">'+[{id:'samples',ar:'نصوص قصيرة',en:'Short readings',desc:'2 short texts'},{id:'quran',ar:'القرآن الكريم',en:'Qur’an',desc:'114 surahs · English notes'},{id:'hadith',ar:'الأربعون النووية',en:'Nawawi’s Forty',desc:'42 hadiths · Arabic & English'}].map(x=>tile(x).replace('#read/','#')).join('')+'</div><h2>My texts</h2>'+(db.texts.length?'<div class="grid">'+db.texts.map(tile).join('')+'</div>':'<p class="muted">Add an Arabic passage to practise with your own material.</p>')+'<div class="panel">'+row('<h2>Progress</h2>',go('Vocabulary','vocabulary'))+Object.values(db.pos).filter(p=>p.done).length+' completed · '+cards().length+' saved words · '+db.reviews.length+' reviews</div>'
+const $ = s => document.querySelector(s),
+  main = $('main'),
+  dlg = $('dialog'),
+  esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
+  norm = x => x.replace(/[\p{M}ـ۞۩]/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي'),
+  get = async f => {
+    let r = await fetch(f + '.json');
+    if (!r.ok) throw Error(f);
+    return r.json()
+  }, memo = {}, load = f => memo[f] ??= get(f).catch(e => {
+    delete memo[f];
+    throw e
+  }), key = 'juthoor-1', levels = ['Again', 'Seen', 'Hard', 'Good', 'Easy', 'Very easy'], links = ['Library', 'Vocabulary',
+    'Roots', 'Review'
+  ], day = 86400000
+let db = JSON.parse(localStorage.getItem(key) || 'null') || {
+    cards: {},
+    texts: [],
+    pos: {},
+    reviews: [],
+    last: 's0'
+  },
+  samples, chapters, hadith, active, words = [],
+  page = 0,
+  token = 0,
+  timer
+
+function msg(t) {
+  clearTimeout(timer);
+  $('[role=status]').textContent = t;
+  timer = setTimeout(() => $('[role=status]').textContent = '', 4000)
 }
-function searchable(list,render){main.innerHTML+='<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';let input=$('input');function filter(){let q=norm(input.value.toLowerCase());$('#results').innerHTML=list.filter(x=>norm(x.search.toLowerCase()).includes(q)).map(render).join('')||'<p>No matching entries.</p>'}input.oninput=filter;filter()}
-function collection(t){main.innerHTML=title({samples:'Short readings',quran:'Qur’an',hadith:'Nawawi’s Forty'}[t])+credit(t[0]);searchable(library().filter(x=>x.id[0]===t[0]).map((x,i)=>({...x,i,search:[x.en,x.ar,x.desc,i+1].join(' ')})),x=>'<a class="item" href="#read/'+x.id+'">'+row('<strong>'+(x.i+1)+'. '+esc(x.en)+'</strong>',ar(x.ar))+'<small>'+esc(x.desc)+(db.pos[x.id]?.done?' · Completed':'')+'</small></a>')}
-function credit(k){return k==='q'?'<p class="muted">Arabic © <a href="https://tanzil.net">Tanzil Project</a> · Saheeh International, Noor International Center · <a href="https://quranenc.com/en/browse/english_saheeh/">QuranEnc 1.1.2</a> · <a href="NOTICE.txt">Notice</a></p>':k==='h'?'<p class="muted"><a href="https://github.com/AhmedBaset/hadith-json/tree/v1.2.0">Hadith JSON 1.2.0</a></p>':''}
-function edit(id){let x=db.texts.find(x=>x.id===id);main.innerHTML=title(x?'Edit text':'Add text')+'<form class="panel"><label>Title<input required maxlength="160" dir="auto" value="'+esc(x?.en)+'"></label><label>Arabic<textarea required class="ar" lang="ar">'+esc(x?.body)+'</textarea></label><label>English translation (optional)<textarea>'+esc(x?.english)+'</textarea></label><input type="file" accept=".txt">'+actions('<button class="primary">Save and read</button>',go('Cancel',''),x?btn('Delete','event.preventDefault();removeText()'):'')+'</form>';let f=$('form'),[name,a,b,file]=f.elements;file.onchange=async()=>{if(file.files[0]){a.value=await file.files[0].text();name.value||=file.files[0].name}};f.onsubmit=e=>{e.preventDefault();if(!/[ء-ي]/.test(a.value))return alert('Enter Arabic text.');let n={id:x?.id||'u'+Date.now(),en:name.value,ar:a.value.trim().split(/\s+/).slice(0,3).join(' '),body:a.value,english:b.value};if(x)Object.assign(x,n);else db.texts.unshift(n);save();location.hash='read/'+n.id};window.removeText=()=>{if(confirm('Delete this text and its reading position?')){db.texts=db.texts.filter(v=>v!==x);delete db.pos[id];save();location.hash=''}}}
-async function reader(id,seq){
- let x=library().find(v=>v.id===id);if(!x)return home()
- let i=+id.slice(1),k=id[0],parts=[]
- if(k==='q'){let [a,b]=await Promise.all(['arabic','english-saheeh'].map(load));parts=a[i].verses.map((v,j)=>({a:v.text,n:v.id,b:b[i].verses[j].translation,notes:b[i].verses[j].footnotes}))}
- else{let h=k==='h'?hadith[i]:null,txt=h?h.arabic:x.body,en=h?h.english.narrator+' '+h.english.text:x.english;parts=(txt.match(/(?:\S+\s*){1,100}/g)||[]).map((a,j)=>({a,b:j?'':en}))}
- if(seq!==token)return
- let pages=[],count=0;for(let p of parts){let n=p.a.split(/\s+/).length;if(!pages.length||count+n>120){pages.push([]);count=0}pages.at(-1).push(p);count+=n}
- active={x,pages};page=Math.min(db.pos[id]?.page||0,pages.length-1);let verse=+location.hash.split('/')[2];if(verse)page=Math.max(0,pages.findIndex(p=>p.some(v=>v.n===verse)));draw()
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(db))
+  } catch (e) {
+    alert('Storage full or blocked. Export a backup before leaving.');
+    throw e
+  }
 }
-function draw(delta=0){
- page+=delta;let {x,pages}=active,k=x.id[0],p=db.pos[x.id]={...db.pos[x.id],page,total:pages.length};db.last=x.id;save();words=[]
- main.innerHTML=row(go('← Library',''),actions(k==='u'?go('Edit','add/'+x.id):'',btn('A−','resizeText(-2)'),btn('A+','resizeText(2)'),btn(db.hide?'English on':'English off','db.hide=!db.hide;draw()')))+'<article class="panel reading">'+row('<h2 dir="auto">'+esc(x.en)+'</h2>','<small>Page '+(page+1)+' / '+pages.length+'</small>')+credit(k)+'<small>Select any Arabic word to look it up or save it.</small>'+pages[page].map(v=>'<section>'+(v.n?'<small>'+v.n+'</small>':'')+'<p class="ar" lang="ar">'+esc(v.a).replace(/[\p{Script=Arabic}\p{M}]+/gu,w=>!norm(w)?w:'<button class="word '+(db.cards[norm(w)]?'saved':'')+'" onclick="lookup('+words.push(w)+'-1)">'+w+'</button>')+'</p>'+(!db.hide&&v.b?'<p>'+esc(v.b)+'</p>'+(v.notes?'<details><summary>Translator notes</summary>'+esc(v.notes)+'</details>':''):'')+'</section>').join('')+'<div class="top">'+row(page?btn('← Previous','draw(-1)'):'',page<pages.length-1?btn('Next page →','draw(1)','primary'):btn(p.done?'Completed ✓':'Finish reading','finish()','primary'))+'</div></article>';scrollTo(0,0)
+const cards = () => Object.values(db.cards),
+  due = () => cards().filter(c => c.due <= Date.now()).sort((a, b) => a.due - b.due),
+  btn = (label, action, cl = '') => '<button class="' + cl + '" onclick="' + action + '">' + label + '</button>',
+  go = (label, path, cl = '') => '<a class="btn ' + cl + '" href="#' + path + '">' + label + '</a>',
+  ar = x => '<bdi lang="ar">' + esc(x) + '</bdi>',
+  title = x => '<h1 dir="auto">' + esc(x) + '</h1>',
+  row = (a, b) => '<div class="row">' + a + b + '</div>',
+  actions = (...a) => '<div class="actions">' + a.join('') + '</div>'
+
+function dialog(html) {
+  dlg.innerHTML = row('<strong>Juthoor</strong>', btn('Close', 'dlg.close()')) + html;
+  dlg.showModal();
+  dlg.scrollTop = 0
 }
-function finish(){db.pos[db.last].done=true;save();location.hash=''}
-function resizeText(n){db.size=Math.min(56,Math.max(20,(db.size||30)+n));document.body.style.setProperty('--size',db.size+'px');save()}
-function speak(w){if(!window.speechSynthesis)return msg('Speech unavailable');let u=new SpeechSynthesisUtterance(w);u.lang='ar';speechSynthesis.cancel();speechSynthesis.speak(u)}
-async function lookup(i,existing){
- let w=existing?.w||words[i],k=existing?.id||norm(w),c=db.cards[k]
- dialog('<p class="ar center">'+esc(w)+'</p>Looking up…')
- let lex=await load('lex').catch(()=>({})),options=[]
- for(let a of [norm(w),norm(w).replace(/^[وفبكل]?ال/,''),norm(w).replace(/^[وفبكل]/,''),norm(w).replace(/(?:ون|ين|ات|ها|هم|نا|ه)$/,'')])if(Array.isArray(lex[a]))options.push(...lex[a])
- if(!dlg.open)return
- let [lemma,r,m]=options[0]||[w,'','']
- dlg.innerHTML=row('<strong>Word details</strong>',btn('Close','dlg.close()'))+'<div class="center ar big">'+esc(w)+'</div>'+btn('Listen','say()')+'<p class="muted">Possible readings · select to use</p>'+actions(...options.slice(0,6).map(([l,r,m,pos],i)=>btn(esc(l+' · '+pos+' · '+m),'choose('+i+')')))+'<form><label>Meaning<input dir="auto" value="'+esc(c?.m??m)+'"></label><label>Root<input dir="rtl" value="'+esc(c?.r??r)+'"></label><label>Notes<input dir="auto" value="'+esc(c?.note)+'"></label>'+actions('<button class="primary">Save word</button>',c?btn('Remove','event.preventDefault();dropCard()'):'')+'</form>'
- let f=$('dialog form'),[meaning,root,note]=f.elements
- window.say=()=>speak(w);window.choose=j=>{[lemma,root.value,meaning.value]=options[j]}
- window.dropCard=()=>{if(confirm('Remove this card?')){delete db.cards[k];save();dlg.close();route()}}
- f.onsubmit=e=>{e.preventDefault();db.cards[k]={id:k,w,due:Date.now(),interval:0,ease:2.5,repetitions:0,...c,m:meaning.value,r:root.value,note:note.value};save();dlg.close();if(location.hash.startsWith('#read'))draw();else route();msg('Word saved')}
+
+function library() {
+  return [...db.texts, ...samples, ...chapters.map((c, i) => ({
+    id: 'q' + i,
+    en: c.transliteration,
+    ar: c.name,
+    desc: c.translation + ' · ' + c.total_verses + ' verses'
+  })), ...hadith.map((h, i) => ({
+    id: 'h' + i,
+    en: 'Hadith ' + (i + 1),
+    ar: 'الحديث ' + (i + 1),
+    desc: h.english.text.slice(0, 65) + '…'
+  }))]
 }
-function vocab(){let a=cards();main.innerHTML=row(title('Vocabulary'),go('Review '+due().length,'review','primary'))+'<p>'+a.length+' saved words · '+db.reviews.length+' reviews</p>'+actions(btn('Download CSV','csv()'),btn('Anki TSV','csv(true)'));window.openCard=i=>lookup(0,a[i]);searchable(a.map((c,i)=>({...c,i,search:[c.w,c.r,c.m,c.note].join(' ')})),c=>'<button style="width:100%" class="item row" onclick="openCard('+c.i+')">'+ar(c.w)+'<span>'+esc(c.m)+'</span><small>'+esc(c.r)+' · '+(levels[c.rating]||'New')+'</small></button>')}
-function review(show=false){let a=due(),c=a[0];main.innerHTML=title('Review')+'<div class="panel center"><p>'+a.length+' due · '+db.reviews.length+' reviews completed</p>'+(c?'<p class="ar big">'+esc(c.w)+'</p>'+btn('Listen','hear()')+(show?'<h2 class="top">'+esc(c.m||'No meaning saved')+'</h2>'+ar(c.r)+'<p>'+esc(c.note)+'</p>'+actions(...levels.map((x,i)=>btn(x,'rate('+i+')'))):btn('Reveal answer','review(true)','primary')):'<h2>All caught up</h2>'+go('Read a text','','primary'))+'</div>';window.hear=()=>speak(c.w);window.rate=i=>{let now=Date.now();if(i===0){c.repetitions=0;c.interval=10/1440;c.ease=Math.max(1.3,c.ease-.2)}else if(i<=2){c.interval=Math.max(1,c.interval*1.2);c.ease=Math.max(1.3,c.ease-.15)}else if(i===3){c.interval=c.repetitions===0?1:c.repetitions===1?6:c.interval*c.ease;c.repetitions++}else{c.interval=Math.max(i===4?4:7,c.interval*c.ease*(i===4?1.3:1.6));c.ease+=i===4?.15:.2;c.repetitions++}c.rating=i;c.due=now+c.interval*day;db.reviews.push([c.id,i,now]);save();review()}}
-async function roots(id,seq){let data=await load('root-index');if(seq!==token)return
-let names=[...new Set([...cards().map(c=>c.r).filter(Boolean),...Object.keys(data.roots),...Object.keys(data.families)])]
-main.innerHTML=title('Root families')+'<p class="muted">Quranic Arabic Corpus v0.4 · <a href="ROOT-NOTICE.txt">Source notice</a></p>'
-if(!id){searchable(names.map(r=>({r,search:r+' '+(data.families[r]||[]).map(x=>x.lemma+' '+x.gloss).join(' ')})),({r})=>'<a class="item row" href="#roots/'+encodeURIComponent(r)+'">'+ar(r)+'<small>'+(data.families[r]?.length||0)+' related forms →</small></a>');return}
-let r=decodeURIComponent(id),o=data.roots[r]?.occurrences||[]
-main.innerHTML+=go('← All roots','roots')+'<div class="ar center big">'+esc(r)+'</div>'+cards().filter(c=>c.r===r).map(c=>'<div class="item">'+ar(c.w)+' '+esc(c.m)+'</div>').join('')+(data.families[r]||[]).map(f=>'<div class="item">'+row(ar(f.lemma),esc(f.gloss))+'</div>').join('')+'<h2>'+o.length+' Qur’an occurrences</h2>'+o.map(v=>'<a class="item row" href="#read/q'+(v.chapter-1)+'/'+v.ayah+'">'+ar(v.surface)+' '+v.chapter+':'+v.ayah+'</a>').join('')}
-function download(file,t){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/octet-stream'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-function csv(anki=false){let rows=cards().map(c=>[c.w,c.m,c.r,c.note]);if(!anki)rows.unshift(['Arabic','Meaning','Root','Notes']);download(anki?'juthoor.tsv':'juthoor.csv',rows.map(r=>r.map(v=>{v=String(v||'').replace(/[\r\n\t]/g,' ').replace(/^\s*[=+@-]/,"'$&");return anki?v:'"'+v.replaceAll('"','""')+'"'}).join(anki?'\t':',')).join('\r\n'))}
-function settings(){main.innerHTML=title('Settings')+'<div class="panel"><h2>Reading</h2>'+actions(btn('Toggle dark mode','db.dark=!db.dark;save();route()'),btn('A−','resizeText(-2)'),btn('A+','resizeText(2)'))+'<div class="ar center">جذور اللغة العربية</div></div><div class="panel"><h2>Backup and transfer</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s library after confirmation.</p>'+btn('Download backup','backup()','primary')+'<p class="top">Import a web backup or a desktop Juthoor JSON export. Desktop import transfers texts, saved cards and review history. Desktop-only settings and exact reading positions stay on your computer.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>'+credit('q')+credit('h')+'<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
-$('input').onchange=restore;caches.open(CACHE).then(async c=>{let n=await c.keys();if($('#offline'))$('#offline').textContent=n.length>=15?'Offline library cached':'Offline library not ready yet.'}).catch(()=>{})}
-function backup(){download('juthoor-web.json',JSON.stringify({format:'juthoor-web',version:1,data:db}))}
-function desktop(t){
-let roots=new Map(t.roots.map(r=>[r.id,r.value])),ratings=['again','seen','hard','good','easy','very_easy'],utc=v=>Date.parse(v+(/Z|[+-]\d\d:\d\d$/.test(v)?'':'Z')),a={texts:[],cards:{},pos:{},reviews:[],last:'s0'},ids=new Map()
-for(let x of t.texts){let id='u'+x.id;a.texts.push({id,en:x.title,body:x.content,ar:x.content.split(/\s+/).slice(0,3).join(' ')});if(x.completed)a.pos[id]={page:0,total:1,done:true}}
-for(let c of t.lexemes)if(c.saved||c.last_reviewed){let id=norm(c.surface);if(a.cards[id])id+=':'+c.id;ids.set(c.id,id);a.cards[id]={id,w:c.surface,r:roots.get(c.root_id)||'',m:c.meaning??c.automatic_meaning,note:c.notes,interval:c.interval,repetitions:c.repetitions,ease:c.ease,due:utc(c.due)}}
-for(let v of t.reviews){let id=ids.get(v.lexeme_id),i=ratings.indexOf(v.rating);a.reviews.push([id||'desktop:'+v.lexeme_id,i,utc(v.reviewed)]);if(id)a.cards[id].rating=i}
-return a}
-async function restore(e){try{let v=JSON.parse(await e.target.files[0].text()),a=v.format==='juthoor'?[1,2].includes(v.version)&&desktop(v.tables):v.format==='juthoor-web'&&v.version===1&&v.data
-if(!a||typeof a.last!=='string'||!Array.isArray(a.reviews)||!a.reviews.every(x=>Array.isArray(x)&&Number.isFinite(x[2]))||!a.texts.every(x=>/^u\d+$/.test(x.id)&&typeof x.body==='string'&&x.body.trim()&&typeof x.en==='string'&&typeof x.ar==='string')||!a.pos||!Object.values(a.pos).every(x=>Number.isSafeInteger(x.page)&&x.page>=0&&Number.isSafeInteger(x.total)&&x.total>0)||!Object.entries(a.cards).every(([k,c])=>k===c.id&&typeof c.w==='string'&&[c.due,c.interval,c.ease,c.repetitions].every(Number.isFinite)&&typeof c.r==='string'&&typeof c.m==='string'&&(c.note==null||typeof c.note==='string'))||a.size!=null&&!Number.isFinite(a.size))throw Error()
-if(confirm('Replace local data with '+a.texts.length+' texts and '+Object.keys(a.cards).length+' cards?')){localStorage.setItem(key,JSON.stringify(a));location.hash='';location.reload()}}catch{alert('Invalid backup or insufficient storage. Existing library retained.')}}
-const CACHE='juthoor-v1'
-async function route(){let seq=++token,[t,id]=location.hash.slice(1).split('/');dlg.close();document.body.classList.toggle('dark',!!db.dark);document.body.style.setProperty('--size',(db.size||30)+'px');$('nav').innerHTML=links.map((x,i)=>'<a class="'+((i?x.toLowerCase()===t:!['review','roots','vocabulary','settings'].includes(t))?'active':'')+'" href="#'+(i?x.toLowerCase():'')+'">'+x+'</a>').join('');main.innerHTML='Loading…';scrollTo(0,0)
-try{if(!samples){let [s,c,h]=await Promise.all(['samples','chapters','nawawi40'].map(load));samples=s.map(([name,body],i)=>({id:'s'+i,ar:name.split(' · ')[0],en:name.split(' · ')[1],body,desc:'Short reading',english:i?'In the morning, Layla went to the garden. She saw a large tree and beautiful flowers. She sat under the tree and read a short story. The weather was calm and the sun was warm. She said, “Every day is an opportunity to learn something new.”':'The writer wrote a book in the library. The student went to the library. He read a new book about Arabic. On the desk are a pen and a book. Reading opens the doors of knowledge.'}));chapters=c;hadith=h.hadiths}
-if(seq!==token)return
-if(['samples','quran','hadith'].includes(t))collection(t);else if(t==='read')await reader(id,seq);else if(t==='roots')await roots(id,seq);else if(t==='add')edit(id);else if(t==='review')review();else if(t==='settings')settings();else if(t==='vocabulary')vocab();else home()
-}catch(e){console.error(e);main.innerHTML='Unable to open this section. '+btn('Retry','route()')}}
-window.onhashchange=route;route()
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>msg('Offline access unavailable'))
+
+function tile(x) {
+  return '<a class="tile" href="#read/' + x.id + '"><span class="ar">' + esc(x.ar) + '</span><h3 dir="auto">' + esc(x.en) +
+    '</h3><small>' + esc(x.desc || 'Personal text') + (db.pos[x.id]?.done ? ' · Completed' : '') + '</small></a>'
+}
+
+function home() {
+  let x = library().find(x => x.id === db.last) || samples[0],
+    p = db.pos[x.id]
+  main.innerHTML = row(title('Your library'), '<small>158 readings</small>') +
+    '<div class="hero"><article><div class="label">' + (p ? 'Continue reading' : 'Start reading') +
+    '</div><div class="ar" style="text-align:left">' + esc(x.ar) + '</div><h2 dir="auto">' + esc(x.en) + '</h2>' + (p ?
+      '<div class="bar"><div style="width:' + Math.round((p.done ? 1 : p.page / p.total) * 100) + '%"></div></div>Page ' + (p
+        .page + 1) + ' of ' + p.total + '<br>' : '') + go(p ? 'Resume →' : 'Open reader →', 'read/' + x.id) +
+    '</article></div>' + row('<h2>Collections</h2>', go(due().length + ' due for review', 'review')) + '<div class="grid">' +
+    [{
+      id: 'samples',
+      ar: 'نصوص قصيرة',
+      en: 'Short readings',
+      desc: '2 short texts'
+    }, {
+      id: 'quran',
+      ar: 'القرآن الكريم',
+      en: 'Qur’an',
+      desc: '114 surahs · English notes'
+    }, {
+      id: 'hadith',
+      ar: 'الأربعون النووية',
+      en: 'Nawawi’s Forty',
+      desc: '42 hadiths · Arabic & English'
+    }].map(x => tile(x).replace('#read/', '#')).join('') + '</div>' + (db.texts.length ?
+      '<h2>Previously saved texts</h2><div class="grid">' + db.texts.map(tile).join('') + '</div>' : '') + progress()
+}
+
+function searchable(list, render) {
+  main.innerHTML +=
+    '<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';
+  let input = $('input');
+
+  function filter() {
+    let q = norm(input.value.toLowerCase());
+    $('#results').innerHTML = list.filter(x => norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
+      '<p>No matching entries.</p>'
+  }
+  input.oninput = filter;
+  filter()
+}
+
+function collection(t) {
+  main.innerHTML = title({
+    samples: 'Short readings',
+    quran: 'Qur’an',
+    hadith: 'Nawawi’s Forty'
+  } [t]) + credit(t[0]);
+  searchable(library().filter(x => x.id[0] === t[0]).map((x, i) => ({
+    ...x,
+    i,
+    search: [x.en, x.ar, x.desc, i + 1].join(' ')
+  })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
+    ar(x.ar)) + '<small>' + esc(x.desc) + (db.pos[x.id]?.done ? ' · Completed' : '') + '</small></a>')
+}
+
+function credit(k) {
+  return k === 'q' ?
+    '<p class="muted">Arabic © <a href="https://tanzil.net">Tanzil Project</a> · Saheeh International, Noor International Center · <a href="https://quranenc.com/en/browse/english_saheeh/">QuranEnc 1.1.2</a> · <a href="NOTICE.txt">Notice</a></p>' :
+    k === 'h' ?
+    '<p class="muted"><a href="https://github.com/AhmedBaset/hadith-json/tree/v1.2.0">Hadith JSON 1.2.0</a></p>' : ''
+}
+
+async function reader(id, seq) {
+  let x = library().find(v => v.id === id);
+  if (!x) return home()
+  let i = +id.slice(1),
+    k = id[0],
+    parts = []
+  if (k === 'q') {
+    let [a, b] = await Promise.all(['arabic', 'english-saheeh'].map(load));
+    parts = a[i].verses.map((v, j) => ({
+      a: v.text,
+      n: v.id,
+      b: b[i].verses[j].translation,
+      notes: b[i].verses[j].footnotes
+    }))
+  } else {
+    let h = k === 'h' ? hadith[i] : null,
+      txt = h ? h.arabic : x.body,
+      en = h ? h.english.narrator + ' ' + h.english.text : x.english;
+    parts = (txt.match(/(?:\S+\s*){1,100}/g) || []).map((a, j) => ({
+      a,
+      b: en
+    }))
+  }
+  await annotate(id, parts);
+  if (seq !== token) return
+  let pages = [],
+    count = 0;
+  for (let p of parts) {
+    let n = p.a.split(/\s+/).length;
+    if (!pages.length || count + n > 120) {
+      pages.push([]);
+      count = 0
+    }
+    pages.at(-1).push(p);
+    count += n
+  }
+  active = {
+    x,
+    pages
+  };
+  page = Math.min(db.pos[id]?.page || 0, pages.length - 1);
+  let verse = +location.hash.split('/')[2];
+  if (verse) page = Math.max(0, pages.findIndex(p => p.some(v => v.n === verse)));
+  draw()
+}
+
+function draw(delta = 0) {
+  page += delta;
+  let {
+    x,
+    pages
+  } = active, k = x.id[0], p = db.pos[x.id] = {
+    ...db.pos[x.id],
+    page,
+    total: pages.length
+  };
+  db.last = x.id;
+  save();
+  words = [];
+  infos = [];
+  contexts = []
+  main.innerHTML = row(go('← Library', ''), actions(btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
+      'English on' : 'English off', 'db.hide=!db.hide;draw()'))) + '<article class="panel reading">' + row(
+      '<h2 dir="auto">' + esc(x.en) + '</h2>', '<small>Page ' + (page + 1) + ' / ' + pages.length + '</small>') + credit(k) +
+    '<small>Select any Arabic word to look it up or save it.</small>' + pages[page].map(v => '<section>' + (v.n ? '<small>' +
+        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + (!db.hide && v.b ? (k === 'h' ?
+        '<details open><summary>Full hadith translation</summary><p>' + esc(v.b) + '</p></details>' : '<p>' + esc(v.b) +
+        '</p>') + (v.notes ? '<details><summary>Translator notes</summary>' + esc(v.notes) + '</details>' : '') : '') +
+      '</section>').join('') + '<div class="top">' + row(page ? btn('← Previous', 'draw(-1)') : '', page < pages.length - 1 ?
+      btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
+    '</div></article>';
+  scrollTo(0, 0)
+}
+
+function finish() {
+  db.pos[db.last].done = true;
+  save();
+  location.hash = ''
+}
+
+function resizeText(n) {
+  db.size = Math.min(56, Math.max(20, (db.size || 30) + n));
+  document.body.style.setProperty('--size', db.size + 'px');
+  save()
+}
+
+function speak(w) {
+  if (!window.speechSynthesis) return alert('Speech is unavailable on this device.');
+  let u = new SpeechSynthesisUtterance(w);
+  u.lang = 'ar';
+  u.onerror = e => {
+    if (!['interrupted', 'canceled'].includes(e.error)) alert(
+      'Arabic speech unavailable. Check your device’s Arabic voices.')
+  };
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u)
+}
+dlg.addEventListener('close', stopRecording);
+let lookupRequest = 0
+async function lookup(i, existing) {
+  const request = ++lookupRequest
+  let a = existing ? null : infos[i],
+    w = existing?.w || words[i],
+    k = existing?.id || cardId(w, a),
+    c = db.cards[k]
+  dialog('<p class="ar center">' + esc(w) + '</p>Looking up…')
+  let lex = await load('lex').catch(() => ({})),
+    options = []
+  for (let a of [norm(w), norm(w).replace(/^[وفبكل]?ال/, ''), norm(w).replace(/^[وفبكل]/, ''), norm(w).replace(
+      /(?:ون|ين|ات|ها|هم|نا|ه)$/, '')])
+    if (Array.isArray(lex[a])) options.push(...lex[a])
+  if (!dlg.open || request !== lookupRequest) return
+  let stem = a?.lemma ? lex[norm(a.lemma)] : undefined,
+    match = stem?.find(x => a.root && x[1] === a.root) || stem?.[0]
+  if (a?.lemma) options.unshift([a.lemma, a.root || match?.[1] || '', a.gloss || match?.[2] || a.phrase || '', a.pos ||
+    ''])
+  options = options.filter((x, j) => options.findIndex(y => y.join('|') === x.join('|')) === j)
+  let [lemma, r, m] = options[0] || [w, '', ''];
+  lemma = c?.lemma || lemma
+  dlg.innerHTML = row('<strong>Word details</strong>', btn('Close', 'dlg.close()')) + '<div class="center ar big">' + esc(
+      w) + '</div>' + soundControls(a) + grammarPanel(a) + '<div class="actions ratings">' + levels.map((x, j) => btn(x,
+      'mark(' + j + ')', 'level' + j)).join('') + '</div>' + '<p class="muted">Possible readings · select to use</p>' +
+    actions(...options.slice(0, 6).map(([l, r, m, pos], i) => btn(esc(l + ' · ' + pos + ' · ' + m), 'choose(' + i +
+    ')'))) + '<form><label>Meaning<input dir="auto" value="' + esc(c?.m ?? m) +
+    '"></label><label>Root<input dir="rtl" value="' + esc(c?.r ?? r) + '"></label><label>Notes<input dir="auto" value="' +
+    esc(c?.note) + '"></label>' + actions('<button class="primary">Save word</button>', c ? btn('Remove',
+      'event.preventDefault();dropCard()') : '') + '</form>'
+  let f = $('dialog form'),
+    [meaning, root, note] = f.elements
+  window.playSelected = () => playWord(a.recording);
+  window.say = () => {
+    stopRecording();
+    speak(w)
+  };
+  window.choose = j => {
+    [lemma, root.value, meaning.value] = options[j]
+  }
+  window.dropCard = () => {
+    if (confirm('Remove this card?')) {
+      delete db.cards[k];
+      save();
+      dlg.close();
+      route()
+    }
+  }
+  window.mark = rating => {
+    db.cards[k] = {
+      id: k,
+      w,
+      example: existing?.example || contexts[i] || '',
+      due: Date.now(),
+      interval: 0,
+      ease: 2.5,
+      repetitions: 0,
+      ...c,
+      lemma: lemma || c?.lemma || w,
+      m: meaning.value,
+      r: root.value,
+      note: note.value
+    };
+    if (Number.isInteger(rating)) schedule(db.cards[k], rating);
+    save();
+    dlg.close();
+    if (location.hash.startsWith('#read')) {const y=scrollY;draw();scrollTo(0,y)}
+    else route();
+    msg('Word saved')
+  };
+  f.onsubmit = e => {
+    e.preventDefault();
+    mark()
+  }
+}
+
+function vocab() {
+  let a = cards();
+  main.innerHTML = row(title('Vocabulary'), go('Review ' + due().length, 'review', 'primary')) + '<p>' + a.length +
+    ' saved words · ' + db.reviews.length + ' reviews</p>' + actions(btn('Download CSV', 'csv()'), btn('Anki TSV',
+      'csv(true)'));
+  window.openCard = i => lookup(0, a[i]);
+  searchable(a.map((c, i) => ({
+    ...c,
+    i,
+    search: [c.w, c.r, c.m, c.note].join(' ')
+  })), c => '<button style="width:100%" class="item row" onclick="openCard(' + c.i + ')">' + ar(c.w) + '<span>' + esc(c
+    .m) + '</span><small>' + esc(c.r) + ' · ' + (levels[c.rating] || 'New') + '</small></button>')
+}
+
+function review(show = false) {
+  let a = due(),
+    c = a[0];
+  main.innerHTML = title('Review') + '<div class="panel center"><p>' + a.length + ' due · ' + db.reviews.length +
+    ' reviews completed</p>' + (c ? '<p class="ar big">' + esc(c.w) + '</p>' + btn('Listen', 'hear()') + (show ?
+      '<h2 class="top">' + esc(c.m || 'No meaning saved') + '</h2>' + ar(c.r) + '<p>' + esc(c.note) + '</p>' + (c.example ?
+        '<p class="ar">' + esc(c.example) + '</p>' : '') + actions(...levels.map((x, i) => btn(x, 'rate(' + i + ')',
+        'level' + i))) : btn('Reveal answer', 'review(true)', 'primary')) : '<h2>All caught up</h2>' + go('Read a text',
+      '', 'primary')) + '</div>';
+  window.hear = () => speak(c.w);
+  window.rate = i => {
+    schedule(c, i);
+    save();
+    review()
+  }
+}
+async function roots(id, seq) {
+  let data = await load('root-index');
+  if (seq !== token) return
+  let names = [...new Set([...cards().map(c => c.r).filter(Boolean), ...Object.keys(data.roots), ...Object.keys(data
+    .families)])]
+  main.innerHTML = title('Root families') +
+    '<p class="muted">Quranic Arabic Corpus v0.4 · <a href="ROOT-NOTICE.txt">Source notice</a></p>'
+  if (!id) {
+    searchable(names.map(r => ({
+      r,
+      search: r + ' ' + (data.families[r] || []).map(x => x.lemma + ' ' + x.gloss).join(' ')
+    })), ({
+      r
+    }) => '<a class="item row" href="#roots/' + encodeURIComponent(r) + '">' + ar(r) + '<small>' + (data.families[r]
+      ?.length || 0) + ' related forms →</small></a>');
+    return
+  }
+  let r = decodeURIComponent(id),
+    o = data.roots[r]?.occurrences || []
+  main.innerHTML += go('← All roots', 'roots') + '<div class="ar center big">' + esc(r) + '</div>' + cards().filter(c => c
+      .r === r).map(c => '<div class="item">' + ar(c.w) + ' ' + esc(c.m) + '</div>').join('') + (data.families[r] || [])
+    .map(f => '<div class="item">' + row(ar(f.lemma), esc(f.gloss)) + '</div>').join('') + '<h2>' + o.length +
+    ' Qur’an occurrences</h2>' + o.map(v => '<a class="item row" href="#read/q' + (v.chapter - 1) + '/' + v.ayah + '">' +
+      ar(v.surface) + ' ' + v.chapter + ':' + v.ayah + '</a>').join('')
+}
+
+function download(file, t) {
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], {
+    type: 'application/octet-stream'
+  }));
+  a.download = file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000)
+}
+
+function csv(anki = false) {
+  let rows = cards().map(c => [c.w, c.m, c.r, c.note, c.example || '', levels[c.rating] || 'New']);
+  if (!anki) rows.unshift(['Arabic', 'Meaning', 'Root', 'Notes', 'Example', 'Level']);
+  download(anki ? 'juthoor.tsv' : 'juthoor.csv', rows.map(r => r.map(v => {
+    v = String(v || '').replace(/[\r\n\t]/g, ' ').replace(/^\s*[=+@-]/, "'$&");
+    return anki ? v : '"' + v.replaceAll('"', '""') + '"'
+  }).join(anki ? '\t' : ',')).join('\r\n'))
+}
+
+function settings() {
+  main.innerHTML = title('Settings') + '<div class="panel"><h2>Reading</h2>' + actions(btn('Toggle dark mode',
+      'db.dark=!db.dark;save();route()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
+    '<div class="ar center">جذور اللغة العربية</div></div><div class="panel"><h2>Backup and transfer</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
+    btn('Download backup', 'backup()', 'primary') +
+    '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. New text imports are disabled.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
+    credit('q') + credit('h') +
+    '<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
+  $('input').onchange = restore;
+  window.caches?.open(CACHE).then(async c => {
+    let n = await c.keys();
+    if ($('#offline')) $('#offline').textContent = n.length >= 26 ? 'Offline library cached' :
+      'Offline library not ready yet.'
+  }).catch(() => {})
+}
+
+function backup() {
+  download('juthoor-web.json', JSON.stringify({
+    format: 'juthoor-web',
+    version: 1,
+    data: db
+  }))
+}
+
+function desktop(t) {
+  let roots = new Map(t.roots.map(r => [r.id, r.value])),
+    ratings = ['again', 'seen', 'hard', 'good', 'easy', 'very_easy'],
+    utc = v => Date.parse(v + (/Z|[+-]\d\d:\d\d$/.test(v) ? '' : 'Z')),
+    a = {
+      texts: [],
+      cards: {},
+      pos: {},
+      reviews: [],
+      last: 's0'
+    },
+    ids = new Map()
+
+  for (let c of t.lexemes)
+    if (c.saved || c.last_reviewed) {
+      let id = norm(c.surface);
+      if (a.cards[id]) id += ':' + c.id;
+      ids.set(c.id, id);
+      a.cards[id] = {
+        id,
+        w: c.surface,
+        r: roots.get(c.root_id) || '',
+        m: c.meaning ?? c.automatic_meaning,
+        note: c.notes,
+        interval: c.interval,
+        repetitions: c.repetitions,
+        ease: c.ease,
+        due: utc(c.due)
+      }
+    }
+  for (let v of t.reviews) {
+    let id = ids.get(v.lexeme_id),
+      i = ratings.indexOf(v.rating);
+    a.reviews.push([id || 'desktop:' + v.lexeme_id, i, utc(v.reviewed)]);
+    if (id) a.cards[id].rating = i
+  }
+  return a
+}
+async function restore(e) {
+  try {
+    let v = JSON.parse(await e.target.files[0].text()),
+      a = v.format === 'juthoor' ? [1, 2].includes(v.version) && desktop(v.tables) : v.format === 'juthoor-web' && v
+      .version === 1 && v.data
+    if (!a || !Array.isArray(a.texts) || !a.cards || Array.isArray(a.cards) || Array.isArray(a.pos) || typeof a.last !==
+      'string' || !Array.isArray(a.reviews) || !a.reviews.every(x => Array.isArray(x) && Number.isFinite(x[2])) || !a.texts
+      .every(x => /^u\d+$/.test(x.id) && typeof x.body === 'string' && x.body.trim() && typeof x.en === 'string' &&
+        typeof x.ar === 'string') || !a.pos || !Object.values(a.pos).every(x => Number.isSafeInteger(x.page) && x.page >=
+        0 && Number.isSafeInteger(x.total) && x.total > 0) || !Object.entries(a.cards).every(([k, c]) => k === c.id &&
+        typeof c.w === 'string' && (c.rating == null || Number.isInteger(c.rating) && c.rating >= 0 && c.rating < 6) && [c
+          .due, c.interval, c.ease, c.repetitions
+        ].every(Number.isFinite) && typeof c.r === 'string' && typeof c.m === 'string' && (c.note == null || typeof c
+          .note === 'string')) || a.size != null && !Number.isFinite(a.size)) throw Error()
+    a.texts = db.texts;
+    for (let k of Object.keys(a.pos))
+      if (k.startsWith('u')) delete a.pos[k];
+    for (let x of db.texts)
+      if (db.pos[x.id]) a.pos[x.id] = db.pos[x.id];
+    if (a.last.startsWith('u')) a.last = 's0';
+    if (confirm('Replace learning progress with ' + Object.keys(a.cards).length + ' cards?')) {
+      localStorage.setItem(key, JSON.stringify(a));
+      location.hash = '';
+      location.reload()
+    }
+  } catch {
+    alert('Invalid backup or insufficient storage. Existing library retained.')
+  }
+}
+const CACHE = 'juthoor-v40cb4a60532b52'
+async function route() {
+  let seq = ++token,
+    [t, id] = location.hash.slice(1).split('/');
+  dlg.close();
+  document.body.classList.toggle('dark', !!db.dark);
+  document.body.style.setProperty('--size', (db.size || 30) + 'px');
+  $('nav').innerHTML = links.map((x, i) => '<a class="' + ((i ? x.toLowerCase() === t : !['review', 'roots', 'vocabulary',
+    'settings'
+  ].includes(t)) ? 'active' : '') + '" href="#' + (i ? x.toLowerCase() : '') + '">' + x + '</a>').join('');
+  main.innerHTML = 'Loading…';
+  scrollTo(0, 0)
+  try {
+    if (!samples) {
+      let [s, c, h] = await Promise.all(['samples', 'chapters', 'nawawi40'].map(load));
+      samples = s.map(([name, body], i) => ({
+        id: 's' + i,
+        ar: name.split(' · ')[0],
+        en: name.split(' · ')[1],
+        body,
+        desc: 'Short reading',
+        english: i ?
+          'In the morning, Layla went to the garden. She saw a large tree and beautiful flowers. She sat under the tree and read a short story. The weather was calm and the sun was warm. She said, “Every day is an opportunity to learn something new.”' :
+          'The writer wrote a book in the library. The student went to the library. He read a new book about Arabic. On the desk are a pen and a book. Reading opens the doors of knowledge.'
+      }));
+      chapters = c;
+      hadith = h.hadiths
+    }
+    if (seq !== token) return
+    if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
+    else if (t === 'read') await reader(id, seq);
+    else if (t === 'roots') await roots(id, seq);
+    else if (t === 'review') review();
+    else if (t === 'settings') settings();
+    else if (t === 'vocabulary') vocab();
+    else home()
+  } catch (e) {
+    console.error(e);
+    main.innerHTML = 'Unable to open this section. ' + btn('Retry', 'route()')
+  }
+}
+window.onhashchange = route;
+route()
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => msg('Offline access unavailable'))

@@ -1,0 +1,8 @@
+.env*
+*.db*
+*.sqlite*
+*.pem
+__pycache__/
+data/
+.venv*/
+juthoor-web*.json
