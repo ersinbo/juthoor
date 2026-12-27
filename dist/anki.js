@@ -5,7 +5,7 @@ function ankiPanel(){
  return `<section id="ankiPanel">
   <div class="row"><strong id="count"></strong><button id="toggleCards">Select none</button></div>
   <div id="ankiList"></div><small id="missing"></small>
-  <label><input id="withAudio" type="checkbox" checked> Include available audio</label>
+  <label><input id="withAudio" type="checkbox" checked> Include audio · use local SILMA for missing clips</label>
   <small id="audioCount"></small>
   <label>Deck name for download<input id="packName" value="Juthoor" maxlength="100"></label>
   <div class="actions"><button id="package" class="primary">Download .apkg</button><button id="csvNotes">Download Anki CSV</button></div>
@@ -17,7 +17,9 @@ function ankiPanel(){
   <div hidden id="connected"><label>Existing deck<select id="decks"></select></label>
   <label><input id="overwrite" type="checkbox"> Update matching notes across decks</label>
   <small>Duplicates are skipped by default. Updates replace fields and preserve scheduling and existing audio when no new clip is available.</small>
-  <button class="primary" id="send">Send selected cards</button></div></details>
+  <button class="primary" id="send">Send selected cards</button>
+  <button id="repairAudio">Repair missing audio</button>
+  <small>Checks selected existing Anki notes by ID. Only missing audio is filled. Other fields and schedules stay unchanged.</small></div></details>
   <details id="linkBox"><summary>Link existing desktop notes</summary>
   <p>Load a local Juthoor Anki CSV or connect above. Choose the correct meaning for each matching word. Links are saved in this browser. Leave different senses separate.</p>
   <input type="file" id="sourceCsv" accept=".csv"><div id="matches"></div></details>
@@ -59,7 +61,7 @@ function setupAnki(){
   el('count').textContent=n+' cards ready'
   el('toggleCards').textContent=n?'Select none':'Select all'
   for(const id of ['package','csvNotes','send'])el(id).disabled=!n
-  el('audioCount').textContent=el('withAudio').checked?list.filter(c=>clipUrls(c).length).length+' of '+n+' have recordings. Qur’an clips require internet.':'Audio off'
+  el('audioCount').textContent=el('withAudio').checked?list.filter(c=>clipUrls(c).length).length+' of '+n+' have recordings. Missing clips use the private desktop helper. CSV is text only.':'Audio off'
  }
  function matches(){
   const lines=[]
@@ -82,7 +84,7 @@ function setupAnki(){
  el('withAudio').onchange=counts
  function render(){
   el('ankiList').innerHTML=pool.map((c,i)=>'<div class="anki-entry"><label><input type="checkbox" data-i="'+i+'" '+(excluded.has(c.id)?'':'checked')+'>'+ar(c.w)+'<span dir="auto">'+esc(c.m||'No meaning')+'</span></label>'+
-   '<details><summary>Preview</summary><div dir="rtl" lang="ar">'+fieldsFor(c)[3]+'</div><p>'+fieldsFor(c)[4]+'</p><small>'+[c.r,c.pos,c.source,clipUrls(c).length?'Audio available':'Text only'].filter(Boolean).map(esc).join(' · ')+'</small><p>'+esc(c.formation)+'</p></details></div>').join('')
+   '<details><summary>Preview</summary><div dir="rtl" lang="ar">'+fieldsFor(c)[3]+'</div><p>'+fieldsFor(c)[4]+'</p><small>'+[c.r,c.pos,c.source,clipUrls(c).length?'Recording available':'Needs local SILMA'].filter(Boolean).map(esc).join(' · ')+'</small><p>'+esc(c.formation)+'</p></details></div>').join('')
   counts();matches()
  }
  el('ankiList').onchange=e=>{const id=pool[e.target.dataset.i].id;e.target.checked?excluded.delete(id):excluded.add(id);counts()}
@@ -140,6 +142,9 @@ function setupAnki(){
   download('Juthoor.apkg',data)
   report(rows.length+' cards packaged · '+files.size+' audio files. '+(rows.filter(r=>!r[9]).length)+' cards without audio.')
  })
+ run('repairAudio',async()=>{
+  if(connected&&selection().length)await sendNotes(api,selection(),el('decks').value,false,true,report,true)
+ })
  run('send',async()=>{
   if(!connected)return
   const list=selection(),deck=el('decks').value,update=el('overwrite').checked
@@ -149,12 +154,41 @@ function setupAnki(){
  })
  return (items,missing)=>{pool=items;el('missing').textContent=missing.length?'Missing meanings: '+missing.map(c=>c.w).join(', '):'';render()}
 }
+async function localWordAudio(word,files){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(word))
+ const name='juthoor-silma-'+Array.from(new Uint8Array(digest).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('')+'.mp3'
+ if(!files.has(name)){
+  const r=await fetch('http://127.0.0.1:8787/speech',{method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(175000),
+   headers:{'Content-Type':'application/json','X-Juthoor-Review':'1'},body:JSON.stringify({word})})
+  if(!r.ok)throw Error('Local speech unavailable')
+  const bytes=Uint8Array.from(atob((await r.json()).audio),c=>c.charCodeAt(0))
+  if(bytes.length<2000||!(bytes[0]===255||bytes[0]===73))throw Error('Missing MP3')
+  files.set(name,bytes)
+ }
+ return '[sound:'+name+']'
+}
+async function ensureAudioTemplate(api,modelName,fields){
+ const templates=await api('modelTemplates',{modelName})
+ if(!templates||!Object.keys(templates).length)throw Error('Cannot verify Anki audio playback. Check the note template.')
+ const edits={}
+ for(const [name,t] of Object.entries(templates)){
+  if(!/\{\{\s*Audio\s*\}\}/.test(t.Front+' '+t.Back))edits[name]={Front:t.Front+'\n{{Audio}}'}
+ }
+ if(!fields.includes('Audio')||Object.keys(edits).length){
+  if(!confirm('Enable playback on the Juthoor Arabic note type? This adds the missing Audio field or playback tag for all cards using this note type.'))throw Error('Cancelled. No cards sent.')
+  if(!fields.includes('Audio')){
+   await api('modelFieldAdd',{modelName,fieldName:'Audio'})
+   fields.push('Audio')
+  }
+  if(Object.keys(edits).length)await api('updateModelTemplates',{model:{name:modelName,templates:edits}})
+ }
+}
 async function ankiMedia(list,rows,enabled,report){
  const files=new Map()
  if(!enabled)return files
  for(let i=0;i<list.length;i++){
   const urls=clipUrls(list[i])
-  if(!urls.length)continue
+
   report('Preparing audio '+(i+1)+' / '+list.length)
   try{
    const names=[]
@@ -170,14 +204,21 @@ async function ankiMedia(list,rows,enabled,report){
     names.push('[sound:'+name+']')
    }
    rows[i][9]=names.join('')
-  }catch{/* Keep the text card when online audio is unavailable. */}
+  }catch{/* Try the offline model below. */}
+  if(!rows[i][9]){
+   report('Generating local SILMA audio '+(i+1)+' / '+list.length+' · first word may take a minute')
+   try{rows[i][9]=await localWordAudio(list[i].w,files)}catch{/* Warn before sending. */}
+  }
  }
+ const missing=list.filter((_,i)=>!rows[i][9]).map(c=>c.w)
+ if(missing.length&&!confirm('No recording for '+missing.length+' words: '+missing.slice(0,12).join('، ')+'. Check the local Juthoor helper and network permission. Continue without these clips?'))throw Error('Cancelled. No cards sent.')
  return files
 }
-async function sendNotes(api,list,deckName,update,audio,report){
+async function sendNotes(api,list,deckName,update,audio,report,repair=false){
  const modelName='Juthoor Arabic',rows=list.map(fieldsFor)
  if(!(await api('deckNames')).includes(deckName))throw Error('Reconnect and choose an existing deck.')
  if(!(await api('modelNames')).includes(modelName)){
+  if(repair)throw Error('No Juthoor Arabic note type found.')
   if(!confirm('Create the Juthoor Arabic note type in Anki?'))return report('Cancelled.')
   const {templates:t}=await load('extras')
   await api('createModel',{modelName,inOrderFields:ankiFields,css:t['style.css'],cardTemplates:[{Name:'Arabic',Front:t['front.html']+'{{Audio}}',Back:t['back.html']}]})
@@ -193,19 +234,30 @@ async function sendNotes(api,list,deckName,update,audio,report){
  for(const [i,check] of checks.entries()){
   const row=rows[i]
   let id
+  if(repair&&check.canAdd){skipped.push(list[i].w);continue}
   if(!check.canAdd){
    if(check.error!=='cannot create note because it is a duplicate')throw Error(check.error||'Validation failed.')
-   if(!update){skipped.push(list[i].w);continue}
+   if(!update&&!repair){skipped.push(list[i].w);continue}
    const ids=await api('findNotes',{query:'"note:Juthoor Arabic" "JuthoorID:'+row[0]+'"'})
    if(ids.length!==1)throw Error('Ambiguous duplicate. Nothing updated.')
    const [old]=await api('notesInfo',{notes:ids})
    if(old?.modelName!==modelName||old.fields.JuthoorID.value!==row[0])throw Error('Note ID mismatch. Nothing updated.')
+   if(repair){
+    const value=old.fields.Audio?.value?.trim()||''
+    const names=Array.from(value.matchAll(/\[sound:([^\]]+)\]/g),m=>m[1])
+    if(value&&(!names.length||(await Promise.all(names.map(filename=>api('retrieveMediaFile',{filename})))).every(Boolean))){
+     skipped.push(list[i].w);continue
+    }
+   }
    id=ids[0]
   }
   pending.push({i,id,row})
  }
  const updates=pending.filter(p=>p.id)
- if(updates.length&&!confirm('Replace fields on '+updates.length+' existing notes across decks?'))return report('Cancelled.')
+ if(repair&&!updates.length){await ensureAudioTemplate(api,modelName,fields);return report('No missing files found on matching notes. Check links and selected levels.')}
+ if(repair&&!confirm('Attach missing audio to '+updates.length+' matching Anki notes?'))return report('Cancelled.')
+ if(updates.length&&!repair&&!confirm('Replace fields on '+updates.length+' existing notes across decks?'))return report('Cancelled.')
+ if(audio&&pending.length)await ensureAudioTemplate(api,modelName,fields)
  const files=await ankiMedia(pending.map(p=>list[p.i]),pending.map(p=>p.row),audio&&fields.includes('Audio'),report)
  for(const [filename,bytes] of files){
   let raw=''
@@ -215,7 +267,7 @@ async function sendNotes(api,list,deckName,update,audio,report){
  }
  let updated=0,added=0
  try{
-  for(const {id,row} of updates){await api('updateNoteFields',{note:{id,fields:pack(row)}});updated++}
+  for(const {id,row} of updates){if(repair&&!row[9])continue;await api('updateNoteFields',{note:{id,fields:repair?{Audio:row[9]}:pack(row)}});updated++}
   const notes=pending.filter(p=>!p.id).map(p=>note(p.row))
   if(notes.length){
    const ids=await api('addNotes',{notes})
@@ -223,6 +275,7 @@ async function sendNotes(api,list,deckName,update,audio,report){
    if(added!==notes.length)throw Error('Some cards were rejected.')
   }
  }catch(e){throw Error(added+' confirmed added · '+updated+' updated. Check Anki before retrying. '+e.message)}
+ if(repair)return report(updated+' audio repaired · '+(updates.length-updated)+' unavailable · '+skipped.length+' skipped')
  report(added+' added · '+updated+' updated · '+skipped.length+' skipped · '+pending.filter(p=>p.row[9]).length+' with audio'+(skipped.length?' · '+skipped.join(', '):''))
 }
 function vendorScript(file){

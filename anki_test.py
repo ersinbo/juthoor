@@ -13,6 +13,7 @@ with sync_playwright() as pw:
    req=json.loads(route.request.post_data)
    action=req['action'];args=req['params']
    result={'deckNames':['Default','Juthoor'],'modelNames':['Juthoor Arabic'],'requestPermission':{'permission':'granted'},'modelFieldNames':'JuthoorID Arabic English ExampleArabic ExampleEnglish Root PartOfSpeech Source WordFormation Audio'.split(),'findNotes':[123],'notesInfo':[{'modelName':'Juthoor Arabic','fields':{'Arabic':{'value':'كَتَبَ'},'English':{'value':'wrote'},'JuthoorID':{'value':linked}}}]}.get(action)
+   if action=='modelTemplates':result={'Arabic':{'Front':'{{Arabic}}{{Audio}}','Back':'{{English}}'}}
    if action=='canAddNotesWithErrorDetail':
     result=[{'canAdd':False,'error':'cannot create note because it is a duplicate'} if n['fields']['JuthoorID']==linked else {'canAdd':True} for n in args['notes']]
    if action=='addNotes':sent.extend(args['notes']);result=[456]
@@ -56,6 +57,8 @@ with sync_playwright() as pw:
   p.check('#overwrite');p.locator('#ankiList input').nth(1).check()
   p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('1 added · 1 updated')
   assert len(media)==2 and updates[0]['id']==123 and sent[0]['deckName']=='Juthoor'
+  p.click('#repairAudio');expect(p.locator('#ankiResult')).to_contain_text('1 audio repaired')
+  assert list(updates[-1]['fields'])==['Audio'] and updates[-1]['fields']['Audio'].startswith('[sound:')
   assert not errors,errors
   print('Mock AnkiConnect passed',width,flush=True)
   p.close()

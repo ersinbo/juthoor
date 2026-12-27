@@ -49,7 +49,7 @@ def review(data):
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def allowed(self):
-        return self.path=='/review' and self.headers.get('Host')==HOST and self.headers.get('Origin')==ORIGIN
+        return self.path in ('/review','/speech') and self.headers.get('Host')==HOST and self.headers.get('Origin')==ORIGIN
     def send(self,status,data):
         body=json.dumps(data).encode()
         self.send_response(status)
@@ -73,7 +73,11 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(10)
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=96000:raise ValueError('Select a smaller passage.')
-            result=review(json.loads(self.rfile.read(size)))
+            data=json.loads(self.rfile.read(size))
+            if self.path=='/speech':
+                from local_audio import generate
+                result=generate(data['word'])
+            else:result=review(data)
         except json.JSONDecodeError:
             return self.send(422,{'error':'Invalid JSON. Nothing applied.'})
         except ValueError as e:

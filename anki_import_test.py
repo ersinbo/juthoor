@@ -12,5 +12,6 @@ with tempfile.TemporaryDirectory() as d:
    assert len(col.find_cards('deck:"Arabic practice"'))==1
    note=col.get_note(col.find_notes('')[0])
    assert note['Audio'].startswith('[sound:') and col.media.have(note['Audio'][7:-1])
+   assert col.get_card(col.find_cards('')[0]).question_av_tags()[0].filename==note['Audio'][7:-1]
    print(note['Arabic'],note['English'],note['Audio'],col.card_count())
  finally:col.close()
