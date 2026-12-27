@@ -611,7 +611,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vce0bf6fcd36a44'
+const CACHE = 'juthoor-vc1f9080d983cbd'
 async function route() {
   stopRecording()
   clearPreview()
@@ -749,6 +749,7 @@ document.addEventListener('click',e=>{
   if(pinned&&!e.target.closest('.info-dot')&&!wordBar.contains(e.target)&&!e.target.closest('.reading .word'))clearPreview()
 },true)
 function clearPreview(){
+  clearTranslation()
   if(pinned)stopRecording()
   pinned=false
   wordBar.hidden=true
@@ -772,6 +773,7 @@ function previewWord(el,keyboard=false,pin=false){
   if(!el?.isConnected || dlg.open)return
   if(currentWord!==el){$('#grammar-section').open=false;if(pin&&pinned){currentWord?.removeAttribute('aria-pressed');stopRecording()}else clearPreview()}
   currentWord=el
+  highlightTranslation(el)
   keyboardWord=keyboard
   pinned=pin
   if(pin){

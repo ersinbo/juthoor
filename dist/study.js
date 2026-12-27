@@ -125,11 +125,12 @@ function renderArabic(part) {
   let i = 0
   return esc(part.a).replace(tokenPattern, w => {
     if (!isWord(w)) return w
-    const a = part.info?.[i++],
+    const wordIndex=i++,a = part.info?.[wordIndex],
       idx = words.length
     words.push(w);
     infos.push({
       ...a,
+      wordIndex,
       part
     });
     contexts.push(part.a.length <= 340 ? part.a : part.a.split(/[.؟!\n]/).find(t => t.includes(w))?.slice(0, 340))
@@ -335,4 +336,83 @@ const sampleGrammar={
  'شَيْءٍ completes تَعَلُّمِ شَيْءٍ, literally “the learning of something”.',
  'جَدِيدٍ describes شَيْءٍ. Both are indefinite and genitive.'
  ]
+}
+
+// Zero-based English word positions for the two fixed translations. Some Arabic
+// words correspond to discontinuous English phrases, or share a single word.
+const samplePositions={
+ s0:[2,[0,1],[3,4],5,[6,7],10,[8,9],11,[12,13],[14,15],[16,18],17,19,20,20,21,[22,23],[25,26],[27,28,29],30,31,[32,33],[34,35]],
+ s1:[0,[1,2],4,3,5,[6,7],[8,9],[10,12],11,[13,15],14,[16,17],18,[19,20],[21,22],[23,25],24,28,[26,27],29,[30,31,32],34,[35,36],37,38,[40,41],[42,43],44,45]
+}
+let translatedMarks=[]
+function clearTranslation(){
+ for(const mark of translatedMarks){
+  const parent=mark.parentNode
+  if(parent){mark.replaceWith(mark.textContent);parent.normalize()}
+ }
+ translatedMarks=[]
+}
+function englishTokens(text){
+ return [...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*/gu)].map(m=>({
+  start:m.index,end:m.index+m[0].length,value:m[0].toLowerCase().replaceAll('’',"'")
+ }))
+}
+function translationPositions(tokens,a,j,part){
+ const hints=[a.phrase,a.gloss].filter(Boolean).flatMap(s=>s.split(/[;…]/)).map(s=>englishTokens(s).map(t=>t.value)).filter(v=>v.length)
+ const candidates=[...hints,...hints.flatMap(v=>v.filter(t=>t.length>2&&!['the','and','his','her','its','was','are','for','with'].includes(t)).map(t=>[t]))]
+ for(const hint of candidates){
+  const hits=[]
+  tokens.forEach((t,i)=>{if(hint.every((v,n)=>tokens[i+n]?.value===v))hits.push(i)})
+  if(!hits.length)continue
+  const same=part.info.map((x,n)=>x.gloss===a.gloss&&x.phrase===a.phrase?n:-1).filter(n=>n>=0)
+  const target=(j+.5)/part.info.length*tokens.length-.5
+  const best=same.length===hits.length?hits[same.indexOf(j)]:hits.reduce((x,y)=>Math.abs(y-target)<Math.abs(x-target)?y:x)
+  return hint.map((_,n)=>best+n)
+ }
+ return []
+}
+function markTranslation(line,ranges){
+ if(!line||!ranges.length)return
+ const text=line.textContent,fragment=document.createDocumentFragment()
+ let cursor=0
+ for(const {start,end} of ranges){
+  const mark=document.createElement('mark')
+  mark.className='translationMatch'
+  mark.textContent=text.slice(start,end)
+  fragment.append(text.slice(cursor,start),mark)
+  translatedMarks.push(mark)
+  cursor=end
+ }
+ fragment.append(text.slice(cursor))
+ line.replaceChildren(fragment)
+}
+function highlightTranslation(el){
+ clearTranslation()
+ const a=infos[Number(el.dataset.index)],part=a?.part
+ if(!part?.info)return
+ const section=el.closest('section[data-page]'),j=a.wordIndex
+ if(!section)return
+ const natural=section.querySelector('.naturalLine p,details:not(.literalLine) > p[lang="en"]')
+ const literal=section.querySelector('.literalLine p')
+ for(const line of [natural,literal]){
+  if(!line)continue
+  if(line===literal&&!part.literal){
+   const arabic=tokensOf(part.a)
+   const spans=part.info.map((x,i)=>(x.gloss||x.phrase||'').trim()||'['+arabic[i]+']')
+   const start=spans.slice(0,j).reduce((n,s)=>n+s.length+3,0)
+   if(spans[j]&&line.textContent.slice(start,start+spans[j].length)===spans[j])markTranslation(line,[{start,end:start+spans[j].length}])
+   continue
+  }
+  const tokens=englishTokens(line.textContent)
+  const fixed=line===natural?samplePositions[active.x.id]?.[j]:null
+  const positions=fixed==null?translationPositions(tokens,a,j,part):[fixed].flat()
+  const ranges=[]
+  for(const n of positions){
+   const t=tokens[n]
+   if(!t)continue
+   if(ranges.length&&ranges.at(-1).end===tokens[n-1]?.end)ranges.at(-1).end=t.end
+   else ranges.push({start:t.start,end:t.end})
+  }
+  markTranslation(line,ranges)
+ }
 }

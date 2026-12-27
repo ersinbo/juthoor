@@ -104,3 +104,4 @@ dialog:has(#textReview){width:min(94%,760px)}
 .naturalLine p,.literalLine p{margin:4px 0 12px;white-space:pre-line}
 .literalLine{border-inline-start:3px solid var(--line);padding:4px 12px;margin:10px 0 18px}
 .literalLine summary{font-size:14px}
+.reading mark.translationMatch{background:#ffdf89;color:#342707;box-shadow:0 0 0 2px #ffdf89;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
