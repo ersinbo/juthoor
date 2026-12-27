@@ -42,7 +42,7 @@ for (let i = 0; i < 42; i++) {
 }
 const sw = fs.readFileSync('dist/sw.js', 'utf8')
 for (const x of sw.split('assets=')[1].split(']')[0].matchAll(/'([^']+)'/g)) assert.ok(fs.existsSync('dist/' + x[1]), x[1])
-assert.ok(!fs.readFileSync('dist/app.js', 'utf8').includes('Add text'))
+assert.ok(fs.readFileSync('dist/app.js', 'utf8').includes('Add text'))
 console.log({
   count,
   total,

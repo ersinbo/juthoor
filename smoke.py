@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.on('response',lambda r:errors.append(str(r.status)+r.url) if r.status>=400 else None)
   url=sys.argv[1]
-  p.goto(url+'#add');p.wait_for_selector('.hero');assert not p.locator('textarea').count() and 'Add text' not in p.inner_text('main')
+  p.goto(url+'#add');p.wait_for_selector('.hero');assert not p.locator('textarea').count() and 'Add text' in p.inner_text('main')
   def click(t):p.get_by_text(t,exact=True).first.click()
   def check():assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),p.url
   check();click('Open reader →');p.locator('.word').first.click();click('Details');p.wait_for_selector('.analysis');assert 'كتب' in p.inner_text('dialog')

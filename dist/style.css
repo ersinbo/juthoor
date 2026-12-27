@@ -86,3 +86,17 @@ body button.info-dot:hover,body button.info-dot:focus-visible,#word-bar button.i
 #ankiList .anki-entry details{border:0;padding:0 6px}
 #ankiList .anki-entry summary{font-size:13px;padding:2px 0 6px 30px}
 #ankiList [lang=ar]{font:23px/1.7 Naskh}
+dialog:has(#textReview){width:min(94%,760px)}
+#textReview{overflow-wrap:anywhere}
+#textReview label,#textReview small{display:block;color:var(--mute);font-size:14px;margin:10px 0}
+#textReview :is(textarea,select,input:not([type=checkbox])){display:block;max-width:100%;width:100%;margin-top:5px;color:var(--ink);font-size:16px}
+#textReview [lang=ar],#textReview input:dir(rtl){font:24px/1.75 Naskh}
+#textReview summary{font-weight:600;padding:12px 0;color:var(--accent)}
+#textReview details{border-top:1px solid var(--line);margin-top:10px}
+#textReview .wordEdit{margin:0}
+#textReview .wordEdit small{display:inline;margin-right:8px}
+#textReview .wordEdit span{font-weight:400;margin-left:12px;color:var(--ink)}
+#textReview .wordEdit>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 12px}
+#textReview pre{white-space:pre-wrap}
+#reviewError{position:sticky;bottom:0;background:var(--card);font-weight:bold}
+#textReview #exchange{font:14px/1.5 monospace}

@@ -145,7 +145,7 @@ function grammarPanel(a) {
   let pos = (a.pos || '').split(' + ').map(p => tags[p] || p).join(' + ')
   return '<section class="analysis">' + (a.lemma || a.pos ? '<small>' + esc(a.source) + '</small>' + row(ar(a.lemma || '') +
     (a.root ? ' <a class="btn" href="#roots/' + encodeURIComponent(a.root) + '">Root ' + esc(a.root) + ' →</a>' : ''),
-    esc(pos)) + '<div>' + esc(describe(a.features)) + '</div>' : '') + (a.phrase ?
+    esc(pos)) + '<div>' + esc(a.grammar||describe(a.features)) + '</div>' : '') + (a.phrase ?
     '<p><small>Estimated English match</small><br>' + esc(a.phrase) + '</p>' : '') + '</section>'
 }
 
@@ -233,6 +233,7 @@ function grammarLesson(w,a){
   const pos=(a?.pos||'').split(' + ')
   const rows=[]
   function add(label,text){if(text)rows.push('<div><strong>'+esc(label)+'</strong><p>'+esc(text)+'</p></div>')}
+  if(a?.grammar)add('Grammar in context',a.grammar)
   const has=t=>codes.includes(t)
   const verb=pos.includes('V')||pos.includes('verb')
   const noun=pos.includes('N')||pos.includes('noun')

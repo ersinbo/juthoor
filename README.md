@@ -6,7 +6,7 @@ A static Arabic reader for GitHub Pages. The 158 fixed readings include two shor
 
 Select a word to inspect its analysis. Choose a reading, edit a meaning or note and save, or rate it immediately. Unknown, Seen, Hard, Good, Easy and Very easy follow the scheduling rules in the desktop app. Word colours and the progress panel reflect these ratings. Use Vocabulary for CSV and selective Anki exports.
 
-Settings → Download backup transfers browser progress privately. Before switching domains or devices, download a backup on the old site. On the new site open Settings and choose the JSON file. Import replaces progress after confirmation. Original desktop JSON exports can seed vocabulary and review history. Text imports are disabled. Texts already stored in the same browser remain readable. The desktop database, accounts and private corrections are never inputs to publication. There is no automatic cloud sync. Clearing site data deletes local progress.
+Settings → Download backup transfers browser progress privately. Before switching domains or devices, download a backup on the old site. On the new site open Settings and choose the JSON file. Import replaces progress after confirmation. Original desktop JSON exports can seed vocabulary and review history. Web backups also import reviewed personal texts without replacing existing texts with the same ID. The desktop database, accounts and private corrections are never inputs to publication. There is no automatic cloud sync. Clearing site data deletes local progress.
 
 The first online visit installs the offline cache. Check Settings before disconnecting. Recorded pronunciations stream from Quran.com only when requested. Device speech depends on the available Arabic voices and may use a network service.
 
@@ -48,3 +48,11 @@ Use **Export to Anki** from Reading options or Vocabulary. Select levels, previe
 - **Existing desktop cards** use private database IDs. Connect or load a desktop Juthoor CSV, then explicitly link the correct sense. Use direct send or the nine-field CSV with HTML and first-field matching on Juthoor Arabic. Leave Audio unmapped. Avoid mixing package imports with desktop/CSV notes because Anki package matching uses GUIDs instead of JuthoorID. Links are saved with browser vocabulary. Anki review history is independent.
 
 The package writer lazy-loads vendored sql.js 1.13.0 and fflate 0.8.2 (MIT licenses in dist/vendor). Run anki_template.py with genanki 0.13.1 after modifying note templates. Run anki_test.py URL sample.apkg with Playwright and then anki_import_test.py sample.apkg with the Anki Python package. Tests mock AnkiConnect and use a temporary collection.
+
+### Text review
+
+Use Library → Add text to paste Arabic and English in paired lines or import a complete JSON analysis. Use Reading options → Review text & words for any existing reading. A dictionary match is a draft and may miss inflections, ambiguous meanings or idioms. Supply the full translation or have your chosen LLM complete it.
+
+Copy the prompt plus JSON for the current passage or the full text. Paste the reply into the same editor, preview changes, edit individual entries and save. No content is sent automatically. Review imports preserve the source Arabic and require an exact word sequence. For a different Arabic source, import a new complete analysis. Use the example in the import panel for the format. A phrase spans multiple word entries by repeating its Arabic and English on each member.
+
+Saving a built-in reading creates a personal copy. Corrections apply to reading occurrences without rewriting saved cards. Download analysis JSON for transfer or backup. Run text_review_test.py URL with the same Playwright setup as the reader tests.

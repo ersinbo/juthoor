@@ -12,7 +12,7 @@ Compared the GitHub Pages release 242c4d2 against the installed desktop reader, 
 | Appearance | Dark mode and text size | Four desktop colour presets and custom light and dark colours. Narrow screens use a bottom word drawer. | Saved palette collections are not transferred. |
 | Anki | All-card TSV | Individual preview and selection, CSV, audio packages, desktop links and AnkiConnect add, skip or confirmed update. | Browser permissions apply. Package GUIDs are web-specific. Only available recordings can be embedded. |
 | Backup | Local JSON backup and import | Confirmation compares incoming and current card and review counts. Desktop import retains lemma and part of speech. | No automatic sync, account login or full SQLite restore. Back up before clearing browser data or moving devices. |
-| Texts and AI | 158 fixed readings | Same 114 surahs, 42 hadiths and two sample passages. Existing local texts remain readable. | Creating, importing and editing texts remain intentionally disabled. No ChatGPT account integration, generated stories or live AI requests. |
+| Texts and AI | 158 fixed readings | Add bilingual texts, draft offline glosses, edit entries, check a passage or a full text through JSON, import complete analyses. | LLM review is manual. Saved personal copies stay in this browser. |
 | Speech | Device voices and streamed Qur’an word recordings | Same sources plus device speech for the visible reading. | Recorded audio needs internet. Device speech is synthetic and voice support varies. Local desktop neural voices are not bundled. |
 
 ## Checks

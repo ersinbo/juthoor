@@ -79,7 +79,7 @@ function tile(x) {
 function home() {
   let x = library().find(x => x.id === db.last) || samples[0],
     p = db.pos[x.id]
-  main.innerHTML = row(title('Your library'), '<small>158 readings</small>') +
+  main.innerHTML = row(title('Your library'), actions('<small>'+library().length+' readings</small>',btn('+ Add text','textReview()','primary'))) +
     '<div class="hero"><article><div class="label">' + (p ? 'Continue reading' : 'Start reading') +
     '</div><div class="ar" style="text-align:left">' + esc(x.ar) + '</div><h2 dir="auto">' + esc(x.en) + '</h2>' + (p ?
       '<div class="bar"><div style="width:' + Math.round((p.done ? 1 : p.page / p.total) * 100) + '%"></div></div>Page ' + (p
@@ -101,7 +101,7 @@ function home() {
       en: 'Nawawi’s Forty',
       desc: '42 hadiths · Arabic & English'
     }].map(x => tile(x).replace('#read/', '#')).join('') + '</div>' + (db.texts.length ?
-      '<h2>Previously saved texts</h2><div class="grid">' + db.texts.map(tile).join('') + '</div>' : '') + progress()
+      '<h2>My texts</h2><div class="grid">' + db.texts.map(tile).join('') + '</div>' : '') + progress()
 }
 
 function searchable(list, render) {
@@ -146,7 +146,8 @@ async function reader(id, seq) {
   let i = +id.slice(1),
     k = id[0],
     parts = []
-  if (k === 'q') {
+  if (k==='u'&&x.analysis) parts=reviewParts(x.analysis)
+  else if (k === 'q') {
     let [a, b] = await Promise.all(['arabic', 'english-saheeh'].map(load));
     parts = a[i].verses.map((v, j) => ({
       a: v.text,
@@ -209,7 +210,7 @@ function draw(delta = 0) {
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
-        1) + ' / ' + pages.length + '</small>') + credit(k) +
+        1) + ' / ' + pages.length + '</small>') + credit(x.credit||k) +
     readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
@@ -521,7 +522,7 @@ function settings() {
   audioSettings();$('main input[type=file]').onchange = restore;
   window.caches?.open(CACHE).then(async c => {
     let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 36+new Set(Object.values(clips)).size ? 'Offline library cached' :
+    if ($('#offline')) $('#offline').textContent = n.length >= 37+new Set(Object.values(clips)).size ? 'Offline library cached' :
       'Offline library not ready yet.'
   }).catch(() => {})
 }
@@ -592,7 +593,11 @@ async function restore(e) {
     if (a.limit && ![60, 120, 240, 480].includes(a.limit)) throw Error()
     if (Object.values(a.cards).some(c => ['pos', 'lemma', 'phrase', 'english', 'source', 'example', 'formation'].some(k =>
         c[k] != null && typeof c[k] !== 'string'))) throw Error()
-    a.texts = db.texts;
+    const additions=a.texts.filter(t=>t.analysis&&!db.texts.some(x=>x.id===t.id)).map(t=>{
+      const analysis=cleanReview(t.analysis)
+      return {id:t.id,ar:t.ar,en:analysis.title,body:analysis.passages.map(p=>p.arabic).join('\n'),english:analysis.passages.map(p=>p.english).join('\n'),analysis,credit:['q','h'].includes(t.credit)?t.credit:''}
+    })
+    a.texts = [...db.texts,...additions];
     for (let k of Object.keys(a.pos))
       if (k.startsWith('u')) delete a.pos[k];
     for (let x of db.texts)
@@ -608,7 +613,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v202f05e7a02f5f'
+const CACHE = 'juthoor-vc705eb74a73de8'
 async function route() {
   stopRecording()
   clearPreview()
@@ -691,6 +696,7 @@ closeWord.onclick=()=>clearPreview()
 function pickedInfo(i){
   const w=words[i],a=infos[i],id=cardId(w,a),c=db.cards[id]
   const [lemma,root,gloss,pos]=readings(w,a,lookupLexicon||{})[0]||[]
+  if(a?.personal)return {w,a,id,c,lemma:a.lemma,root:a.root,pos:a.pos,gloss:a.gloss,meaning:a.gloss||a.phrase||c?.m||gloss||''}
   return {w,a,id,c,lemma:c?.lemma||lemma||a?.lemma,root:c?.r??a?.root??root,
     pos:c?.pos||a?.pos||pos,gloss:a?.gloss||gloss||'',meaning:c?.m?.trim()||a?.gloss||a?.phrase||gloss||''}
 }
@@ -705,7 +711,7 @@ function wordFacts(i){
     fact('Part of speech',esc(part||'Unclassified'))+fact('In this reading',count+(count===1?' time':' times'))
   showFamily(root)
   $('#word-context').innerHTML=rowText('Dictionary',gloss!==meaning?gloss:'')+
-    rowText('Estimated match',a?.phrase!==meaning?a?.phrase:'')
+    rowText(a?.expression||'English match',a?.phrase!==meaning||a?.expression?a?.phrase:'')+rowText('Notes',a?.notes)
   $('#grammar-lesson').innerHTML=grammarLesson(w,a)
   $('#picked-level').textContent=visibleLevel(c?.rating)
   $('#quick-levels').innerHTML=levels.map((_,n)=>'<button class="level'+n+'" aria-pressed="'+(c?.rating===n)+'" title="Shortcut '+n+'"><span aria-hidden="true">'+(c?.rating===n?'✓':n)+'</span>'+visibleLevel(n)+'</button>').join('')
@@ -782,7 +788,7 @@ function previewWord(el,keyboard=false,pin=false){
   }else el.setAttribute('aria-describedby',tip.id)
   const i=Number(el.dataset.index), w=words[i], a=infos[i]
   const card=db.cards[cardId(w,a)]
-  const gloss=card?.m?.trim()||a?.gloss||a?.phrase
+  const gloss=(a?.personal&&a.gloss)||card?.m?.trim()||a?.gloss||a?.phrase
   const show=value=>{
     if(currentWord!==el || dlg.open)return
     if(pinned){
