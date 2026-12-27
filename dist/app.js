@@ -57,7 +57,7 @@ function dialog(html) {
 }
 
 function library() {
-  return [...db.texts, ...samples, ...chapters.map((c, i) => ({
+  return [...db.texts, ...samples, ...fiqhBooks, ...chapters.map((c, i) => ({
     id: 'q' + i,
     en: c.transliteration,
     ar: c.name,
@@ -90,6 +90,8 @@ function home() {
       ar: 'نصوص قصيرة',
       en: 'Short readings',
       desc: samples.length+' texts · A1–C2 · 12 longer beginner stories'
+    }, {
+      id:'fiqh',ar:'الْفِقْهُ الْأَكْبَرُ',en:'Towards al-Fiqh al-Akbar',desc:pathDone()+' / 31 complete · Adaptive reading'
     }, {
       id: 'quran',
       ar: 'القرآن الكريم',
@@ -185,7 +187,7 @@ async function reader(id, seq) {
   }
   if(!x.parts)await annotate(id, parts);
   if (seq !== token) return
-  const pages = paginate(parts)
+  const pages = k==='f'?adaptivePages(parts):paginate(parts)
   active = {
     x,
     pages,
@@ -220,8 +222,8 @@ function gradedPage(parts){
   const line=key=>parts.map(p=>'<span data-part="'+p.order+'">'+esc(p[key])+'</span>').join(' ')
   const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+renderArabic(p)).join(' ')
   return '<section data-page="'+parts[0].page+'"><p class="ar" lang="ar" dir="rtl">'+arabic+'</p>'+
-    (db.hide?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
-      '<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>')+'</section>'
+    (db.hide||!parts[0].b?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
+      (parts[0].literal?'<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>':''))+'</section>'
 }
 
 function draw(delta = 0) {
@@ -244,11 +246,11 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
-        1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) +
+        1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
     readerTools() + focusRoots(x) + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
@@ -265,7 +267,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = ''
+  location.hash = db.last.startsWith('f')?'fiqh':''
 }
 
 function resizeText(n) {
@@ -653,7 +655,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v12f2f95bf41450'
+const CACHE = 'juthoor-v5c0ec2194aa969'
 async function route() {
   stopRecording()
   clearPreview()
@@ -672,7 +674,8 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h, graded] = await Promise.all(['samples', 'chapters', 'nawawi40','graded'].map(load));
+      let [s, c, h, graded, fiqh] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh'].map(load));
+      fiqhBooks=buildFiqh(fiqh)
       samples = s.map(([name, body], i) => ({
         id: 's' + i,
         ar: name.split(' · ')[0],
@@ -694,6 +697,7 @@ async function route() {
     }
     if (seq !== token) return
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
+    else if(t==='fiqh')fiqhShelf();
     else if (t === 'read') await reader(id, seq);
     else if (t === 'roots') await roots(id, seq);
     else if (t === 'review') review();

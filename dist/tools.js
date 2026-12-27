@@ -145,7 +145,7 @@ function jump(i) {
 function repaginate(n) {
   const start = active.pages[page][0].order
   db.limit = n;
-  active.pages = paginate(active.pages.flat());
+  active.pages = (active.x.id.startsWith('f')?adaptivePages:paginate)(active.pages.flat());
   jump(Math.max(0, active.pages.findIndex(ps => ps.some(p => p.order === start))))
 }
 
