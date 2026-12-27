@@ -89,7 +89,7 @@ function home() {
       id: 'samples',
       ar: 'نصوص قصيرة',
       en: 'Short readings',
-      desc: '2 short texts'
+      desc: samples.length+' texts · A1–C2 · Beginner to advanced'
     }, {
       id: 'quran',
       ar: 'القرآن الكريم',
@@ -108,10 +108,21 @@ function searchable(list, render) {
   main.innerHTML +=
     '<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';
   let input = $('main input');
+  let levels
+  if(list.some(x=>x.level)){
+   input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels','A1','A2','B1','B2','C1','C2'].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
+   levels=$('#readingLevels')
+   levels.onclick=e=>{
+    if(!e.target.matches('button'))return
+    for(const button of levels.children)button.setAttribute('aria-pressed',String(button===e.target))
+    filter()
+   }
+  }
 
   function filter() {
     let q = norm(input.value.toLowerCase());
-    $('#results').innerHTML = list.filter(x => norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
+    const level=levels?.querySelector('[aria-pressed=true]').dataset.level
+    $('#results').innerHTML = list.filter(x => (!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
       '<p>No matching entries.</p>'
   }
   input.oninput = filter;
@@ -124,7 +135,7 @@ function collection(t) {
     quran: 'Qur’an',
     hadith: 'Nawawi’s Forty'
   } [t]) + credit(t[0]);
-  searchable(library().filter(x => x.id[0] === t[0]).map((x, i) => ({
+  searchable(library().filter(x => x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
     ...x,
     i,
     search: [x.en, x.ar, x.desc, i + 1].join(' ')
@@ -146,7 +157,8 @@ async function reader(id, seq) {
   let i = +id.slice(1),
     k = id[0],
     parts = []
-  if (k==='u'&&x.analysis) parts=reviewParts(x.analysis)
+  if(x.parts)parts=x.parts.map(p=>({...p}))
+  else if (k==='u'&&x.analysis) parts=reviewParts(x.analysis)
   else if (k === 'q') {
     let [a, b] = await Promise.all(['arabic', 'english-saheeh'].map(load));
     parts = a[i].verses.map((v, j) => ({
@@ -164,7 +176,7 @@ async function reader(id, seq) {
       b: en
     }))
   }
-  await annotate(id, parts);
+  if(!x.parts)await annotate(id, parts);
   if (seq !== token) return
   const pages = paginate(parts)
   active = {
@@ -210,7 +222,7 @@ function draw(delta = 0) {
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
-        1) + ' / ' + pages.length + '</small>') + credit(x.credit||k) +
+        1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) +
     readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
@@ -259,7 +271,7 @@ function voiceOptions(){
 function audioSettings(){
   const box=document.createElement('section')
   box.className='panel audio-settings'
-  box.innerHTML='<h2>Arabic audio</h2><p>Short readings use the desktop SILMA voice. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
+  box.innerHTML='<h2>Arabic audio</h2><p>The two original short readings use SILMA. New graded texts use your device’s Arabic voice. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
     '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
     '<label>Device voice <select id="arabicVoice"></select></label>'+
     actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
@@ -310,7 +322,7 @@ function speakReading(){
     next()
     return
   }
-  speak(parts.map(p=>p.a).join('\n'),x.id.startsWith('s')?x.id:null)
+  speak(parts.map(p=>p.a).join('\n'),x.id.startsWith('s')&&!x.parts?x.id:null)
 }
 dlg.addEventListener('close', stopRecording);
 function readings(w,a,lex){
@@ -520,7 +532,7 @@ function settings() {
   audioSettings();$('main input[type=file]').onchange = restore;
   window.caches?.open(CACHE).then(async c => {
     let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 37+new Set(Object.values(clips)).size ? 'Offline library cached' :
+    if ($('#offline')) $('#offline').textContent = n.length >= 38+new Set(Object.values(clips)).size ? 'Offline library cached' :
       'Offline library not ready yet.'
   }).catch(() => {})
 }
@@ -615,7 +627,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v8b05b369c0168f'
+const CACHE = 'juthoor-v2ec6ba0361f33d'
 async function route() {
   stopRecording()
   clearPreview()
@@ -634,17 +646,23 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h] = await Promise.all(['samples', 'chapters', 'nawawi40'].map(load));
+      let [s, c, h, graded] = await Promise.all(['samples', 'chapters', 'nawawi40','graded'].map(load));
       samples = s.map(([name, body], i) => ({
         id: 's' + i,
         ar: name.split(' · ')[0],
         en: name.split(' · ')[1],
         body,
-        desc: 'Short reading',
+        level: i?'A2':'A1',
+        desc: (i?'A2':'A1')+' · Beginner · '+tokensOf(body).length+' words',
         english: i ?
           'In the morning, Layla went to the garden. She saw a large tree and beautiful flowers. She sat under the tree and read a short story. The weather was calm and the sun was warm. She said, “Every day is an opportunity to learn something new.”' :
           'The writer wrote a book in the library. The student went to the library. He read a new book about Arabic. On the desk are a pen and a book. Reading opens the doors of knowledge.'
       }));
+      for(const story of graded){
+        const body=story.parts.map(p=>p.a).join('\n')
+        const band={A:'Beginner',B:'Intermediate',C:'Advanced'}[story.level[0]]
+        samples.push({...story,body,english:story.parts.map(p=>p.b).join(' '),desc:story.level+' · '+band+' · '+tokensOf(body).length+' words'})
+      }
       chapters = c;
       hadith = h.hadiths
     }

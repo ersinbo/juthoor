@@ -1,6 +1,6 @@
 # Juthoor · جذور
 
-A static Arabic reader for GitHub Pages. The 158 fixed readings include two short texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+A static Arabic reader for GitHub Pages. The 170 built-in readings include fourteen short texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
 
 ## Reading and progress
 
@@ -70,3 +70,7 @@ Run python3 review_server.py on the same computer with OPENAI_API_KEY set, or us
 The browser remembers reviewed passages and saved lemma/root edits with the personal reading. A new draft can reuse an exact Arabic passage when the supplied English is absent or identical. Conflicting saved analyses are skipped. The OpenAI button excludes unchanged, reviewed passages by default. Choose **Recheck saved passages too** for a fresh assessment. For a different sentence, only matching surface forms and parts of speech with compatible lemmas and unambiguous saved edits supply lexical corrections. Grammar and translations are contextual. No server-side training occurs. Run reuse_test.py URL for a simulated regression test.
 
 For audio, use .apkg or direct send. CSV contains text only. If recordings are unavailable, export tries the optional local SILMA voice through the private helper. It needs the desktop Arabic_lute SILMA installation and ffmpeg. Missing clips prompt before continuing. To fix existing notes, connect to Anki Desktop, select matching saved words and choose **Repair missing audio**. Confirm changes to missing playback tags or fields if prompted. This action only updates Audio on ID-matched notes with missing recordings. It does not reschedule cards.
+
+### Graded short readings
+
+The twelve original stories in graded.txt use approximate A1–C2 difficulty labels. Each line contains Arabic, natural English, literal English and pipe-separated word glosses in reading order. graded.py validates counts and builds dist/graded.json using the local analyzer during --rebuild. Keep the existing story order stable for saved reading positions. New stories use browser Arabic speech with no paid requests. Run graded_test.py URL for mobile and desktop offline checks.

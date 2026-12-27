@@ -120,3 +120,6 @@ dialog:has(#textReview){width:min(94%,760px)}
 #ankiResult.sendSummary{display:grid;gap:6px;padding:14px;background:var(--soft);border:1px solid var(--accent);border-radius:12px;scroll-margin:16px}
 #ankiResult.sendSummary span{font-size:16px;font-variant-numeric:tabular-nums}
 #ankiResult.sendSummary small:empty{display:none}
+#readingLevels{gap:6px;margin:12px 0}
+#readingLevels button{font-size:14px;padding:8px 13px;border:1px solid var(--line)}
+#readingLevels button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}

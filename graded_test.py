@@ -1,0 +1,32 @@
+from playwright.sync_api import sync_playwright,expect
+import sys
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome')
+ for width in [390,1280]:
+  p=b.new_page(viewport={'width':width,'height':845})
+  p.set_default_timeout(10000)
+  errors=[]
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  p.goto(sys.argv[1])
+  p.get_by_text('Short readings',exact=True).click()
+  expect(p.locator('#results .item')).to_have_count(14)
+  for level in ['A1','A2','B1','B2','C1','C2']:
+   p.locator('#readingLevels').get_by_text(level,exact=True).click()
+   expect(p.locator('#results .item')).to_have_count(3 if level.startswith('A') else 2)
+  p.fill('main input','map')
+  expect(p.locator('#results .item')).to_have_count(1)
+  p.locator('#results .item').click()
+  p.wait_for_selector('.word')
+  p.wait_for_function('navigator.serviceWorker.controller != null',timeout=90000)
+  p.context.set_offline(True)
+  p.reload()
+  for i in range(2,14):
+   p.goto(sys.argv[1]+'#read/s'+str(i))
+   p.wait_for_function('i=>active.x.id==="s"+i && !!document.querySelector(".reading .word")',arg=i)
+   assert p.locator('.naturalLine p').count()==p.locator('.literalLine p').count()>=4
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   p.locator('.word').first.click()
+   expect(p.locator('#picked-meaning')).not_to_be_empty()
+   p.keyboard.press('Escape')
+  assert not errors,errors
+  print('All graded readings offline',width)

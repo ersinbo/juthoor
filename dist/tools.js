@@ -531,7 +531,7 @@ const helpText = new Map(Object.entries({
   'Page mode':'Divide the reading into pages and resume at the current section.',
   'Hide diacritics':'Hide vowel marks while reading. The original Arabic text is preserved.',
   'Show diacritics':'Restore the original vowel marks in this reading.',
-  'Listen to page':'Hear the current passage. Short readings use SILMA, Qur’an pages stream Alafasy recitation and other passages use your selected Arabic voice.',
+  'Listen to page':'Hear the current passage. The original two readings use SILMA, Qur’an pages stream Alafasy recitation and other passages use your selected Arabic voice.',
   'Stop audio':'Stop the current recording or device speech.',
   'Export to Anki':'Choose the levels and examples to include in a flashcard import file.',
   'Download CSV':'Download all saved vocabulary as a spreadsheet-compatible file.',
