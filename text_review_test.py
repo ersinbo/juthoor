@@ -21,6 +21,27 @@ with sync_playwright() as pw:
   assert len(data['passages'])==2
   words=data['passages'][0]['words']
   assert words[0]['root']=='كتب' and words[0]['meaning']
+  p.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.promptText=t}})")
+  p.check('#singlePassage');p.click('#copyReview')
+  src=json.loads(p.evaluate('window.promptText').split('\n\n')[-1])
+  assert len(src['passages'])==1 and src['passages'][0]['words'][1]['number']==2
+  pid=src['passages'][0]['passage']
+  def patch(items):
+   p.fill('#exchange',json.dumps({'changes':items}));p.click('#applyReview')
+  patch([]);expect(p.locator('#reviewError')).to_contain_text('No changes')
+  edit=dict(passage=pid,number=2,word=words[1]['word'],set={'meaning':'test change'})
+  patch([edit,dict(edit,number=1,word='خطأ')])
+  expect(p.locator('#reviewError')).to_contain_text('Word mismatch')
+  assert export()['passages']==data['passages'][:1]
+  patch([edit,dict(passage=pid,set={'english':'Corrected English'})])
+  p.click('#exchangeBox summary')
+  updated=export()
+  assert updated['passages'][1]==data['passages'][1]
+  assert updated['passages'][0]['words']==[words[0],dict(words[1],meaning='test change')]
+  assert updated['passages'][0]['english']=='Corrected English'
+  patch([edit]);expect(p.locator('#reviewError')).to_contain_text('different draft')
+  p.click('#changeList summary');p.click('#undoReview');p.click('#exchangeBox summary')
+  assert export()==data
   words[1].update(meaning='he composed',grammar='Past tense',phrase='كَتَبَ كَتَبَ',phraseMeaning='Repeated action',notes='<img src=x onerror=alert()>')
   p.fill('#exchange',json.dumps(data,ensure_ascii=False).replace('كَتَبَ','X',1));p.click('#applyReview')
   expect(p.locator('#reviewError')).to_contain_text('Arabic changed')
