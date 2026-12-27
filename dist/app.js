@@ -656,7 +656,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v051ba306bc7dba'
+const CACHE = 'juthoor-vd026e7a4b04874'
 async function route() {
   stopRecording()
   clearPreview()
@@ -747,7 +747,7 @@ closeWord.onclick=()=>clearPreview()
 function pickedInfo(i){
   const w=words[i],a=infos[i],id=cardId(w,a),c=db.cards[id]
   const [lemma,root,gloss,pos]=readings(w,a,lookupLexicon||{})[0]||[]
-  if(a?.personal)return {w,a,id,c,lemma:a.lemma,root:a.root,pos:a.pos,gloss:a.gloss,meaning:a.gloss||a.phrase||c?.m||gloss||''}
+  if(a?.personal||a?.reviewed)return {w,a,id,c,lemma:a.lemma,root:a.root,pos:a.pos,gloss:a.gloss,meaning:a.gloss||a.phrase||c?.m||gloss||''}
   return {w,a,id,c,lemma:c?.lemma||lemma||a?.lemma,root:c?.r??a?.root??root,
     pos:c?.pos||a?.pos||pos,gloss:a?.gloss||gloss||'',meaning:c?.m?.trim()||a?.gloss||a?.phrase||gloss||''}
 }
@@ -761,7 +761,7 @@ function wordFacts(i){
     fact('Root',root?'<a href="#roots/'+encodeURIComponent(root)+'" title="Open root family">'+ar(root)+' ↗</a>':'—')+
     fact('Part of speech',esc(part||'Unclassified'))+fact('In this reading',count+(count===1?' time':' times'))
   showFamily(root)
-  $('#word-context').innerHTML=rowText('Dictionary',gloss!==meaning?gloss:'')+
+  $('#word-context').innerHTML=rowText('Saved meaning',a?.reviewed&&c?.m!==meaning?c?.m:'')+rowText('Dictionary',gloss!==meaning?gloss:'')+
     rowText(a?.expression||'English match',a?.phrase!==meaning||a?.expression?a?.phrase:'')+rowText('Notes',a?.notes)
   $('#grammar-lesson').innerHTML=grammarLesson(w,a)
   $('#picked-level').textContent=visibleLevel(c?.rating)
@@ -841,7 +841,7 @@ function previewWord(el,keyboard=false,pin=false){
   }else el.setAttribute('aria-describedby',tip.id)
   const i=Number(el.dataset.index), w=words[i], a=infos[i]
   const card=db.cards[cardId(w,a)]
-  const gloss=(a?.personal&&a.gloss)||card?.m?.trim()||a?.gloss||a?.phrase
+  const gloss=((a?.personal||a?.reviewed)&&a.gloss)||card?.m?.trim()||a?.gloss||a?.phrase
   const show=value=>{
     if(currentWord!==el || dlg.open)return
     if(pinned){

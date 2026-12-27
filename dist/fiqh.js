@@ -46,7 +46,7 @@ function fiqhShelf(){
     '<div class="bar"><div style="width:'+done/31*100+'%"></div></div><p>'+ (done===31?'Revisit the original':db.pos[next.id]?'Continue':'Suggested next')+'</p>'+
     go(esc(next.en)+' →','read/'+next.id,'primary')+
     '<p>Each unit mixes everyday Islamic readings with simplified explanations. Every fifth reading revisits the preceding four without adding vocabulary.</p>'+
-    '<details><summary>How the path adapts</summary><p>Your ratings on this device guide the next suggestion within each unit. Pages aim for 5–10 unfamiliar words, keeping sentences intact. Rate words as you read. Reopening a text recalculates the breaks. Continuous mode shows everything.</p><p>Coverage counts word occurrences rated Easy or Very easy, using automatic word analysis. It estimates vocabulary readiness, not comprehension. Practice readings are teaching material, not quotations.</p></details></article>'+
+    '<details><summary>How the path adapts</summary><p>Your ratings on this device guide the next suggestion within each unit. Pages aim for 5–10 unfamiliar words, keeping sentences intact. Rate words as you read. Reopening a text recalculates the breaks. Continuous mode shows everything.</p><p>Coverage counts word occurrences rated Easy or Very easy, using the reading’s vocabulary entries. It estimates vocabulary readiness, not comprehension. Practice readings are teaching material, not quotations.</p></details></article>'+
     fiqhBooks.map((x,i)=>(i%5===0?'<h2>'+(i===30?'The original text':(1+i/5)+' · '+units[i/5])+'</h2>':'')+
       '<a class="item" href="#read/'+x.id+'">'+row('<strong>'+(i+1)+'. '+esc(x.en)+'</strong>',ar(x.ar))+
       '<small>'+x.desc+' · '+pathStats(x)+'% known'+(db.pos[x.id]?.done?' · Completed ✓':db.pos[x.id]?' · In progress':'')+'</small></a>').join('')
@@ -54,7 +54,7 @@ function fiqhShelf(){
 function pathLinks(x){
   const n=+x.id.slice(1)
   const related=parallels.find(g=>g.includes(n))||[]
-  return (n===31?'<p>Arabic with the source’s partial vowels · <a href="https://alsunna.org/maktaba/alfiqh.htm" target="_blank" rel="noopener">Source edition ↗</a> · Automatic word analysis</p>':'')+
+  return (n===31?'<p>Arabic with the source’s partial vowels · <a href="https://alsunna.org/maktaba/alfiqh.htm" target="_blank" rel="noopener">Source edition ↗</a> · Contextual grammar and meanings reviewed. Notes flag unusual endings in the source.</p>':'')+
     (related.length?'<details><summary>Same theme at other levels</summary>'+related.filter(j=>j!==n).map(j=>go(j+'. '+esc(fiqhBooks[j-1].en),'read/f'+j)).join(' ')+'</details>':'')
 }
 function adaptivePages(parts){

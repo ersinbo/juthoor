@@ -122,7 +122,8 @@ let infos = [],
 function cardId(word, a) {
   let base = norm(word)
   if (db.cards[base] || !a?.lemma) return base
-  return 'lex:' + a.lemma + ':' + (a.pos || '').split(' + ').filter(t => !['DET', 'P', 'CONJ', 'PRON'].includes(t)).join('+')
+  const id='lex:' + a.lemma + ':' + (a.pos || '').split(' + ').filter(t => !['DET', 'P', 'CONJ', 'PRON'].includes(t)).join('+')
+  return !db.cards[id]&&a.priorLexeme&&db.cards[a.priorLexeme]?a.priorLexeme:id
 }
 
 function renderArabic(part) {
@@ -239,6 +240,11 @@ function grammarLesson(w,a){
   const rows=[]
   function add(label,text){if(text)rows.push('<div><strong>'+esc(label)+'</strong><p>'+esc(text)+'</p></div>')}
   if(a?.grammar)add('Grammar in context',a.grammar)
+  if(a?.reviewed){
+    add('Word form',describe(a.features))
+    add('Reading pattern',a.part?.hint)
+    return rows.join('')+(a.part?.a?'<div><strong>In context</strong><p class="ar" lang="ar">'+highlight(a.part.a,w)+'</p></div>':'')
+  }
   const has=t=>codes.includes(t)
   const verb=pos.includes('V')||pos.includes('verb')
   const noun=pos.includes('N')||pos.includes('noun')

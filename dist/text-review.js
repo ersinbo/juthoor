@@ -141,6 +141,8 @@ async function draftReview(title,parts){
  for(const rows of Object.values(libraryRows))for(const r of rows)if(r?.[0]&&r[1]&&!known.has(r[0]))known.set(r[0],r)
  const passages=parts.map(p=>({arabic:p.a,english:p.b||'',literal:p.literal||'',words:tokensOf(p.a).map((word,i)=>{
   let a=p.info?.[i]
+  if(a?.reviewed)return {word,meaning:a.gloss,lemma:a.lemma,root:a.root||'',pos:a.pos,
+   grammar:[a.grammar,describe(a.features)].filter(Boolean).join(' · '),formation:explain(a,false),phrase:'',phraseMeaning:'',notes:''}
   const r=known.get(word)
   if(!a&&r)a={lemma:r[1],root:r[2],gloss:r[3],pos:r[4],features:r[5]}
   const options=readings(word,a,lex)
@@ -153,7 +155,7 @@ async function draftReview(title,parts){
   }
   a={...a,lemma,root:root==='NTWS'?'':root,pos,features:draftFeatures(word,pos,a?.features)}
   return {word,meaning:a?.gloss||a?.phrase||gloss||'',lemma:lemma||'',root:root==='NTWS'?'':root||'',pos:pos||'',
-   grammar:[describe(a?.features),p.lesson?.[i]||a.syntax].filter(Boolean).join(' · ')||((a.pos||'').split(' + ').map(t=>tags[t]||t.replaceAll('_',' ')).join(' + ')),formation:explain(a||{lemma,root:root==='NTWS'?'':root,pos},false),phrase:'',phraseMeaning:a?.phrase||'',notes:''}
+   grammar:a.grammar||[describe(a?.features),p.lesson?.[i]||a.syntax].filter(Boolean).join(' · ')||((a.pos||'').split(' + ').map(t=>tags[t]||t.replaceAll('_',' ')).join(' + ')),formation:explain(a||{lemma,root:root==='NTWS'?'':root,pos},false),phrase:'',phraseMeaning:a?.phrase||'',notes:''}
  })}))
  for(const [i,p] of passages.entries()){
   const saved=memory.passages.get(p.arabic)

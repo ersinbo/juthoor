@@ -36,6 +36,7 @@ const fiqhHints=[
  'In مَا يَجِبُ عَلَى الْمُؤْمِنِ أَنْ يُقِرَّ بِهِ the final pronoun ـهِ refers back to مَا.'
 ]
 function syntaxPart(p){
+ if(p.info?.length&&p.info.every(a=>a?.reviewed))return p.info
  const words=tokensOf(p.a),info=p.info||[]
  const breaks=p.a.split(tokenPattern)
  const nominal=t=>/^(noun|noun_prop|adj|N|PN|ADJ)$/.test(t)

@@ -17,9 +17,13 @@ async function test(){
     const html=ctx.grammarLesson(tokens[index],{...a,part:p})
     assert(!html.includes('Limited analysis'),id+' '+tokens[index])
     total++
-    if(a.syntax)context++
+    if(a.syntax||a.grammar)context++
+    if(id.startsWith('f')){
+     assert(a.reviewed&&a.gloss&&a.grammar&&a.lemma&&a.pos,id+' '+tokens[index])
+     assert(html.includes(a.grammar))
+    }
     if(!a.pos&&!a.syntax){unparsed++;gaps[id[0]]=(gaps[id[0]]||0)+1}
-    assert(!/undefined|\[object Object\]/.test(a.syntax),id)
+    assert(!/undefined|\[object Object\]/.test(a.grammar||a.syntax),id)
    }
   }
  }
