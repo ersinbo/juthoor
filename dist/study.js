@@ -59,6 +59,7 @@ function describe(f) {
     },
     stt: {
       d: 'Definite',
+      c: 'Construct state',
       i: 'Indefinite'
     }
   }
@@ -318,7 +319,7 @@ const sampleGrammar={
  'وَ joins زُهُورًا to شَجَرَةً. Both are things Layla saw.',
  'جَمِيلَةً describes زُهُورًا. A nonhuman plural commonly takes a feminine singular adjective.',
  'جَلَسَتْ means “she sat”. The final تْ refers back to Layla.',
- 'تَحْتَ tells us where she sat. It forms a phrase with the following genitive noun.',
+ 'تَحْتَ is an accusative adverb of place. It begins an iḍāfa with the following genitive noun.',
  'الشَّجَرَةِ completes تَحْتَ الشَّجَرَةِ, “under the tree”.',
  'وَ connects the actions “sat” and “read”. The final تْ marks the same feminine subject.',
  'قِصَّةً is the direct object of قَرَأَتْ. It answers “What did she read?”',

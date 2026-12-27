@@ -386,7 +386,7 @@ function saveReaderWord(i,rating){
   else msg(w+' · '+visibleLevel(c.rating))
 }
 
-function explain(a) {
+function explain(a,includeGrammar=true) {
   if(a?.formation)return a.formation
   if (!a) return ''
   const r = a.root || '',
@@ -404,7 +404,7 @@ function explain(a) {
   }
   if (a.pos?.split(' + ').includes('DET')) bits.push(formationRules.PREFIXES.Al_det)
   const detail = describe(a.features)
-  if (detail) bits.push(detail)
+  if (includeGrammar && detail) bits.push(detail)
   return bits.join(' · ')
 }
 
