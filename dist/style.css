@@ -123,3 +123,8 @@ dialog:has(#textReview){width:min(94%,760px)}
 #readingLevels{gap:6px;margin:12px 0}
 #readingLevels button{font-size:14px;padding:8px 13px;border:1px solid var(--line)}
 #readingLevels button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.longFilter{display:block;margin:10px 0 16px;font-size:15px}
+.focusRoots{margin:8px 0 12px}
+.focusRoots summary{font-weight:600;font-size:15px;color:var(--accent)}
+.focusRoots a span{flex:1}
+.focusRoots bdi{font:23px/1.5 Naskh}

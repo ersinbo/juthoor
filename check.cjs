@@ -69,10 +69,16 @@ for(const key of ['s0','s1',...passages.s0.map(x=>x[0]),...passages.s1.map(x=>x[
 console.log(Object.keys(clips).length,'offline speech clips')
 assert(fs.readFileSync('dist/vendor/anki-template.bin').subarray(0,15).toString()==='SQLite format 3')
 const graded=read('graded')
-assert.equal(graded.length,12)
+assert.equal(graded.length,24)
+const qRoots=read('root-index').roots
 graded.forEach((story,i)=>{
  assert.equal(story.id,'s'+(i+2))
- assert.equal(story.level,['A1','A2','B1','B2','C1','C2'][Math.floor(i/2)])
+ if(i>=12){
+  assert.equal(story.level,(i<17||i===22)?'A1':'A2')
+  const words=story.parts.flatMap(p=>p.info)
+  assert(words.length>=60&&story.focus.length===3)
+  for(const r of story.focus)assert(qRoots[r]?.occurrences.length>=100&&words.some(w=>w.root===r),story.id+' '+r)
+ }else assert.equal(story.level,['A1','A2','B1','B2','C1','C2'][Math.floor(i/2)])
  for(const part of story.parts){
   assert(part.b&&part.literal&&part.a)
   assert.equal(part.info.length,part.a.match(/[\p{Script=Arabic}\p{M}]+/gu).filter(w=>/[ء-يٱ]/.test(w)).length)

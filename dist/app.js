@@ -89,7 +89,7 @@ function home() {
       id: 'samples',
       ar: 'نصوص قصيرة',
       en: 'Short readings',
-      desc: samples.length+' texts · A1–C2 · Beginner to advanced'
+      desc: samples.length+' texts · A1–C2 · 12 longer beginner stories'
     }, {
       id: 'quran',
       ar: 'القرآن الكريم',
@@ -108,12 +108,19 @@ function searchable(list, render) {
   main.innerHTML +=
     '<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';
   let input = $('main input');
-  let levels
+  let levels,longOnly
   if(list.some(x=>x.level)){
    input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels','A1','A2','B1','B2','C1','C2'].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
    levels=$('#readingLevels')
+   levels.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="longBeginner"> Longer beginner stories · A1 and A2</label>')
+   longOnly=$('#longBeginner')
+   longOnly.onchange=()=>{
+    if(longOnly.checked)levels.firstElementChild.click()
+    filter()
+   }
    levels.onclick=e=>{
     if(!e.target.matches('button'))return
+    if(/^[BC]/.test(e.target.dataset.level))longOnly.checked=false
     for(const button of levels.children)button.setAttribute('aria-pressed',String(button===e.target))
     filter()
    }
@@ -122,7 +129,7 @@ function searchable(list, render) {
   function filter() {
     let q = norm(input.value.toLowerCase());
     const level=levels?.querySelector('[aria-pressed=true]').dataset.level
-    $('#results').innerHTML = list.filter(x => (!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
+    $('#results').innerHTML = list.filter(x => (!longOnly?.checked||x.focus)&&(!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
       '<p>No matching entries.</p>'
   }
   input.oninput = filter;
@@ -138,7 +145,7 @@ function collection(t) {
   searchable(library().filter(x => x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
     ...x,
     i,
-    search: [x.en, x.ar, x.desc, i + 1].join(' ')
+    search: [x.en, x.ar, x.desc, ...(x.focus||[]), i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
     ar(x.ar)) + '<small>' + esc(x.desc) + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
     ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
@@ -199,9 +206,19 @@ async function reader(id, seq) {
 }
 
 // Render sentences together while retaining their separate word and translation offsets.
+function focusRoots(x){
+  if(!x.focus)return ''
+  return '<details class="focusRoots"><summary>Explore 3 roots from the Qur’an</summary><small>Choose a root to see related words and Qur’an examples.</small>'+x.focus.map(r=>{
+    for(const p of x.parts){
+      const i=p.info.findIndex(w=>w.root===r)
+      if(i<0)continue
+      return '<a class="item row" href="#roots/'+encodeURIComponent(r)+'">'+ar(tokensOf(p.a)[i])+'<span>'+esc(p.info[i].gloss)+'</span>'+ar(r.split('').join(' '))+' ↗</a>'
+    }
+  }).join('')+'</details>'
+}
 function gradedPage(parts){
   const line=key=>parts.map(p=>'<span data-part="'+p.order+'">'+esc(p[key])+'</span>').join(' ')
-  const arabic=parts.map(p=>renderArabic(p)).join(' ')
+  const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+renderArabic(p)).join(' ')
   return '<section data-page="'+parts[0].page+'"><p class="ar" lang="ar" dir="rtl">'+arabic+'</p>'+
     (db.hide?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
       '<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>')+'</section>'
@@ -232,7 +249,7 @@ function draw(delta = 0) {
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) +
-    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
+    readerTools() + focusRoots(x) + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
@@ -636,7 +653,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v683a03753a91f3'
+const CACHE = 'juthoor-v12f2f95bf41450'
 async function route() {
   stopRecording()
   clearPreview()
@@ -670,7 +687,7 @@ async function route() {
       for(const story of graded){
         const body=story.parts.map(p=>p.a).join('\n')
         const band={A:'Beginner',B:'Intermediate',C:'Advanced'}[story.level[0]]
-        samples.push({...story,body,english:story.parts.map(p=>p.b).join(' '),desc:story.level+' · '+band+' · '+tokensOf(body).length+' words'})
+        samples.push({...story,body,english:story.parts.map(p=>p.b).join(' '),desc:story.level+' · '+band+' · '+tokensOf(body).length+' words'+(story.focus?' · '+story.focus.join(' / '):'')})
       }
       chapters = c;
       hadith = h.hadiths

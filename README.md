@@ -1,6 +1,6 @@
 # Juthoor · جذور
 
-A static Arabic reader for GitHub Pages. The 170 built-in readings include fourteen short texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+A static Arabic reader for GitHub Pages. The 182 built-in readings include 26 graded texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
 
 ## Reading and progress
 
@@ -73,4 +73,5 @@ For audio, use .apkg or direct send. CSV contains text only. If recordings are u
 
 ### Graded short readings
 
-The twelve original stories in graded.txt use approximate A1–C2 difficulty labels. Each line contains Arabic, natural English, literal English and pipe-separated word glosses in reading order. graded.py validates counts and builds dist/graded.json using the local analyzer during --rebuild. Keep the existing story order stable for saved reading positions. New stories use browser Arabic speech with no paid requests. Run graded_test.py URL for mobile and desktop offline checks.
+The original stories in graded.txt and beginners.txt use approximate A1–C2 difficulty labels. Each line contains Arabic, natural English, literal English and pipe-separated word glosses in reading order. graded.py validates counts and builds dist/graded.json using the local analyzer during --rebuild. Keep the existing story order stable for saved reading positions. New stories use browser Arabic speech with no paid requests. Run graded_test.py URL for mobile and desktop offline checks.
+The longer A1 and A2 readings in beginners.txt include three focus roots per header. Each must occur in the story and have at least 100 occurrences in the bundled Quran index. Use the longer beginner stories filter to find them.
