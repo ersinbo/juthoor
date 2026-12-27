@@ -392,8 +392,9 @@ function highlightTranslation(el){
  if(!part?.info)return
  const section=el.closest('section[data-page]'),j=a.wordIndex
  if(!section)return
- const natural=section.querySelector('.naturalLine p,details:not(.literalLine) > p[lang="en"]')
- const literal=section.querySelector('.literalLine p')
+ const scope=active.x.parts?' [data-part="'+part.order+'"]':''
+ const natural=section.querySelector('.naturalLine p'+scope+',details:not(.literalLine) > p[lang="en"]')
+ const literal=section.querySelector('.literalLine p'+scope)
  for(const line of [natural,literal]){
   if(!line)continue
   if(line===literal&&!part.literal){

@@ -23,7 +23,15 @@ with sync_playwright() as pw:
   for i in range(2,14):
    p.goto(sys.argv[1]+'#read/s'+str(i))
    p.wait_for_function('i=>active.x.id==="s"+i && !!document.querySelector(".reading .word")',arg=i)
-   assert p.locator('.naturalLine p').count()==p.locator('.literalLine p').count()>=4
+   assert p.locator('.naturalLine p').count()==p.locator('.literalLine p').count()==1
+   assert p.locator('.reading section[data-page] > p.ar').count()==1
+   assert p.evaluate('document.querySelector(".naturalLine p").textContent===active.pages[0].map(p=>p.b).join(" ")')
+   if i==2:
+    p.locator('.word').nth(4).click()
+    expect(p.locator('.naturalLine [data-part="1"] mark')).to_have_text('Where')
+    expect(p.locator('.literalLine [data-part="1"] mark')).to_have_text('Where')
+    p.keyboard.press('Escape')
+    assert p.locator('.naturalLine [data-part]').count()==6
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
    p.locator('.word').first.click()
    expect(p.locator('#picked-meaning')).not_to_be_empty()

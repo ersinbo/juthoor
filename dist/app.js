@@ -198,6 +198,15 @@ async function reader(id, seq) {
   }
 }
 
+// Render sentences together while retaining their separate word and translation offsets.
+function gradedPage(parts){
+  const line=key=>parts.map(p=>'<span data-part="'+p.order+'">'+esc(p[key])+'</span>').join(' ')
+  const arabic=parts.map(p=>renderArabic(p)).join(' ')
+  return '<section data-page="'+parts[0].page+'"><p class="ar" lang="ar" dir="rtl">'+arabic+'</p>'+
+    (db.hide?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
+      '<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>')+'</section>'
+}
+
 function draw(delta = 0) {
   stopRecording()
   clearPreview()
@@ -223,11 +232,11 @@ function draw(delta = 0) {
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) +
-    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (db
+    readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
-      '</section>').join('') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
+      '</section>').join('')) + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
     '</div></article>';
@@ -627,7 +636,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v2ec6ba0361f33d'
+const CACHE = 'juthoor-v683a03753a91f3'
 async function route() {
   stopRecording()
   clearPreview()
