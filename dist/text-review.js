@@ -132,14 +132,17 @@ async function textReview(fromReader=false){
   screen(`<h2>Review text</h2><small>Check suggestions before saving. Only the text and analysis are exported. No automatic AI requests.</small>
   <label>Title<input id="reviewTitle" dir="auto"></label>
   <button hidden id="translateMissing"></button>
-  <details id="exchangeBox"><summary>Check with an LLM or import corrections</summary>
-  <p>Copy the prompt and list into your LLM to complete both translations and check every word. Paste only the changes it returns below. Unchanged fields stay intact.</p>
   <label><input type="checkbox" id="singlePassage"> Current passage only</label>
+  <button id="autoReview" class="primary">Review with OpenAI</button>
+  <small>GPT-6 Luna · paid API · up to 180 words. Sends the selected text and analysis to OpenAI through your private computer helper. Preview before saving.</small>
+  <details id="exchangeBox"><summary>Manual review or import corrections</summary>
+  <p>Copy the prompt and list into your LLM to complete both translations and check every word. Paste only the changes it returns below.</p>
   <div class="actions"><button id="copyReview">Copy changes-only prompt</button><button id="downloadReview">Download full JSON</button></div>
   ${area}<button id="applyReview">Preview corrections</button></details>
   <div id="changeList"></div><div id="passageEditor"></div>
   <small>Saved in this browser. Download full JSON for a portable copy. Existing vocabulary and review history stay separate.</small>
   <button id="saveReview" class="primary">${personal?'Save changes':original?'Save personal copy':'Save to library'}</button>`)
+  if(data.passages.reduce((n,p)=>n+p.words.length,0)>180)$('#singlePassage').checked=true
   offerTranslation(data,(i,result)=>{if(index===i)$('#reviewEnglish').value=result})
   $('#reviewTitle').value=data.title
   $('#reviewTitle').oninput=e=>data.title=e.target.value
@@ -150,8 +153,31 @@ async function textReview(fromReader=false){
    try{await navigator.clipboard.writeText(text);$('#copyReview').textContent='Copied ✓'}
    catch{$('#exchange').value=text;$('#exchange').select();$('#reviewError').textContent='Copy the selected prompt manually.'}
   }
-  $('#applyReview').onclick=guard(()=>{
-   const reply=parse(),single=$('#singlePassage').checked
+  $('#applyReview').onclick=guard(()=>preview(parse(),$('#singlePassage').checked))
+  $('#autoReview').onclick=guard(async()=>{
+   const single=$('#singlePassage').checked,only=single?index:null
+   const input=reviewInput(data,only),box=$('#textReview'),button=$('#autoReview')
+   const original=JSON.stringify(data)
+   const controls=[...dlg.querySelectorAll('input,button,textarea,select')].filter(e=>!e.disabled)
+   controls.forEach(e=>e.disabled=true)
+   button.textContent='Reviewing…'
+   $('#reviewError').textContent=''
+   try{
+    const result=await requestAIReview(input)
+    if(!box.isConnected||!dlg.open)return
+    if(original!==JSON.stringify(data))throw Error('The draft changed while waiting. Review again.')
+    preview(result.reply,single)
+    if(!result.cached){
+     if(aiCache.size>=8)aiCache.delete(aiCache.keys().next().value)
+     aiCache.set(result.body,result)
+    }
+    $('#reviewError').textContent+=result.cached?' · Reused previous review':' · Estimated $'+result.cost.toFixed(5)
+   }finally{
+    controls.forEach(e=>e.disabled=false)
+    button.textContent='Review with OpenAI'
+   }
+  })
+  function preview(reply,single){
    const patch=Object.hasOwn(reply||{},'changes')
    const revised=patch?applyChanges(reply,data,single?index:null):cleanReview(reply,subset())
    if(patch&&JSON.stringify(data)===JSON.stringify(revised)){
@@ -162,7 +188,7 @@ async function textReview(fromReader=false){
    if(!patch&&single)data.passages[index]=revised.passages[0]
    else data=revised
    start=0;edit();$('#reviewError').textContent='Corrections loaded for review. Nothing saved yet.'
-  })
+  }
   $('#saveReview').onclick=guard(()=>{
    const analysis=cleanReview(data)
    if(analysis.passages.some(p=>!p.english.trim()||p.words.some(w=>!w.meaning.trim()))&&!confirm('Some translations or meanings are blank. Save this draft anyway?'))return
@@ -267,4 +293,29 @@ async function offerTranslation(data,render){
    }finally{button.disabled=false;model?.destroy?.()}
   }
  }catch{/* The LLM review path works without a browser language model. */}
+}
+
+const aiCache=new Map()
+function flattenReview(reply){
+ if(!Array.isArray(reply?.changes))throw Error('Missing corrections. Nothing applied.')
+ return {changes:reply.changes.flatMap(entry=>{
+  if(!Array.isArray(entry.words))return [entry]
+  const {words,...passage}=entry
+  return [...(Object.keys(passage.set||{}).length?[passage]:[]),...words.map(w=>({passage:passage.passage,...w}))]
+ })}
+}
+async function requestAIReview(input){
+ const body=JSON.stringify(input)
+ if(aiCache.has(body))return {...aiCache.get(body),cached:true}
+ if(input.passages.reduce((n,p)=>n+p.words.length,0)>180||new Blob([body]).size>96000)
+  throw Error('Select Current passage only, or split the reading into sections of up to 180 words.')
+ let response
+ try{
+  response=await fetch('http://127.0.0.1:8787/review',{method:'POST',credentials:'omit',redirect:'error',
+   headers:{'Content-Type':'application/json','X-Juthoor-Review':'1'},body,signal:AbortSignal.timeout(185000)})
+ }catch{throw Error('Cannot reach the private Juthoor helper. Use the computer running it and allow local network access, or use manual review.')}
+ const result=await response.json()
+ if(!response.ok)throw Error(result.error||'Review rejected.')
+ const reply=flattenReview(result.reply)
+ return {reply,body,cost:(result.input*.10+result.output*.50)/1000000}
 }
