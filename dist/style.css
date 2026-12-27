@@ -98,10 +98,21 @@ dialog:has(#textReview){width:min(94%,760px)}
 #textReview .wordEdit span{font-weight:400;margin-left:12px;color:var(--ink)}
 #textReview .wordEdit>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 12px}
 #textReview pre{white-space:pre-wrap}
-#reviewError{position:sticky;bottom:0;background:var(--card);font-weight:bold}
+#reviewError{font-weight:600;overflow-wrap:anywhere}
 #textReview #exchange{font:14px/1.5 monospace}
 .naturalLine small,.literalLine summary,#draftLine summary{font-weight:600;color:var(--accent)}
 .naturalLine p,.literalLine p{margin:4px 0 12px;white-space:pre-line}
 .literalLine{border-inline-start:3px solid var(--line);padding:4px 12px;margin:10px 0 18px}
 .literalLine summary{font-size:14px}
 .reading mark.translationMatch{background:#ffdf89;color:#342707;box-shadow:0 0 0 2px #ffdf89;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
+#reviewError:empty,#phraseIssues:empty{display:none}
+#reviewError:not(:empty){padding:12px;background:var(--soft);border-radius:10px}
+#phraseIssues:not(:empty){border-left:4px solid #ca8923;padding:0 12px}
+#textReview .fixCard{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+#textReview .fixCard small{margin:4px 0;font-weight:600}
+#textReview .fixCard .actions{margin-top:10px}
+#textReview .fixCard button{font-size:14px;padding:8px 12px}
+.compareFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;margin-top:8px}
+.compareFields>div{border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap}
+.compareFields>div+div{background:var(--soft);border-color:var(--accent)}
+.changeRows{max-height:48dvh;overflow:auto;scrollbar-gutter:stable}

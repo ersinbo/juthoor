@@ -29,7 +29,7 @@ function applyChanges(reply,data,only){
   const allowed=translation?['passage','set']:['passage','number','word','set']
   if(Object.keys(change).some(k=>!allowed.includes(k))||!set||typeof set!=='object'||Array.isArray(set)||!Object.keys(set).length)throw Error('Invalid correction format.')
   const target=translation?p:p.words[number-1]
-  if(!translation&&(!Number.isSafeInteger(number)||!target||word!==target.word))throw Error('Word mismatch in passage '+(i+1)+'. Check the number and spelling.')
+  if(!translation&&(!Number.isSafeInteger(number)||!target||word!==target.word))throw Error('Word mismatch in passage '+(i+1)+' · Word '+number+'. Received “'+word+'”, expected “'+(target?.word||'no word at this position')+'”.')
   const key=passage+':'+(translation?'english':number)
   if(seen.has(key))throw Error('Combine edits for each occurrence into one correction.')
   seen.add(key)
@@ -38,9 +38,9 @@ function applyChanges(reply,data,only){
    target[field]=value
   }
  }
- return cleanReview(next,data)
+ return cleanReview(next,data,true)
 }
-function cleanReview(data,base){
+function cleanReview(data,base,draft=false){
  const string=v=>{if(typeof v!=='string')throw Error('Use text values, with "" for empty fields.');return v}
  if(!data?.passages?.length||!Array.isArray(data.passages)||!string(data.title).trim())throw Error('Include a title and a list of passages.')
  if(base&&data.passages.length!==base.passages.length)throw Error('Passage count changed. Import a different text from the library.')
@@ -52,7 +52,7 @@ function cleanReview(data,base){
    if(w?.word!==tokens[j])throw Error('Passage '+(i+1)+', word '+(j+1)+' must be '+tokens[j]+'.')
    const out={word:w.word}
    for(const k in reviewFields)out[k]=string(w[k]??base?.passages[i].words[j][k]??'')
-   if(out.phrase&&!arabic.includes(out.phrase))throw Error('Phrase must occur exactly in passage '+(i+1)+'.')
+   if(!draft&&out.phrase&&!arabic.includes(out.phrase))throw Error('Passage '+(i+1)+' · Word '+(j+1)+' ('+w.word+') · Arabic phrase “'+out.phrase+'” does not match the source. Edit or skip this phrase.')
    return out
   })}
  })}
@@ -111,7 +111,7 @@ async function textReview(fromReader=false){
   <details><summary>Import a complete analysis</summary>${area}<button id="wholeImport">Preview import</button>
   <details><summary>JSON example</summary><pre></pre></details></details>`)
   $('#textReview pre').textContent=JSON.stringify(cleanReview({title:'Example',passages:[{arabic:'كِتَابٌ',english:'A book',literal:'A book',words:[{word:'كِتَابٌ',meaning:'a book',lemma:'كِتَاب',root:'كتب',pos:'noun'}]}]}),null,2)
-  $('#wholeImport').onclick=guard(()=>{data=cleanReview(parse());edit()})
+  $('#wholeImport').onclick=guard(()=>{data=cleanReview(parse(),null,true);edit()})
   $('#draftWords').onclick=guard(async()=>{
    const parts=bilingualParts($('#arabicDraft').value,$('#englishDraft').value),button=$('#draftWords')
    button.disabled=true
@@ -139,11 +139,12 @@ async function textReview(fromReader=false){
   <p>Copy the prompt and list into your LLM to complete both translations and check every word. Paste only the changes it returns below.</p>
   <div class="actions"><button id="copyReview">Copy changes-only prompt</button><button id="downloadReview">Download full JSON</button></div>
   ${area}<button id="applyReview">Preview corrections</button></details>
-  <div id="changeList"></div><div id="passageEditor"></div>
+  <div id="phraseIssues"></div><div id="changeList"></div><div id="passageEditor"></div>
   <small>Saved in this browser. Download full JSON for a portable copy. Existing vocabulary and review history stay separate.</small>
   <button id="saveReview" class="primary">${personal?'Save changes':original?'Save personal copy':'Save to library'}</button>`)
   if(data.passages.reduce((n,p)=>n+p.words.length,0)>180)$('#singlePassage').checked=true
   offerTranslation(data,(i,result)=>{if(index===i)$('#reviewEnglish').value=result})
+  $('#phraseIssues').before($('#reviewError'))
   $('#reviewTitle').value=data.title
   $('#reviewTitle').oninput=e=>data.title=e.target.value
   const subset=()=>$('#singlePassage').checked?{title:data.title,passages:[data.passages[index]]}:data
@@ -179,7 +180,7 @@ async function textReview(fromReader=false){
   })
   function preview(reply,single){
    const patch=Object.hasOwn(reply||{},'changes')
-   const revised=patch?applyChanges(reply,data,single?index:null):cleanReview(reply,subset())
+   const revised=patch?applyChanges(reply,data,single?index:null):cleanReview(reply,subset(),true)
    if(patch&&JSON.stringify(data)===JSON.stringify(revised)){
     $('#reviewError').textContent='No changes proposed.'
     return
@@ -190,6 +191,8 @@ async function textReview(fromReader=false){
    start=0;edit();$('#reviewError').textContent='Corrections loaded for review. Nothing saved yet.'
   }
   $('#saveReview').onclick=guard(()=>{
+   renderCorrections()
+   if($('#phraseIssues').children.length){$('#phraseIssues').scrollIntoView({block:'start'});return}
    const analysis=cleanReview(data)
    if(analysis.passages.some(p=>!p.english.trim()||p.words.some(w=>!w.meaning.trim()))&&!confirm('Some translations or meanings are blank. Save this draft anyway?'))return
    let id=personal?original.id:'u'+Date.now()
@@ -199,20 +202,88 @@ async function textReview(fromReader=false){
    db.texts=texts;dlg.close()
    if(location.hash==='#read/'+id)route();else location.hash='read/'+id
   })
-  if(previous){
-   const changes=[]
-   const compare=(label,a,b)=>{if(a!==b)changes.push('<p><strong>'+esc(label)+'</strong><br><del dir="auto">'+esc(a||'—')+'</del> → <ins dir="auto">'+esc(b||'—')+'</ins></p>')}
-   compare('Title',previous.title,data.title)
-   data.passages.forEach((p,i)=>{
-    const old=previous.passages[i]
-    compare('Passage '+(i+1)+' · Natural English',old.english,p.english)
-    compare('Passage '+(i+1)+' · Literal English',old.literal,p.literal)
-    p.words.forEach((w,j)=>{for(const k in reviewFields)compare((i+1)+'.'+(j+1)+' · '+w.word+' · '+reviewFields[k],old.words[j][k],w[k])})
-   })
-   $('#changeList').innerHTML='<details><summary>'+changes.length+' proposed changes</summary><button id="undoReview">Undo import</button>'+changes.join('')+'</details>'
-   $('#undoReview').onclick=()=>{data=previous;previous=null;edit()}
-  }
   renderPassage()
+  renderCorrections()
+  $('#textReview').onchange=e=>{if(e.target.matches('#reviewTitle,#passageEditor textarea,.wordEdit input'))renderCorrections()}
+ }
+ function jumpField(i,j,k){
+  if(k==='title')return $('#reviewTitle').focus()
+  index=i;start=j==null?0:Math.floor(j/20)*20
+  renderPassage()
+  const field=j==null?$(k==='english'?'#reviewEnglish':'#reviewLiteral'):$('[data-j="'+j+'"][data-field="'+k+'"]')
+  if(j!=null)field.closest('details').open=true
+  field.focus({preventScroll:true});field.scrollIntoView({block:'center'})
+ }
+ function renderCorrections(){
+  const issues=[],changes=[]
+  function compare(i,j,k,label,before,after){
+   if(!previous||before===after)return
+   const location=i==null?'Reading':'Passage '+(i+1)+(j==null?'':' · Word '+(j+1)+' · '+ar(data.passages[i].words[j].word))
+   changes.push({i,j,k,label,location,before,after})
+  }
+  compare(null,null,'title','Title',previous?.title,data.title)
+  data.passages.forEach((p,i)=>{
+   const old=previous?.passages[i]
+   compare(i,null,'english','Natural English',old?.english,p.english)
+   compare(i,null,'literal','Literal English',old?.literal,p.literal)
+   p.words.forEach((w,j)=>{
+    for(const k in reviewFields)compare(i,j,k,reviewFields[k],old?.words[j][k],w[k])
+    if(w.phrase&&!p.arabic.includes(w.phrase)){
+     const tokens=[...p.arabic.matchAll(tokenPattern)].filter(m=>isWord(m[0]))
+     const target=tokensOf(w.phrase).map(s=>s.replace(/\p{M}/gu,''))
+     let exact=''
+     for(let n=Math.max(0,j-target.length+1);n<=j&&target.length;n++){
+      if(target.every((t,r)=>tokens[n+r]?.[0].replace(/\p{M}/gu,'')===t)){
+       const last=tokens[n+target.length-1]
+       exact=p.arabic.slice(tokens[n].index,last.index+last[0].length);break
+      }
+     }
+     issues.push({i,j,w,exact,context:tokens.slice(Math.max(0,j-3),j+4).map(t=>t===tokens[j]?'<mark>'+esc(t[0])+'</mark>':esc(t[0])).join(' ')})
+    }
+   })
+  })
+  const box=$('#phraseIssues')
+  box.innerHTML=issues.length?'<h3>'+issues.length+' Arabic phrase'+(issues.length===1?' needs':'s need')+' attention</h3><p>The wording or diacritics differ from the passage. Fix or skip each phrase before saving. Your other edits are still here.</p>'+issues.map(({i,j,w,exact,context},n)=>
+   '<article class="fixCard"><strong>Passage '+(i+1)+' · Word '+(j+1)+' · '+ar(w.word)+'</strong><small>Proposed Arabic phrase</small>'+ar(w.phrase)+'<small>Original context</small><div dir="rtl" lang="ar">'+context+'</div><div class="actions">'+
+   (exact?'<button class="primary" data-use="'+n+'">Use '+ar(exact)+'</button>':'')+
+   '<button data-edit="'+n+'">Edit phrase</button><button data-skip="'+n+'">Skip phrase and meaning</button></div></article>').join(''):''
+  box.onclick=e=>{
+   const button=e.target.closest('button')
+   if(!button)return
+   const {use,edit,skip}=button.dataset
+   const {i,j,w,exact}=issues[use??edit??skip]
+   if(edit!=null)return jumpField(i,j,'phrase')
+   if(use!=null)w.phrase=exact
+   else{
+    const old=previous?.passages[i].words[j]
+    const restore=old?.phrase&&data.passages[i].arabic.includes(old.phrase)
+    w.phrase=restore?old.phrase:''
+    w.phraseMeaning=restore?old.phraseMeaning:''
+   }
+   renderPassage();renderCorrections()
+   $('#reviewError').textContent='Draft updated. Nothing saved yet.'
+  }
+  const list=$('#changeList')
+  if(!previous)return
+  const open=list.querySelector('details')?.open??true
+  list.innerHTML='<details '+(open?'open':'')+'><summary>'+changes.length+' draft changes</summary><p>These edits are in your draft. Keep the ones you want, then save at the bottom.</p>'+
+   '<div class="changeRows">'+changes.map(({location,label,before,after},n)=>
+    '<article class="fixCard"><small>'+location+'</small><strong>'+esc(label)+'</strong><div class="compareFields"><div><small>Original</small><div dir="auto">'+esc(before||'Empty')+'</div></div><div><small>In draft</small><div dir="auto">'+esc(after||'Removed')+'</div></div></div>'+
+    '<div class="actions"><button data-jump="'+n+'">Edit</button><button data-revert="'+n+'">Revert this field</button></div></article>').join('')+'</div></details><button id="undoReview">Undo all changes</button>'
+  list.onclick=e=>{
+   const button=e.target.closest('button')
+   if(!button)return
+   if(button.id==='undoReview'){data=previous;previous=null;edit();return}
+   const {jump,revert}=button.dataset
+   const {i,j,k,before}=changes[jump??revert]
+   if(jump!=null)return jumpField(i,j,k)
+   const target=i==null?data:j==null?data.passages[i]:data.passages[i].words[j]
+   target[k]=before
+   $('#reviewTitle').value=data.title
+   const y=list.querySelector('.changeRows').scrollTop
+   renderPassage();renderCorrections()
+   list.querySelector('.changeRows').scrollTop=y
+  }
  }
  function renderPassage(){
   const p=data.passages[index],end=Math.min(start+20,p.words.length)
