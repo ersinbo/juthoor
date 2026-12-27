@@ -656,7 +656,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vd026e7a4b04874'
+const CACHE = 'juthoor-va89dfb0630ff9a'
 async function route() {
   stopRecording()
   clearPreview()

@@ -417,7 +417,7 @@ function highlightTranslation(el){
    continue
   }
   const tokens=englishTokens(line.textContent)
-  const fixed=line===natural?samplePositions[active.x.id]?.[j]:null
+  const fixed=line===natural?(a.englishPositions??samplePositions[active.x.id]?.[j]):null
   const positions=fixed==null?translationPositions(tokens,a,j,part):[fixed].flat()
   const ranges=[]
   for(const n of positions){
