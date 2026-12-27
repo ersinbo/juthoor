@@ -65,5 +65,23 @@ with sync_playwright() as pw:
   click('Close');p.goto(sys.argv[1]);click('+ Add text');click('Import a complete analysis')
   p.fill('#exchange',json.dumps(sample));p.click('#wholeImport');p.wait_for_selector('#saveReview')
   p.click('#saveReview');p.wait_for_selector('.readingTools');assert '#read/u' in p.url
+  p.goto(sys.argv[1]);click('+ Add text')
+  p.fill('#arabicDraft','كَتَبَ الْكَاتِبُ كِتَابًا.')
+  p.click('#draftWords')
+  expect(p.locator('#reviewEnglish')).to_have_value('')
+  expect(p.locator('#draftLine p')).to_contain_text(' · ')
+  p.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.promptText=t}})")
+  p.click('#exchangeBox summary');p.click('#copyReview')
+  prompt=p.evaluate('window.promptText')
+  assert '"literal"' in prompt and 'idiomatic' in prompt
+  pid=json.loads(prompt.split('\n\n')[-1])['passages'][0]['passage']
+  patch([dict(passage=pid,set={'literal':'Wrote the writer a book.','english':'The writer wrote a book.'})])
+  expect(p.locator('#reviewLiteral')).to_have_value('Wrote the writer a book.')
+  p.click('#saveReview');p.wait_for_selector('.readingTools');p.reload()
+  expect(p.locator('.naturalLine p')).to_have_text('The writer wrote a book.')
+  expect(p.locator('.literalLine p')).to_have_text('Wrote the writer a book.')
+  click('Reading options');click('Review text & words');p.click('#exchangeBox summary')
+  check=export()['passages'][0]
+  assert check['literal']=='Wrote the writer a book.' and check['english']=='The writer wrote a book.'
   assert not errors,errors
   print('Text review passed',width)

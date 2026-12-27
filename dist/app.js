@@ -214,9 +214,7 @@ function draw(delta = 0) {
     readerTools() + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
-        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + (!db.hide && v.b ? (k === 'h' ?
-        '<details open><summary>Full hadith translation</summary><p>' + esc(v.b) + '</p></details>' : '<p>' + esc(v.b) +
-        '</p>') + (v.notes ? '<details><summary>Translator notes</summary>' + esc(v.notes) + '</details>' : '') : '') +
+        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
       '</section>').join('') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
@@ -613,7 +611,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v32dbfc1bbe0541'
+const CACHE = 'juthoor-v0c924c99f1e17a'
 async function route() {
   stopRecording()
   clearPreview()
