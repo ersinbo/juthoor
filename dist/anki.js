@@ -52,7 +52,16 @@ function desktopRows(text){
 }
 function setupAnki(){
  const panel=$('#ankiPanel'),el=id=>panel.querySelector('#'+id)
- const report=s=>el('ankiResult').textContent=s
+ const report=s=>{
+  const box=el('ankiResult')
+  box.classList.toggle('sendSummary',typeof s!=='string')
+  if(typeof s==='string'){box.textContent=s;return}
+  const {added,updated,unchanged,skipped,withAudio}=s
+  box.innerHTML='<strong>Anki send complete</strong><span>'+added+' added · '+updated+' updated · '+unchanged+' unchanged</span>'+
+   '<small>'+((added+updated)?withAudio+' sent with audio. ':'')+(skipped?skipped+' duplicates skipped because updates were off. ':'')+
+   (unchanged>skipped?(unchanged-skipped)+' already up to date.':'')+'</small>'
+  box.scrollIntoView({block:'nearest'})
+ }
  let pool=[],excluded=new Set(),existing=[],connected=false
  const selection=()=>pool.filter(c=>!excluded.has(c.id))
  el('connectBox').querySelector('b').textContent=location.origin
@@ -233,7 +242,7 @@ async function sendNotes(api,list,deckName,update,audio,report,repair=false){
  const pending=[],skipped=[]
  for(const [i,check] of checks.entries()){
   const row=rows[i]
-  let id
+  let id,existingFields
   if(repair&&check.canAdd){skipped.push(list[i].w);continue}
   if(!check.canAdd){
    if(check.error!=='cannot create note because it is a duplicate')throw Error(check.error||'Validation failed.')
@@ -249,17 +258,37 @@ async function sendNotes(api,list,deckName,update,audio,report,repair=false){
      skipped.push(list[i].w);continue
     }
    }
+   existingFields=old.fields
    id=ids[0]
   }
-  pending.push({i,id,row})
+  pending.push({i,id,row,existingFields})
  }
- const updates=pending.filter(p=>p.id)
+ let updates=pending.filter(p=>p.id)
  if(repair&&!updates.length){await ensureAudioTemplate(api,modelName,fields);return report('No missing files found on matching notes. Check links and selected levels.')}
  if(repair&&!confirm('Attach missing audio to '+updates.length+' matching Anki notes?'))return report('Cancelled.')
- if(updates.length&&!repair&&!confirm('Replace fields on '+updates.length+' existing notes across decks?'))return report('Cancelled.')
+
  if(audio&&pending.length)await ensureAudioTemplate(api,modelName,fields)
  const files=await ankiMedia(pending.map(p=>list[p.i]),pending.map(p=>p.row),audio&&fields.includes('Audio'),report)
+ const newCards=pending.filter(p=>!p.id)
+ if(!repair){
+  const changed=[]
+  for(const entry of updates){
+   const {row,existingFields}=entry
+   let differs=Object.entries(pack(row)).some(([name,value])=>(existingFields[name]?.value??'')!==value)
+   if(!differs&&row[9]){
+    for(const [,filename] of row[9].matchAll(/\[sound:([^\]]+)\]/g)){
+     if(!await api('retrieveMediaFile',{filename})){differs=true;break}
+    }
+   }
+   if(differs)changed.push(entry)
+  }
+  updates=changed
+  if(updates.length&&!confirm('Replace fields on '+updates.length+' existing notes across decks?'))return report('Cancelled.')
+ }
+ const sending=[...newCards,...updates]
+ const needed=new Set(sending.flatMap(p=>Array.from(p.row[9].matchAll(/\[sound:([^\]]+)\]/g),m=>m[1])))
  for(const [filename,bytes] of files){
+  if(!needed.has(filename))continue
   let raw=''
   for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192))
   const stored=await api('storeMediaFile',{filename,data:btoa(raw),overwrite:true})
@@ -268,7 +297,7 @@ async function sendNotes(api,list,deckName,update,audio,report,repair=false){
  let updated=0,added=0
  try{
   for(const {id,row} of updates){if(repair&&!row[9])continue;await api('updateNoteFields',{note:{id,fields:repair?{Audio:row[9]}:pack(row)}});updated++}
-  const notes=pending.filter(p=>!p.id).map(p=>note(p.row))
+  const notes=newCards.map(p=>note(p.row))
   if(notes.length){
    const ids=await api('addNotes',{notes})
    added=ids.filter(Boolean).length
@@ -276,7 +305,7 @@ async function sendNotes(api,list,deckName,update,audio,report,repair=false){
   }
  }catch(e){throw Error(added+' confirmed added · '+updated+' updated. Check Anki before retrying. '+e.message)}
  if(repair)return report(updated+' audio repaired · '+(updates.length-updated)+' unavailable · '+skipped.length+' skipped')
- report(added+' added · '+updated+' updated · '+skipped.length+' skipped · '+pending.filter(p=>p.row[9]).length+' with audio'+(skipped.length?' · '+skipped.join(', '):''))
+ report({added,updated,unchanged:list.length-added-updated,skipped:skipped.length,withAudio:sending.filter(p=>p.row[9]).length})
 }
 function vendorScript(file){
  return new Promise((ok,fail)=>{

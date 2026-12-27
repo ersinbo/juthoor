@@ -9,10 +9,13 @@ with sync_playwright() as pw:
   errors=[];sent=[];updates=[];media=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
   linked='juthoor-'+'a'*24
+  identical=False
   def api(route):
    req=json.loads(route.request.post_data)
    action=req['action'];args=req['params']
    result={'deckNames':['Default','Juthoor'],'modelNames':['Juthoor Arabic'],'requestPermission':{'permission':'granted'},'modelFieldNames':'JuthoorID Arabic English ExampleArabic ExampleEnglish Root PartOfSpeech Source WordFormation Audio'.split(),'findNotes':[123],'notesInfo':[{'modelName':'Juthoor Arabic','fields':{'Arabic':{'value':'كَتَبَ'},'English':{'value':'wrote'},'JuthoorID':{'value':linked}}}]}.get(action)
+   if identical and action=='notesInfo':result[0]['fields']={k:{'value':v} for k,v in updates[0]['fields'].items()}
+   if action=='retrieveMediaFile':result='existing'
    if action=='modelTemplates':result={'Arabic':{'Front':'{{Arabic}}{{Audio}}','Back':'{{English}}'}}
    if action=='canAddNotesWithErrorDetail':
     result=[{'canAdd':False,'error':'cannot create note because it is a duplicate'} if n['fields']['JuthoorID']==linked else {'canAdd':True} for n in args['notes']]
@@ -51,12 +54,17 @@ with sync_playwright() as pw:
   click('Send directly to Anki Desktop');p.click('#connect')
   expect(p.locator('#connected')).to_be_visible()
   p.locator('#matches select').first.select_option(linked)
-  p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('1 skipped')
+  p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('0 added · 0 updated · 1 unchanged')
   assert not sent and not updates and not media
   p.on('dialog',lambda d:d.accept())
   p.check('#overwrite');p.locator('#ankiList input').nth(1).check()
-  p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('1 added · 1 updated')
+  p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('1 added · 1 updated · 0 unchanged')
   assert len(media)==2 and updates[0]['id']==123 and sent[0]['deckName']=='Juthoor'
+  identical=True
+  p.locator('#ankiList input').nth(1).uncheck()
+  p.click('#send');expect(p.locator('#ankiResult')).to_contain_text('1 already up to date')
+  assert len(media)==2 and len(updates)==1 and len(sent)==1
+  identical=False
   p.click('#repairAudio');expect(p.locator('#ankiResult')).to_contain_text('1 audio repaired')
   assert list(updates[-1]['fields'])==['Audio'] and updates[-1]['fields']['Audio'].startswith('[sound:')
   assert not errors,errors
