@@ -593,7 +593,11 @@ async function restore(e) {
         c[k] != null && typeof c[k] !== 'string'))) throw Error()
     const additions=a.texts.filter(t=>t.analysis&&!db.texts.some(x=>x.id===t.id)).map(t=>{
       const analysis=cleanReview(t.analysis)
-      return {id:t.id,ar:t.ar,en:analysis.title,body:analysis.passages.map(p=>p.arabic).join('\n'),english:analysis.passages.map(p=>p.english).join('\n'),analysis,credit:['q','h'].includes(t.credit)?t.credit:''}
+      const reviewMemory=analysis.passages.map((p,i)=>{
+        const m=t.reviewMemory?.[i]
+        return {checked:m?.checked===reviewId(p,i)?m.checked:null,edited:Array.isArray(m?.edited)?m.edited.filter(j=>Number.isSafeInteger(j)&&j>=0&&j<p.words.length):[]}
+      })
+      return {reviewMemory,id:t.id,ar:t.ar,en:analysis.title,body:analysis.passages.map(p=>p.arabic).join('\n'),english:analysis.passages.map(p=>p.english).join('\n'),analysis,credit:['q','h'].includes(t.credit)?t.credit:''}
     })
     a.texts = [...db.texts,...additions];
     for (let k of Object.keys(a.pos))
@@ -611,7 +615,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v423f558931fc8e'
+const CACHE = 'juthoor-v8beb15c75cd5a9'
 async function route() {
   stopRecording()
   clearPreview()

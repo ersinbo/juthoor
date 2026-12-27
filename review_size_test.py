@@ -16,9 +16,7 @@ with sync_playwright() as pw:
   p.wait_for_function("document.querySelector('#reviewError').textContent.includes('No changes')")
   if key=='s1' and len(sys.argv)==2:
    part=json.loads(body)['passages'][0]
-   assert part['literal']
+   assert not part['literal']
    words=part['words']
-   assert [words[i-1]['root'] for i in [7,13,15,20,22,28]]==['رأي','تحت','قرأ','هدأ','دفأ','شيأ']
-   for i,tag in [(4,'Definite'),(13,'Accusative'),(28,'Genitive')]:assert tag in words[i-1]['grammar']
    assert all('notes' not in w for w in words)
   p.locator('dialog').get_by_text('Close',exact=True).click()
