@@ -9,6 +9,7 @@ function buildFiqh({practice,original}){
     books.push({id:'f'+(books.length+1),en,ar,parts,body,level,desc:level+' · '+tokensOf(body).length+' words'})
   }
   practice.forEach(({en,ar,parts},i)=>{
+    parts.forEach(p=>p.hint=fiqhHints[i])
     add(en,ar,parts,'Practice '+(books.length+1))
     if(i%4===3)add(units[i>>2]+' · Review','مُرَاجَعَةٌ',practice.slice(i-3,i+1).flatMap(x=>x.parts),'Review '+(1+(i>>2)))
   })

@@ -12,12 +12,14 @@ def clean(s):
  return ''.join(c for c in s if ud.category(c).startswith('L') and c not in 'ـۥۦ').replace('ٱ','ا').replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي')
 dst=Path(__file__).parent/'dist'
 words={}
+vocatives={}
 for line in (src/'data/quran/morphology-source.txt').read_text().splitlines():
  if not line.startswith('('):continue
  loc,form,pos,features=line.split('\t')
  c,v,w,n=map(int,re.findall('[0-9]+',loc))
  a=words.setdefault((c,v),{}).setdefault(w,['','','',[],[]])
  a[0]+=bw(form)
+ if pos=='VOC' and 'ya+' in features:vocatives[c,v,w]=(a[0],len(a[3])+1)
  a[3].append(pos)
  for f in features.split('|'):
   if f.startswith('LEM:'):a[1]=bw(f[4:])
@@ -30,8 +32,20 @@ for chapter in json.loads((dst/'arabic.json').read_text()):
  for verse in chapter['verses']:
   original=[w for w in verse['text'].split() if clean(w)]
   data=list(words[chapter['id'],verse['id']].values())
+  # The Uthmani corpus joins the vocative prefix to the following noun.
+  # Split only where the displayed edition has a standalone matching particle.
+  offset=4 if verse['id']==1 and chapter['id'] not in (1,9) and list(map(clean,original[:4]))==list(map(clean,first)) else 0
+  expanded=[]
+  for j,item in enumerate(data,1):
+   prefix=vocatives.get((chapter['id'],verse['id'],j))
+   if prefix and offset+len(expanded)<len(original) and clean(original[offset+len(expanded)])==clean(prefix[0]):
+    form,n=prefix
+    expanded.append([form,'يَا','',item[3][:n],[]])
+    item=[item[0][len(form):],item[1],item[2],item[3][n:],item[4]]
+   expanded.append(item)
+  data=expanded
   row=[None]*len(original)
-  if verse['id']==1 and chapter['id'] not in (1,9) and original[:4]==first:data=list(words[1,1].values())+data
+  if offset:data=list(words[1,1].values())+data
   if chapter['id']==1 and verse['id']==1:first=original
   def assign(j,p):
    _,l,r,t,f=data[j];row[p]=[l,r,' + '.join(t),' · '.join(f)]

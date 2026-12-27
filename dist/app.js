@@ -186,6 +186,7 @@ async function reader(id, seq) {
     }))
   }
   if(!x.parts)await annotate(id, parts);
+  for(const p of parts)p.info=syntaxPart(p)
   if (seq !== token) return
   const pages = k==='f'?adaptivePages(parts):paginate(parts)
   active = {
@@ -655,7 +656,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v5c0ec2194aa969'
+const CACHE = 'juthoor-v051ba306bc7dba'
 async function route() {
   stopRecording()
   clearPreview()

@@ -7,6 +7,8 @@ if [[ ${1:-} == --rebuild ]]; then
     "$desktop/.venv311/bin/python" -B "$script" "$desktop"
   done
 fi
+node --check dist/syntax.js
+node --check dist/fiqh.js
 node --check dist/app.js
 node --check dist/anki.js
 node --check dist/text-review.js
@@ -15,6 +17,7 @@ node --check dist/tools.js
 node --check dist/formation.js
 node --check dist/sw.js
 node check.cjs
+node syntax_test.cjs
 # Hash static assets so a new release never reuses a previous offline cache.
 python3 - <<'PY'
 from pathlib import Path

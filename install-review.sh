@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 mkdir -p "$HOME/.config/systemd/user"
 cat > "$HOME/.config/systemd/user/juthoor-review.service" <<EOF
 [Unit]
-Description=Juthoor private OpenAI review helper
+Description=Juthoor local audio helper
 [Service]
 ExecStart=/usr/bin/python3 -B "$PWD/review_server.py"
 Restart=on-failure

@@ -1,4 +1,8 @@
 const tags = {
+  VOC:'Vocative',INTG:'Interrogative',COND:'Conditional',EMPH:'Emphatic particle',
+  FUT:'Future particle',REM:'Resumptive particle',SUB:'Subordinating particle',
+  LOC:'Location',T:'Time',JUS:'Jussive',SUBJ:'Subjunctive',IND:'Indicative',
+  INL:'Qur’anic initials',CIRC:'Circumstantial particle',RSLT:'Result particle',
   N: 'Noun',
   V: 'Verb',
   PN: 'Proper noun',
@@ -146,7 +150,7 @@ function grammarPanel(a) {
   let pos = (a.pos || '').split(' + ').map(p => tags[p] || p).join(' + ')
   return '<section class="analysis">' + (a.lemma || a.pos ? '<small>' + esc(a.source) + '</small>' + row(ar(a.lemma || '') +
     (a.root ? ' <a class="btn" href="#roots/' + encodeURIComponent(a.root) + '">Root ' + esc(a.root) + ' →</a>' : ''),
-    esc(pos)) + '<div>' + esc(a.grammar||describe(a.features)) + '</div>' : '') + (a.phrase ?
+    esc(pos)) + '<div>' + esc(a.grammar||[describe(a.features),a.syntax].filter(Boolean).join(' · ')) + '</div>' : '') + (a.phrase ?
     '<p><small>Estimated English match</small><br>' + esc(a.phrase) + '</p>' : '') + '</section>'
 }
 
@@ -244,12 +248,13 @@ function grammarLesson(w,a){
   const number=({s:'S',d:'D',p:'P'})[f.num]||tagsOfWord.slice(-1)
   const person=Number(f.per)||Number(tagsOfWord[0])
   const grammaticalCase=({a:'ACC',n:'NOM',g:'GEN'})[f.cas]||codes.find(x=>['ACC','NOM','GEN'].includes(x))
-  const indefinite=f.stt==='i'||has('INDEF')
+  const indefinite=(noun||adj)&&(f.stt==='i'||has('INDEF'))
   const article=pos.includes('DET')||f.prc0==='Al_det'
   const ending=w.includes('ً')?'an':w.includes('ٌ')?'un':w.includes('ٍ')?'in':''
   const sentence=a?.part?.a||''
   const example=sampleGrammar[active.x.id]?.[Number(currentWord?.dataset.index)]
-  if(example)add('In this sentence',example)
+  if(example||a?.syntax)add('In this sentence',example||a.syntax)
+  if(a?.part?.hint)add('Reading pattern',a.part.hint)
   if(ending&&indefinite)add('Ending · tanwīn','The double vowel mark gives the ending “-'+ending+'” when read in connected speech. Here it marks an indefinite form.'+(ending==='an'&&w.endsWith('ا')?' The final alif supports the written ending.':''))
   if(grammaticalCase==='ACC')add('Accusative · مَنْصُوب','Direct objects normally take this case. It can also mark other roles, such as expressions of time or manner.')
   if(grammaticalCase==='NOM')add('Nominative · مَرْفُوع','This is the usual case for the subject of a verb and for the topic of a nominal sentence.')
@@ -276,6 +281,7 @@ function grammarLesson(w,a){
   if(person)add(['','First person','Second person','Third person'][person],['','Refers to the speaker, alone or with others.','Refers to the person or people being addressed.','Refers to someone or something being spoken about.'][person])
   if(number)add(({S:'Singular · مُفْرَد',D:'Dual · مُثَنَّى',P:'Plural · جَمْع'})[number],({S:'This form marks one person or thing.',D:'This form marks exactly two people or things.',P:'This form marks a group of more than two.'})[number])
   if(gender)add(gender==='M'?'Masculine · مُذَكَّر':'Feminine · مُؤَنَّث',noun?'Grammatical gender affects agreement with adjectives and other related words. It applies to objects as well as people.':'This form carries grammatical gender through agreement.')
+  if(!rows.length&&a?.pos)add('Word class',pos.map(t=>tags[t]||t.replaceAll('_',' ')).join(' + '))
   if(!rows.length)add('Limited analysis','No detailed grammar was verified for this occurrence. Use the surrounding words to check its role.')
   return rows.join('')+(sentence?'<div><strong>In context</strong><p class="ar" lang="ar">'+highlight(sentence.split(/[.؟!\n]/).find(x=>x.includes(w))||w,w)+'</p></div>':'')
 }
