@@ -286,7 +286,8 @@ function cardContext(i) {
     part = a?.part
   return {
     recording:a?.recording,
-    example: contexts[i] || '',
+    example: part?.a || contexts[i] || '',
+    exampleIndex:a?.wordIndex, exampleGloss:a?.gloss||'',
     english: part?.b || '',
     source: active.x.en + (part?.n ? ' · ' + part.n : ''),
     pos: a?.pos || '',
@@ -320,6 +321,7 @@ function anki(reader) {
             w,
             recording: a?.recording,
             example: p.a,
+            exampleIndex:j-1, exampleGloss:a?.gloss||'', examplePhrase:a?.phrase||'',
             english: p.b,
             source: active.x.en + (p.n ? ' · ' + p.n : ''),
             formation: explain(a) || c.formation

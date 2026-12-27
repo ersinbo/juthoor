@@ -116,3 +116,4 @@ dialog:has(#textReview){width:min(94%,760px)}
 .compareFields>div{border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap}
 .compareFields>div+div{background:var(--soft);border-color:var(--accent)}
 .changeRows{max-height:48dvh;overflow:auto;scrollbar-gutter:stable}
+.cardExample b,#ankiList [lang=ar] b{background:#ffdf89;color:#342707;border-radius:3px}

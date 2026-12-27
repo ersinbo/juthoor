@@ -417,16 +417,16 @@ async function lookup(i, existing) {
 
 function review(show = false) {
   let a = due(),
-    c = a[0];
+    c = a[0],pair=show&&c?cardExamples(c):[];
   main.innerHTML = title('Review') + '<div class="panel center"><p>' + a.length + ' due · ' + db.reviews.length +
     ' reviews completed</p>' + (c ? '<p class="ar big">' + esc(c.w) + '</p>' + btn('Listen', 'hear()') + (show ?
       '<h2 class="top">' + esc(c.m || 'No meaning saved') + '</h2>' + ar(c.r) + '<p>' + esc(c.note) + '</p>' + (c.example ?
-        '<p class="ar">' + esc(c.example) + '</p>' : '') + actions(...levels.map((x, i) => btn(x, 'rate(' + i + ')',
+        '<p class="ar cardExample">' + pair[0] + '</p>' : '') + actions(...levels.map((x, i) => btn(x, 'rate(' + i + ')',
         'level' + i))) : btn('Reveal answer', 'review(true)', 'primary')) : '<h2>All caught up</h2>' + go('Read a text',
       '', 'primary')) + '</div>';
   if (show && c) {
     $('.panel .actions').id = 'answerLevels';
-    $('.panel .actions').insertAdjacentHTML('beforebegin', '<p>' + esc(c.english) + '</p>')
+    $('.panel .actions').insertAdjacentHTML('beforebegin', '<p>' + pair[1] + '</p>')
   }
   window.hear = () => c.recording?playWord(c.recording):speak(c.w);
   window.rate = i => {
@@ -589,7 +589,7 @@ async function restore(e) {
           .note === 'string')) || a.size != null && !Number.isFinite(a.size)) throw Error()
     if(Object.values(a.cards).some(c=>c.recording!=null&&(!Array.isArray(c.recording?.[0])||!c.recording[0].every(t=>typeof t==='string'&&/^\d+:\d+:\d+$/.test(t)))))throw Error()
     if (a.limit && ![60, 120, 240, 480].includes(a.limit)) throw Error()
-    if (Object.values(a.cards).some(c => ['pos', 'lemma', 'phrase', 'english', 'source', 'example', 'formation'].some(k =>
+    if (Object.values(a.cards).some(c => ['pos', 'lemma', 'phrase', 'english', 'source', 'example', 'formation','exampleGloss','examplePhrase'].some(k =>
         c[k] != null && typeof c[k] !== 'string'))) throw Error()
     const additions=a.texts.filter(t=>t.analysis&&!db.texts.some(x=>x.id===t.id)).map(t=>{
       const analysis=cleanReview(t.analysis)
@@ -611,7 +611,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v13069578969a1a'
+const CACHE = 'juthoor-vb7309955eed061'
 async function route() {
   stopRecording()
   clearPreview()

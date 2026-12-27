@@ -32,8 +32,7 @@ function clipUrls(c){
  return q.map(s=>'https://audio.qurancdn.com/wbw/'+s.split(':').map(n=>n.padStart(3,'0')).join('_')+'.mp3')
 }
 function fieldsFor(c){
- return [noteId(c),esc(c.w),esc(c.m),highlight(c.example||'',c.w).replace('<mark>','<b>').replace('</mark>','</b>'),
-  esc(c.english),esc(c.r),esc(c.pos),esc(c.source),esc(c.formation),''].map(s=>s.replace(/\r?\n/g,'<br>').replaceAll('\x1f',' '))
+ return [noteId(c),esc(c.w),esc(c.m),...cardExamples(c),esc(c.r),esc(c.pos),esc(c.source),esc(c.formation),''].map(s=>s.replace(/\r?\n/g,'<br>').replaceAll('\x1f',' '))
 }
 function desktopRows(text){
  const rows=[]
@@ -83,7 +82,7 @@ function setupAnki(){
  el('withAudio').onchange=counts
  function render(){
   el('ankiList').innerHTML=pool.map((c,i)=>'<div class="anki-entry"><label><input type="checkbox" data-i="'+i+'" '+(excluded.has(c.id)?'':'checked')+'>'+ar(c.w)+'<span dir="auto">'+esc(c.m||'No meaning')+'</span></label>'+
-   '<details><summary>Preview</summary><div dir="rtl" lang="ar">'+fieldsFor(c)[3]+'</div><p>'+esc(c.english)+'</p><small>'+[c.r,c.pos,c.source,clipUrls(c).length?'Audio available':'Text only'].filter(Boolean).map(esc).join(' · ')+'</small><p>'+esc(c.formation)+'</p></details></div>').join('')
+   '<details><summary>Preview</summary><div dir="rtl" lang="ar">'+fieldsFor(c)[3]+'</div><p>'+fieldsFor(c)[4]+'</p><small>'+[c.r,c.pos,c.source,clipUrls(c).length?'Audio available':'Text only'].filter(Boolean).map(esc).join(' · ')+'</small><p>'+esc(c.formation)+'</p></details></div>').join('')
   counts();matches()
  }
  el('ankiList').onchange=e=>{const id=pool[e.target.dataset.i].id;e.target.checked?excluded.delete(id):excluded.add(id);counts()}
@@ -263,4 +262,46 @@ async function deckPackage(name,rows,media){
   archive.media=bytes(JSON.stringify(index))
   return fflate.zipSync(archive,{level:1})
  }finally{sql.close()}
+}
+
+// Work from the selected occurrence, even if the spelling repeats in the passage.
+function exampleSentences(text){
+ return [...text.matchAll(/[^.!?؟۔\n]+[.!?؟۔]*[»”"’)]*/gu)].filter(m=>m[0].trim()).map(m=>({
+  start:m.index,end:m.index+m[0].length,text:m[0].trim()
+ }))
+}
+function cardExamples(c){
+ const arabic=c.example||'',english=c.english||''
+ const tokens=[...arabic.matchAll(tokenPattern)].filter(t=>isWord(t[0]))
+ let j=c.exampleIndex
+ if(!Number.isInteger(j)||tokens[j]?.[0]!==c.w)j=tokens.findIndex(t=>t[0]===c.w)
+ const hit=tokens[j]
+ if(!hit)return [esc(arabic),esc(english)]
+ const sentences=exampleSentences(arabic),translations=exampleSentences(english)
+ const n=sentences.findIndex(s=>s.start<=hit.index&&hit.index<s.end),s=sentences[n]
+ if(!s)return [esc(arabic),esc(english)]
+ const arHTML=esc(arabic.slice(s.start,hit.index).trimStart())+'<b>'+esc(c.w)+'</b>'+esc(arabic.slice(hit.index+c.w.length,s.end).trimEnd())
+ const sample=samples?.find(x=>x.body.trim()===arabic.trim()&&x.english===english)
+ const fixed=sample&&samplePositions[sample.id]?.[j]
+ let en=translations.length===sentences.length?translations[n]:null
+ const a={phrase:c.examplePhrase||c.phrase,gloss:c.exampleGloss||c.m}
+ const locate=(text,idx,count)=>translationPositions(englishTokens(text),a,idx,{info:Array.from({length:count},(_,k)=>k===idx?a:{})})
+ if(!en&&translations.length){
+  const words=englishTokens(english),pos=locate(english,j,tokens.length)[0]
+  const offset=words[pos]?.start
+  en=translations.find(t=>t.start<=offset&&offset<t.end)
+ }
+ if(!en)return [arHTML,'']
+ const text=en.text,words=englishTokens(text)
+ const before=tokens.filter(t=>t.index<s.start).length
+ const count=tokens.filter(t=>t.index>=s.start&&t.index<s.end).length
+ const positions=fixed==null?locate(text,j-before,count):[fixed].flat().map(i=>i-englishTokens(english.slice(0,en.start)).length)
+ let out='',cursor=0
+ for(const i of positions){
+  const t=words[i]
+  if(!t)continue
+  out+=esc(text.slice(cursor,t.start))+'<mark style="background:#ffdf89;color:#342707;border-radius:3px">'+esc(text.slice(t.start,t.end))+'</mark>'
+  cursor=t.end
+ }
+ return [arHTML,out+esc(text.slice(cursor))]
 }
