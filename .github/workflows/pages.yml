@@ -9,13 +9,19 @@ permissions:
   id-token: write
 concurrency: pages
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --check dist/text-review.js && node --check dist/anki.js && node --check dist/app.js && node --check dist/formation.js && node --check dist/tools.js && node --check dist/study.js && node --check dist/sw.js && node check.cjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
   publish:
+    needs: build
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
-      - uses: actions/checkout@v4
-      - run: node --check dist/text-review.js && node --check dist/anki.js && node --check dist/app.js && node --check dist/formation.js && node --check dist/tools.js && node --check dist/study.js && node --check dist/sw.js && node check.cjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
