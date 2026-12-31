@@ -93,3 +93,9 @@ The 12 original Modern Standard Arabic dialogues use s26–s37. Each turn has a 
 ## Nawawi reading notes
 
 The supplied English dataset has missing passages in reports 6, 8, 9, 10, 16, 19, 25, 31, 33, 36, 37 and 40. For those reports, the reader displays a labelled English study summary with a link to the full reference. It does not use a summary as a translation for a saved word, an export or a phrase match. Original resources remain unchanged. The notes are language-learning aids. Use the linked editions when citing a report. Edit hadith-guide.txt and hadith-aids.txt, run `python3 hadith_guide.py` to validate all excerpts, and check with `python3 hadith_test.py URL`.
+
+## Release checks
+
+The site uses a 1200 × 630 social card rendered from the existing artwork. Run `python3 share_preview.py` after changing the branding. With Python Playwright, Chrome and full Git history available, `python3 upgrade_test.py` checks the original public build upgrading in place. `python3 playback_test.py URL` decodes all cached MP3s and checks seeking, interruption, recovery and paused playback. Device voices vary. The reader resumes device speech at the start of the paused line.
+
+For a dialogue-only audio refresh run `python3 narrate.py /path/to/Arabic_lute --dialogues` and then `python3 narrate.py --index`. Stage only the filenames in dist/narration.js. Do not publish incomplete renders or add private voice inputs.

@@ -14,7 +14,22 @@ const $ = s => document.querySelector(s),
     'Vocabulary',
     'Roots', 'Review'
   ], day = 86400000
-let db = JSON.parse(localStorage.getItem(key) || 'null') || {
+let temporary=false
+function temporaryMode(){
+  temporary=true
+  const note=$('#storageNotice')
+  note.hidden=false
+  note.textContent='Browser storage is unavailable or unreadable. Progress will only last in this tab. Download a backup in Settings before leaving.'
+}
+function openLibrary(){
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||'null')
+    if(!data)return null
+    if(!Array.isArray(data.texts)||!Array.isArray(data.reviews)||!data.cards||!data.pos||typeof data.last!=='string')throw Error()
+    return data
+  }catch{temporaryMode();return null}
+}
+let db = openLibrary() || {
     cards: {},
     texts: [],
     pos: {},
@@ -33,11 +48,11 @@ function msg(t) {
 }
 
 function save() {
+  if(temporary)return
   try {
     localStorage.setItem(key, JSON.stringify(db))
   } catch (e) {
-    alert('Storage full or blocked. Export a backup before leaving.');
-    throw e
+    temporaryMode()
   }
 }
 const cards = () => Object.values(db.cards),
@@ -571,11 +586,7 @@ function settings() {
   $('.panel').insertAdjacentHTML('beforeend', readerPrefs());
   $('.panel').insertAdjacentHTML('afterend', colorsPanel());
   audioSettings();$('main input[type=file]').onchange = restore;
-  window.caches?.open(CACHE).then(async c => {
-    let n = await c.keys();
-    if ($('#offline')) $('#offline').textContent = n.length >= 38+new Set(Object.values(clips)).size ? 'Offline library cached' :
-      'Offline library not ready yet.'
-  }).catch(() => {})
+  offlineStatus()
 }
 
 function backup() {
@@ -668,7 +679,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vf307071f742399'
+const CACHE = 'juthoor-vbfc0d6be23d9bd'
 async function route() {
   stopRecording()
   clearPreview()
@@ -955,4 +966,26 @@ function moveWord(key){
 installHelp()
 window.onhashchange = route;
 route()
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => msg('Offline access unavailable'))
+if ('serviceWorker' in navigator){
+  let controlled=!!navigator.serviceWorker.controller
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(controlled)$('#updateNotice').hidden=false
+    controlled=true
+    offlineStatus()
+  })
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>msg('Offline access unavailable'))
+}
+function offlineStatus(){
+  const target=$('#offline')
+  if(!target)return
+  target.textContent='Offline library not ready yet.'
+  const worker=navigator.serviceWorker?.controller
+  if(!worker)return
+  const channel=new MessageChannel()
+  channel.port1.onmessage=({data})=>{
+    if(data.name===CACHE&&data.ready)target.textContent='Offline library cached'
+    if(data.name!==CACHE)$('#updateNotice').hidden=false
+    channel.port1.close()
+  }
+  worker.postMessage('offline-status',[channel.port2])
+}

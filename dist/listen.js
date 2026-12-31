@@ -8,7 +8,7 @@ function listenBar(){
   const label=isQuran?'Verse':x.task?'Line':x.parts?'Sentence':'Passage'
   const source=isQuran?'Alafasy · online':clips[x.id]||parts.every(p=>narration[p.a])?'SILMA · offline':'Device voice'
   return '<div class="listenBar">'+
-    '<button class="primary" id="listenPage" onclick="speakReading()"><span aria-hidden="true">▶</span> Listen</button>'+
+    '<button class="primary" id="listenPage" onclick="toggleListening()"><span aria-hidden="true">▶</span> Listen</button>'+
     '<button id="stopPage" onclick="stopRecording()" hidden>Stop</button>'+
     '<select aria-label="Playback speed" id="pageRate" onchange="setReadingSpeed(this.value)">'+
     [0.7,0.85,1,1.15].map(n=>'<option value="'+n+'" '+(n===speed()?'selected':'')+'>'+n+'×</option>').join('')+'</select>'+
@@ -21,7 +21,7 @@ function setReadingSpeed(n){
   db.speechRate=Number(n)
   save()
   if(player)player.playbackRate=speed()
-  if(session?.device)startItem(session)
+  if(session?.device&&!session.paused)startItem(session)
 }
 function endListening(){
   session=null
@@ -32,6 +32,29 @@ function endListening(){
     $('#stopPage').hidden=true
     $('#listenPage').innerHTML='<span aria-hidden="true">▶</span> Listen'
   }
+}
+function toggleListening(){
+  const s=session
+  if(!s)return speakReading()
+  if(!s.paused){
+    s.paused=true
+    if(s.device){
+      // Some mobile engines cannot pause reliably. Resume from the start of this line.
+      s.attempt=null
+      speechSynthesis.cancel()
+    }else s.audio.pause()
+    $('#listenPage').textContent='Resume'
+    $('#listenStatus').textContent=s.device?'Paused · Resume repeats this line':'Paused'
+    return
+  }
+  s.paused=false
+  $('#listenPage').textContent='Pause'
+  if(s.device)return startItem(s)
+  $('#listenStatus').textContent=s.description
+  const attempt=s.attempt
+  s.audio.play().catch(()=>{
+    if(s===session&&attempt===s.attempt&&!s.paused)startItem(s)
+  })
 }
 function speakReading(){
   stopRecording()
@@ -50,7 +73,7 @@ function speakReading(){
   }
   session={queue,index:0,quran,audio:new Audio(),device:false}
   $('#stopPage').hidden=false
-  $('#listenPage').textContent='Replay'
+  $('#listenPage').textContent='Pause'
   startItem(session)
 }
 function startItem(s){
@@ -60,11 +83,11 @@ function startItem(s){
   const {p,src,text}=item
   const attempt=Symbol()
   s.attempt=attempt
-  const current=()=>session===s&&s.attempt===attempt
+  const current=()=>session===s&&s.attempt===attempt&&!s.paused
   const next=()=>{if(current()){s.index++;startItem(s)}}
   const status=$('#listenStatus')
   const describe=source=>{
-    status.textContent=source+' · '+(p.n?'Verse '+p.n:active.x.parts?'Sentence '+(p.order+1):'Passage '+(p.order+1))
+    status.textContent=s.description=source+' · '+(p.n?'Verse '+p.n:active.x.task?'Line '+(p.order+1):active.x.parts?'Sentence '+(p.order+1):'Passage '+(p.order+1))
   }
   main.querySelectorAll('.playingLine').forEach(el=>el.classList.remove('playingLine'))
   const line=main.querySelector('[data-sentence="'+p.order+'"]')||document.getElementById('verse'+(p.n||'part'+p.order))?.querySelector('p.ar')
@@ -80,6 +103,7 @@ function startItem(s){
     if(s.quran)return fail('Recitation unavailable. Check your internet connection and try again.')
     if(!window.speechSynthesis)return fail('No speech service available. Try a story with offline audio.')
     s.device=true
+    if(player===s.audio)player=null
     window.speechSynthesis.cancel()
     const u=new SpeechSynthesisUtterance(text)
     const voice=selectedVoice()

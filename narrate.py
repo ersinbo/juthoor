@@ -18,6 +18,7 @@ if __name__=='__main__':
     proc=subprocess.Popen([base/'.venv-silma/bin/python','-u',base/'scripts/silma_worker.py'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,env=env)
     try:
         for x in stories:
+            if '--dialogues' in sys.argv and not x.get('task'):continue
             for j,p in enumerate(x['parts']):
                 t=p['a']
                 path=out/filename(t)
