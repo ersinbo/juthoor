@@ -137,12 +137,15 @@ function searchable(list, render) {
   main.innerHTML +=
     '<input type="search" dir="auto" placeholder="Search Arabic or English" aria-label="Search"><div id="results"></div>';
   let input = $('main input');
-  let levels,longOnly
+  let levels,longOnly,offlineOnly
   if(list.some(x=>x.level)){
    input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels',...new Set(list.map(x=>x.level))].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
    levels=$('#readingLevels')
    if(list.some(x=>x.focus)){
    levels.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="longBeginner"> Longer beginner stories · A1 and A2</label>')
+   $('#longBeginner').parentElement.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="offlineAudio"> Offline narration</label>')
+   offlineOnly=$('#offlineAudio')
+   offlineOnly.onchange=filter
    longOnly=$('#longBeginner')
    longOnly.onchange=()=>{
     if(longOnly.checked)levels.firstElementChild.click()
@@ -160,7 +163,7 @@ function searchable(list, render) {
   function filter() {
     let q = norm(input.value.toLowerCase());
     const level=levels?.querySelector('[aria-pressed=true]').dataset.level
-    $('#results').innerHTML = list.filter(x => (!longOnly?.checked||x.focus)&&(!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
+    $('#results').innerHTML = list.filter(x => (!offlineOnly?.checked||offlineReading(x))&&(!longOnly?.checked||x.focus)&&(!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
       '<p>No matching entries.</p>'
   }
   input.oninput = filter;
@@ -184,7 +187,7 @@ function collection(t) {
     i,
     search: [x.en, x.ar, x.desc, ...(x.guide?[hadith[i].arabic,hadith[i].english.narrator,x.guide.aid,x.guide.incomplete?'':hadith[i].english.text,x.guide.note]:[]), practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
-    ar(x.ar)) + '<small>' + (x.guide?'<span class="hadithTopic">'+esc(x.desc)+'</span>':esc(x.desc)) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
+    ar(x.ar)) + '<small>' + (x.guide?'<span class="hadithTopic">'+esc(x.desc)+'</span>':esc(x.desc)) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(offlineReading(x)?' · Offline audio':'')+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
     ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
 }
 
@@ -350,7 +353,7 @@ function voiceOptions(){
 function audioSettings(){
   const box=document.createElement('section')
   box.className='panel audio-settings'
-  box.innerHTML='<h2>Arabic audio</h2><p>Stories labelled “SILMA” use synthetic Arabic narration cached for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
+  box.innerHTML='<h2>Arabic audio</h2><p>All 12 dialogues and stories marked “Offline audio” use synthetic Arabic narration by SILMA. The first online visit saves these recordings for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
     '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
     '<label>Device voice <select id="arabicVoice"></select></label>'+
     actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
@@ -679,7 +682,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vbfc0d6be23d9bd'
+const CACHE = 'juthoor-v863f606d4348c5'
 async function route() {
   stopRecording()
   clearPreview()

@@ -1,3 +1,6 @@
+function offlineReading(x){
+  return !!clips[x.id]||!!x.parts?.every(p=>narration[p.a])
+}
 // The queue belongs to one reading and one play action. Ignore late events after navigation.
 let session=null
 function listeningParts(){

@@ -137,3 +137,7 @@ for(const [i,g] of hadithGuide.entries()){
   assert(g.title && g.note && g.phrase && reports[i].arabic.includes(g.phrase))
   if(g.aid)assert(g.aid.length>80)
 }
+
+for(const story of conversations){
+  for(const p of story.parts)assert(narration[p.a],story.id+' missing offline dialogue audio')
+}

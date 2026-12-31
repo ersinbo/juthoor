@@ -2,7 +2,7 @@ let dialogues=[]
 function dialogueShelf(){
   const done=dialogues.filter(x=>db.pos[x.id]?.practised).length
   main.innerHTML=title('Everyday conversations')+
-    '<p>Practise a short exchange in Modern Standard Arabic. Pick a role, say your lines aloud, then reveal the Arabic to compare.</p>'+
+    '<p>Practise a short exchange in Modern Standard Arabic. Choose a role, say your lines aloud, then reveal the Arabic to compare. All 12 conversations include offline narration.</p>'+
     '<p class="muted">'+done+' of '+dialogues.length+' conversations practised · Each includes a reading question and a grammar question.</p>'
   searchable(dialogues.map(x=>({...x,search:[x.en,x.ar,x.task,x.level,x.english,x.body,practiceBank[x.id].topic].join(' ')})),
     x=>'<a class="item dialogueCard" href="#read/'+x.id+'">'+row('<strong>'+esc(x.en)+'</strong>',ar(x.ar))+

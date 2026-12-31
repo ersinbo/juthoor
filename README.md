@@ -88,7 +88,7 @@ Run `python3 narrate.py /path/to/Arabic_lute` with the local SILMA setup to rend
 
 ## Everyday conversations
 
-The 12 original Modern Standard Arabic dialogues use s26–s37. Each turn has a natural translation, a literal reading, and one record per Arabic word with a gloss, lemma, root when relevant, part of speech, zero-based natural English word positions and an explanation. Edit conversations.txt, run `python3 conversations.py`, then build the practice bank. Keep the IDs stable. Run `python3 dialogue_test.py URL` to verify both roles and all highlighted spans offline. Role-play uses English cue cards, including when the regular translation is hidden. It does not record the learner.
+The 12 original Modern Standard Arabic dialogues use s26–s37 and include 49 individually playable SILMA clips. Each turn has a natural translation, a literal reading, and one record per Arabic word with a gloss, lemma, root when relevant, part of speech, zero-based natural English word positions and an explanation. Edit conversations.txt, run `python3 conversations.py`, then build the practice bank. Keep the IDs stable. Run `python3 dialogue_test.py URL` to verify both roles and all highlighted spans offline. Role-play uses English cue cards, including when the regular translation is hidden. It does not record the learner.
 
 ## Nawawi reading notes
 
