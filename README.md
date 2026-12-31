@@ -21,7 +21,7 @@ The target repository is `ersinbo/juthoor`. Choose GitHub Actions under Settings
 
 ## Data
 
-The build uses build.py for approved resources and dictionary candidates, prepare.py for sentence analysis, corpus.py for verse-level grammar, recordings.py for checked recording locations and align.py for local English phrase alignment. Running the language models can take several minutes. The alignment script uses the desktop multilingual model on the supplied translations. Phrase links are automatic estimates. Ambiguous forms and low-confidence matches can fall back to dictionary lookup. English translations and Arabic source text remain unchanged.
+The build uses build.py for approved resources and dictionary candidates, prepare.py for sentence analysis, corpus.py for verse-level grammar, recordings.py for checked recording locations and align.py for local English phrase alignment. Running the language models can take several minutes. The alignment script uses the desktop multilingual model on the supplied translations. Phrase links are automatic estimates. Ambiguous forms and low-confidence matches can fall back to dictionary lookup. Source files retain their supplied Arabic and English texts. The reader distinguishes English study summaries from translations.
 
 Data notices are distributed with the site. See [Tanzil and QuranEnc](dist/NOTICE.txt), [Quranic Arabic Corpus](dist/ROOT-NOTICE.txt), [CAMeL morphology data](dist/dictionary-LICENSE.txt), [Noto Naskh Arabic](dist/fonts/LICENSE.txt) and [Hadith JSON](https://github.com/AhmedBaset/hadith-json/tree/v1.2.0). The deployed website needs only dist. Keep personal exports, caches, keys and model files outside this repository.
 
@@ -89,3 +89,7 @@ Run `python3 narrate.py /path/to/Arabic_lute` with the local SILMA setup to rend
 ## Everyday conversations
 
 The 12 original Modern Standard Arabic dialogues use s26–s37. Each turn has a natural translation, a literal reading, and one record per Arabic word with a gloss, lemma, root when relevant, part of speech, zero-based natural English word positions and an explanation. Edit conversations.txt, run `python3 conversations.py`, then build the practice bank. Keep the IDs stable. Run `python3 dialogue_test.py URL` to verify both roles and all highlighted spans offline. Role-play uses English cue cards, including when the regular translation is hidden. It does not record the learner.
+
+## Nawawi reading notes
+
+The supplied English dataset has missing passages in reports 6, 8, 9, 10, 16, 19, 25, 31, 33, 36, 37 and 40. For those reports, the reader displays a labelled English study summary with a link to the full reference. It does not use a summary as a translation for a saved word, an export or a phrase match. Original resources remain unchanged. The notes are language-learning aids. Use the linked editions when citing a report. Edit hadith-guide.txt and hadith-aids.txt, run `python3 hadith_guide.py` to validate all excerpts, and check with `python3 hadith_test.py URL`.

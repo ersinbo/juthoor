@@ -66,7 +66,9 @@ function library() {
     id: 'h' + i,
     en: 'Hadith ' + (i + 1),
     ar: 'الحديث ' + (i + 1),
-    desc: h.english.text.slice(0, 65) + '…'
+    desc: h.guide.title,
+    guide:h.guide,
+    hadithNumber:i+1
   }))]
 }
 
@@ -156,6 +158,7 @@ function collection(t) {
     quran: 'Qur’an',
     hadith: 'Nawawi’s Forty'
   } [t]) + credit(t[0]);
+  if(t==='hadith')main.innerHTML+='<p>Search by number, topic or Arabic wording. Open a reading for a short language note and a link to the full reference.</p>'
   if(t==='samples'){
     const done=samples.filter(x=>db.pos[x.id]?.practised).length
     main.innerHTML+='<p>Start with A1 for short, everyday sentences. B1–B2 introduce longer stories, and C1–C2 explore style and inference.</p>'+
@@ -164,10 +167,18 @@ function collection(t) {
   searchable(library().filter(x => !x.task&&x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
     ...x,
     i,
-    search: [x.en, x.ar, x.desc, practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
+    search: [x.en, x.ar, x.desc, ...(x.guide?[hadith[i].arabic,hadith[i].english.narrator,x.guide.aid,x.guide.incomplete?'':hadith[i].english.text,x.guide.note]:[]), practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
-    ar(x.ar)) + '<small>' + esc(x.desc) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
+    ar(x.ar)) + '<small>' + (x.guide?'<span class="hadithTopic">'+esc(x.desc)+'</span>':esc(x.desc)) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
     ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
+}
+
+function hadithNote(x){
+  if(!x.guide)return ''
+  return '<aside class="guide"><details><summary>Language note · '+esc(x.guide.title)+'</summary>'+
+    '<p class="ar" dir="rtl" lang="ar">'+esc(x.guide.phrase)+'</p><p>'+esc(x.guide.note)+'</p>'+
+    (x.guide.aid&&!x.guide.incomplete&&!db.hide?'<strong>Study summary</strong><p>'+esc(x.guide.aid)+'</p>':'')+'</details>'+
+    '<a href="https://sunnah.com/nawawi40:'+x.hadithNumber+'" target="_blank" rel="noopener noreferrer">Read Hadith '+x.hadithNumber+' on Sunnah.com</a></aside>'
 }
 
 function credit(k) {
@@ -196,14 +207,19 @@ async function reader(id, seq) {
   } else {
     let h = k === 'h' ? hadith[i] : null,
       txt = h ? h.arabic : x.body,
-      en = h ? h.english.narrator + ' ' + h.english.text : x.english;
+      en = h ? (h.guide.incomplete?h.guide.aid:[h.english.narrator,h.english.text].join(' ').replace(/\s+/g,' ').replace(/ +([.,?!])/g,'$1').trim()) : x.english;
     parts = (txt.match(/(?:\S+\s*){1,100}/g) || []).map((a, j) => ({
       a,
-      b: en
+      b: h?.guide.incomplete?'':en,
+      summary:h?.guide.incomplete?en:null
     }))
   }
   if(!x.parts)await annotate(id, parts);
-  for(const p of parts)p.info=syntaxPart(p)
+  for(const p of parts){
+    // Position hints in align.json target the original translation only.
+    if(p.summary)for(const a of p.info)delete a.phrase
+    p.info=syntaxPart(p)
+  }
   if (seq !== token) return
   const pages = k==='f'?adaptivePages(parts):paginate(parts)
   active = {
@@ -264,15 +280,15 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
-      '<h2 dir="auto">' + esc(x.en) + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
+      '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    listenBar() + readerTools() + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.task?dialoguePage:gradedPage).join('') : (db
+    listenBar() + readerTools() + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.task?dialoguePage:gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
-        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
+        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k,k==='h'&&db.continuous&&v.order>0) +
       '</section>').join('')) + (db.continuous||page===pages.length-1?practiceBlock(x):'') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
@@ -287,7 +303,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
+  location.hash = active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
 }
 
 function resizeText(n) {
@@ -652,7 +668,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-va5c842f36889cf'
+const CACHE = 'juthoor-vf307071f742399'
 async function route() {
   stopRecording()
   clearPreview()
@@ -671,7 +687,7 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h, graded, fiqh, practice, conversations] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice','conversations'].map(load));
+      let [s, c, h, graded, fiqh, practice, conversations, guide] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice','conversations','hadith-guide'].map(load));
       practiceBank=practice
       dialogues=conversations.map(x=>({...x,body:x.parts.map(p=>p.a).join('\n'),english:x.parts.map(p=>p.b).join(' '),desc:x.level+' · '+x.parts.length+' lines · '+practice[x.id].topic}))
       fiqhBooks=buildFiqh(fiqh)
@@ -692,7 +708,7 @@ async function route() {
         samples.push({...story,body,english:story.parts.map(p=>p.b).join(' '),desc:story.level+' · '+band+' · '+tokensOf(body).length+' words'+(story.focus?' · '+story.focus.join(' / '):'')})
       }
       chapters = c;
-      hadith = h.hadiths
+      hadith = h.hadiths.map((v,i)=>({...v,guide:guide[i]}))
     }
     if (seq !== token) return
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);

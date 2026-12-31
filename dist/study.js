@@ -410,7 +410,7 @@ function highlightTranslation(el){
  const natural=section.querySelector('.naturalLine p'+scope+',details:not(.literalLine) > p[lang="en"]')
  const literal=section.querySelector('.literalLine p'+scope)
  for(const line of [natural,literal]){
-  if(!line)continue
+  if(!line || (part.summary&&line===natural))continue
   if(line===literal&&!part.literal){
    const arabic=tokensOf(part.a)
    const spans=part.info.map((x,i)=>(x.gloss||x.phrase||'').trim()||'['+arabic[i]+']')

@@ -131,3 +131,9 @@ for(const [sentence,file] of Object.entries(narration)){
   assert(fs.statSync('dist/'+file).size>=5000,file)
 }
 console.log(Object.keys(bank).length*2,'practice questions,',Object.keys(narration).length,'offline sentences')
+const hadithGuide=read('hadith-guide'), reports=read('nawawi40').hadiths
+assert.equal(hadithGuide.length,reports.length)
+for(const [i,g] of hadithGuide.entries()){
+  assert(g.title && g.note && g.phrase && reports[i].arabic.includes(g.phrase))
+  if(g.aid)assert(g.aid.length>80)
+}

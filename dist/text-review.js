@@ -404,16 +404,17 @@ async function textReview(fromReader=false){
 function glossLine(words){
  return words.map(w=>w.meaning?.trim()||'['+w.word+']').join(' · ')
 }
-function translationView(v,k){
+function translationView(v,k,omitNatural=false){
  if(db.hide)return ''
- const natural=v.b?'<p lang="en" dir="ltr">'+esc(v.b)+'</p>':''
+ const natural=(v.summary||v.b)&&!omitNatural?'<p lang="en" dir="ltr">'+esc(v.summary||v.b)+'</p>':''
  const draft=v.literal||glossLine(tokensOf(v.a).map((word,i)=>{
   const a=v.info?.[i]
   return {word,meaning:a?.gloss||a?.phrase}
  }))
  const label=v.literal?'Literal English':'Word-by-word draft'
  const literal=draft?'<details class="literalLine"'+(k==='u'?' open':'')+'><summary>'+label+'</summary><p dir="ltr" lang="en">'+esc(draft)+'</p></details>':''
- return (k==='h'&&natural?'<details open><summary>Full hadith translation</summary>'+natural+'</details>':
+ return (k==='h'&&natural?'<details open class="hadithEnglish"><summary>'+(v.summary?'English study summary':'Full hadith translation')+'</summary>'+
+  (v.summary?'<p class="muted">Juthoor’s summary of the Arabic. For the full wording, follow the Sunnah.com link above.</p>':'')+natural+'</details>':
   natural?'<div class="naturalLine"><small>Natural English</small>'+natural+'</div>':'')+literal+
   (v.notes?'<details><summary>Translator notes</summary>'+esc(v.notes)+'</details>':'')
 }
