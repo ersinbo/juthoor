@@ -1,0 +1,626 @@
+{
+  "s0": {
+    "topic": "Words from one root",
+    "phrase": "كَتَبَ الْكَاتِبُ كِتَابًا",
+    "questions": [
+      {
+        "prompt": "What did the student read about?",
+        "choices": [
+          "Arabic",
+          "The history of libraries",
+          "How to write a novel"
+        ],
+        "explain": "Look for عَنِ after the description of the new book. It introduces the topic, the Arabic language."
+      },
+      {
+        "prompt": "Which word names the person doing the writing?",
+        "choices": [
+          "الْكَاتِبُ",
+          "كَتَبَ",
+          "كِتَابًا"
+        ],
+        "explain": "All three share ك ت ب. The verb tells you what happened, the writer is the subject, and the book is the object. Notice the long vowel after ك in كَاتِب."
+      }
+    ]
+  },
+  "s1": {
+    "topic": "Locating a scene",
+    "phrase": "تَحْتَ الشَّجَرَةِ",
+    "questions": [
+      {
+        "prompt": "What did Layla do after sitting down?",
+        "choices": [
+          "She read a short story.",
+          "She picked flowers.",
+          "She planted a tree."
+        ],
+        "explain": "The verb وَقَرَأَتْ adds a second action to جَلَسَتْ. Both verbs describe Layla."
+      },
+      {
+        "prompt": "Which phrase places Layla beneath something?",
+        "choices": [
+          "تَحْتَ الشَّجَرَةِ",
+          "إِلَى الْحَدِيقَةِ",
+          "فِي الصَّبَاحِ"
+        ],
+        "explain": "تَحْتَ means “under”. The noun naming the landmark follows in the genitive, with a final kasra here. The other phrases tell you where she went and when."
+      }
+    ]
+  },
+  "s2": {
+    "topic": "My key, my bag",
+    "phrase": "أَيْنَ مِفْتَاحِي",
+    "questions": [
+      {
+        "prompt": "Where does Sami’s mother tell him to look?",
+        "choices": [
+          "In the door",
+          "Inside his bag",
+          "Under a book"
+        ],
+        "explain": "The last line gives the location, فِي الْبَابِ. The bag contains three other things."
+      },
+      {
+        "prompt": "What does the final ي add to مِفْتَاحِي?",
+        "choices": [
+          "My",
+          "His",
+          "Two"
+        ],
+        "explain": "Attach ـِي to مِفْتَاح to say “my key”. You can hear the same long ī in أُمِّي, “my mother”, and حَقِيبَتِي, “my bag”."
+      }
+    ]
+  },
+  "s3": {
+    "topic": "Two halves",
+    "phrase": "نَقْسِمُهَا نِصْفَيْنِ",
+    "questions": [
+      {
+        "prompt": "Which drink does the narrator order?",
+        "choices": [
+          "Mint tea",
+          "Coffee without sugar",
+          "Tea with milk"
+        ],
+        "explain": "The narrator switches to أَنَا before ordering. The coffee belongs to the sister."
+      },
+      {
+        "prompt": "What tells you that the single piece becomes two halves?",
+        "choices": [
+          "The ending of نِصْفَيْنِ",
+          "The prefix of نَقْسِمُ",
+          "The ending of نَقْسِمُهَا"
+        ],
+        "explain": "نِصْف means “half”. The dual ending ـَيْنِ marks two here. In نَقْسِمُهَا the initial نـ means “we” and ـهَا refers to the piece."
+      }
+    ]
+  },
+  "s4": {
+    "topic": "A sound under the seat",
+    "phrase": "صَوْتًا ضَعِيفًا",
+    "questions": [
+      {
+        "prompt": "Where did the kitten fall asleep that evening?",
+        "choices": [
+          "In Maryam’s shoe",
+          "Under a bus seat",
+          "Inside a shopping bag"
+        ],
+        "explain": "The seat is where Maryam first heard the kitten. The story changes location before the evening scene."
+      },
+      {
+        "prompt": "Why do both words in صَوْتًا ضَعِيفًا end in ـًا?",
+        "choices": [
+          "The adjective agrees with the object.",
+          "Both are separate actions.",
+          "They describe two sounds."
+        ],
+        "explain": "صَوْتًا is the indefinite object of “she heard”. Its adjective follows it and shares its masculine singular form, indefiniteness and accusative case."
+      }
+    ]
+  },
+  "s5": {
+    "topic": "Prices and the dual",
+    "phrase": "بِدِرْهَمَيْنِ",
+    "questions": [
+      {
+        "prompt": "How much money is left after buying bread and tomatoes?",
+        "choices": [
+          "Five dirhams",
+          "Three dirhams",
+          "Seven dirhams"
+        ],
+        "explain": "The narrator starts with ten and spends two on bread and three on tomatoes. The story leaves the flower purchase open."
+      },
+      {
+        "prompt": "How does the narrator express the price of the bread?",
+        "choices": [
+          "بِدِرْهَمَيْنِ",
+          "بِدِرْهَمٍ",
+          "بِثَلَاثَةِ دَرَاهِمَ"
+        ],
+        "explain": "The attached بِـ introduces the price and takes the genitive. The dual form دِرْهَمَيْنِ already expresses two, so no separate numeral is needed."
+      }
+    ]
+  },
+  "s6": {
+    "topic": "Following pronouns",
+    "phrase": "فِي جَيْبِهِ",
+    "questions": [
+      {
+        "prompt": "Why does Nabil reach for his phone?",
+        "choices": [
+          "The note reminds him to call his sister.",
+          "He wants to return the coat.",
+          "He needs to photograph a price tag."
+        ],
+        "explain": "The message was already in the second-hand coat, but it makes Nabil think about a month of silence in his own family."
+      },
+      {
+        "prompt": "What does the ending ـهِ on جَيْبِهِ express?",
+        "choices": [
+          "A relationship to the owner or item",
+          "A plural number of pockets",
+          "Movement towards the pocket"
+        ],
+        "explain": "The attached pronoun means “his” or “its”. Here the pocket belongs to the coat Nabil just bought. The preceding فِي supplies the meaning “in”."
+      }
+    ]
+  },
+  "s7": {
+    "topic": "Two actions at once",
+    "phrase": "وَنَحْنُ نُشَاهِدُ",
+    "questions": [
+      {
+        "prompt": "Why do the neighbours gather on their balconies?",
+        "choices": [
+          "They can follow the match on the radio.",
+          "They are waiting for an electrician.",
+          "They want to see the stadium."
+        ],
+        "explain": "One neighbour turns up the radio. Even when the lights return, the listeners stay together outside."
+      },
+      {
+        "prompt": "What is the match clause doing in the opening sentence?",
+        "choices": [
+          "Describing what was happening when the power failed",
+          "Giving the reason for the power failure",
+          "Predicting what will happen next"
+        ],
+        "explain": "The circumstantial و connects the outage to an action already in progress. وَنَحْنُ نُشَاهِدُ is naturally rendered as “while we were watching”."
+      }
+    ]
+  },
+  "s8": {
+    "topic": "Expressing a limited purpose",
+    "phrase": "إِلَّا لِتَعْلِيقِ رَفٍّ وَاحِدٍ",
+    "questions": [
+      {
+        "prompt": "What problem surprises the organisers?",
+        "choices": [
+          "They run out of storage space.",
+          "Nobody donates anything.",
+          "All the tools break."
+        ],
+        "explain": "Loss and damage are initial fears. The actual difficulty comes from the generosity of the donors."
+      },
+      {
+        "prompt": "What does the combination of لَمْ and إِلَّا emphasise?",
+        "choices": [
+          "Salma has just one use for the drill.",
+          "Salma never needs a drill.",
+          "Salma has several shelves to put up."
+        ],
+        "explain": "The negative opening is narrowed by إِلَّا, “except”. In natural English Salma “only” needs the drill to put up one shelf."
+      }
+    ]
+  },
+  "s9": {
+    "topic": "Verbs after أَنْ",
+    "phrase": "أَنْ يَصِفُوا مَدِينَتَهُمْ",
+    "questions": [
+      {
+        "prompt": "How does Hind fill a page about a single street?",
+        "choices": [
+          "By listening to a succession of sounds",
+          "By counting the houses",
+          "By interviewing the bread seller"
+        ],
+        "explain": "The doors, the vendor and the footsteps all reach her through the window while her eyes are closed."
+      },
+      {
+        "prompt": "Which form changes to يَصِفُوا after أَنْ?",
+        "choices": [
+          "يَصِفُونَ",
+          "يَصِفُ",
+          "وَصَفُوا"
+        ],
+        "explain": "The plural present verb loses its final ن in the subjunctive after أَنْ. The وا still points to the students as the people doing the describing."
+      }
+    ]
+  },
+  "s10": {
+    "topic": "A turn in the argument",
+    "phrase": "غَيْرَ أَنَّ قَائِلَهَا",
+    "questions": [
+      {
+        "prompt": "How does the translator keep the surprise intact?",
+        "choices": [
+          "He changes the punctuation.",
+          "He adds an explanatory footnote.",
+          "He deletes the phrase."
+        ],
+        "explain": "The translator keeps the three words and changes what follows them, leaving readers to discover the irony."
+      },
+      {
+        "prompt": "What relationship does غَيْرَ أَنَّ signal here?",
+        "choices": [
+          "Contrast",
+          "Purpose",
+          "Chronological order"
+        ],
+        "explain": "The literal meaning is clear, yet the speaker intends its opposite. Read the expression as a unit meaning “however” or “yet”."
+      }
+    ]
+  },
+  "s11": {
+    "topic": "Negating a past event",
+    "phrase": "لَمْ يَعْتَرِضْ أَحَدٌ",
+    "questions": [
+      {
+        "prompt": "What does the pharmacist discover about the bench?",
+        "choices": [
+          "It made a long walk manageable.",
+          "It belonged to a customer.",
+          "It blocked the pharmacy entrance."
+        ],
+        "explain": "An elderly customer rested there halfway to the pharmacy. His stops were brief enough to escape notice."
+      },
+      {
+        "prompt": "When does the lack of objection belong?",
+        "choices": [
+          "When the council made its decision",
+          "At some unspecified future date",
+          "At every council meeting"
+        ],
+        "explain": "لَمْ gives the following imperfect verb a negative past meaning and puts it in the jussive. The final sukūn in يَعْتَرِضْ is visible here."
+      }
+    ]
+  },
+  "s12": {
+    "topic": "A passive construction",
+    "phrase": "مِقْيَاسٌ يُعَوَّلُ عَلَيْهِ",
+    "questions": [
+      {
+        "prompt": "What explains the scale of the path on the map?",
+        "choices": [
+          "The many stories connected with it",
+          "Its true physical length",
+          "Its position north of the village"
+        ],
+        "explain": "Grandfather repeatedly stops on a short walk to tell stories. His drawing gives more space to places rich in memories."
+      },
+      {
+        "prompt": "Which translation best captures يُعَوَّلُ عَلَيْهِ?",
+        "choices": [
+          "That can be relied on",
+          "That draws the map",
+          "That points north"
+        ],
+        "explain": "The passive verb leaves the person relying on the scale unnamed. The pronoun in عَلَيْهِ refers back to مِقْيَاسٌ, giving the sense “a reliable scale”."
+      }
+    ]
+  },
+  "s13": {
+    "topic": "Imagining a reaction",
+    "phrase": "لَوْ قِيلَ لِصَانِعِ السَّاعَاتِ",
+    "questions": [
+      {
+        "prompt": "What does the final question challenge?",
+        "choices": [
+          "Whether filling every saved minute is a gain",
+          "Whether clocks can measure seconds",
+          "Whether people still repair watches"
+        ],
+        "explain": "The watchmaker’s patience sets up a question about how we use the minutes that new tools give us."
+      },
+      {
+        "prompt": "How should the opening لَوْ قِيلَ be read?",
+        "choices": [
+          "If someone were to say",
+          "As soon as he said",
+          "Because they said"
+        ],
+        "explain": "لَوْ frames an imagined situation. قِيلَ is passive, literally “it were said”. The لَـ in لَاسْتَغْرَبَ introduces the imagined response."
+      }
+    ]
+  },
+  "s14": {
+    "topic": "A quiet house",
+    "phrase": "وَالْبَيْتُ هَادِئٌ",
+    "questions": [
+      {
+        "prompt": "Why does Dad look down at the narrator’s feet?",
+        "choices": [
+          "The narrator is wearing the missing shoes.",
+          "He has dropped a key.",
+          "The floor is wet."
+        ],
+        "explain": "Dad’s glance gives the answer before the narrator realises where the shoes are."
+      },
+      {
+        "prompt": "Which word describes the house as quiet?",
+        "choices": [
+          "هَادِئٌ",
+          "الْبَيْتُ",
+          "أَفْتَحُ"
+        ],
+        "explain": "الْبَيْتُ هَادِئٌ is a complete sentence. Arabic needs no separate present-tense word for “is” here. Compare الْبَيْتُ الْهَادِئُ, “the quiet house”."
+      }
+    ]
+  },
+  "s15": {
+    "topic": "Talking about routines",
+    "phrase": "كُلَّ يَوْمِ جُمُعَةٍ",
+    "questions": [
+      {
+        "prompt": "What does the narrator bring back from the neighbour’s home?",
+        "choices": [
+          "A plate of olives",
+          "A bag of flour",
+          "A fifth loaf"
+        ],
+        "explain": "The hot loaf goes to the neighbour. The olives travel back and become part of the family meal."
+      },
+      {
+        "prompt": "How often does Mum make bread in the opening line?",
+        "choices": [
+          "Every Friday",
+          "Every morning",
+          "Only on this Friday"
+        ],
+        "explain": "كُلَّ means “every” in this time expression. يَوْمِ جُمُعَةٍ identifies the recurring day. Shorten it to كُلَّ يَوْمٍ and the meaning becomes “every day”."
+      }
+    ]
+  },
+  "s16": {
+    "topic": "A pair of cups",
+    "phrase": "وَكُوبَيْنِ مِنَ الْمَاءِ",
+    "questions": [
+      {
+        "prompt": "What makes the narrator start counting again?",
+        "choices": [
+          "The moving light turns out to be a plane.",
+          "A cloud covers the moon.",
+          "The brother spills his water."
+        ],
+        "explain": "Listening reveals the engine of a plane. The second count includes only stars."
+      },
+      {
+        "prompt": "Which part of كُوبَيْنِ tells us how many cups they carry?",
+        "choices": [
+          "ـَيْنِ",
+          "كُو",
+          "The initial ك"
+        ],
+        "explain": "The dual ending marks two cups. They are the object of نَحْمِلُ, so the form ends in ـَيْنِ. As a subject the same pair would be كُوبَانِ."
+      }
+    ]
+  },
+  "s17": {
+    "topic": "Saying who has something",
+    "phrase": "لِجَدِّي دَفْتَرٌ أَزْرَقُ",
+    "questions": [
+      {
+        "prompt": "What do the three words in the notebook share?",
+        "choices": [
+          "The letters ع ل م",
+          "The same first letter",
+          "The same number of letters"
+        ],
+        "explain": "Knowledge, teacher and “I learn” are connected by the root ع ل م. Added letters change how the root is used."
+      },
+      {
+        "prompt": "Who owns the blue notebook?",
+        "choices": [
+          "The narrator’s grandfather",
+          "The narrator’s teacher",
+          "The narrator"
+        ],
+        "explain": "لِـ introduces the owner. لِجَدِّي literally means “to my grandfather”. With the thing possessed following it, the natural translation is “My grandfather has …”."
+      }
+    ]
+  },
+  "s18": {
+    "topic": "Adjectives in a sentence",
+    "phrase": "الْأَرْضُ جَافَّةٌ",
+    "questions": [
+      {
+        "prompt": "What changes by the following morning?",
+        "choices": [
+          "Three birds gather at the dish.",
+          "The dish is in the sun.",
+          "The first bird still cannot fly."
+        ],
+        "explain": "One bird drinks and flies away. By the next morning several birds have found the water."
+      },
+      {
+        "prompt": "Why does جَافَّةٌ have a feminine ending?",
+        "choices": [
+          "الْأَرْضُ is grammatically feminine.",
+          "The narrator is speaking to a sister.",
+          "The phrase refers to several places."
+        ],
+        "explain": "الْأَرْضُ is feminine even though it has no final ة. The adjective agrees with it. Compare the masculine pair الْيَوْمُ حَارٌّ at the start of the same line."
+      }
+    ]
+  },
+  "s19": {
+    "topic": "Setting the scene",
+    "phrase": "كُنَّا نُعِدُّ مَائِدَةَ الْإِفْطَارِ",
+    "questions": [
+      {
+        "prompt": "Why are there seven plates from the start on the second day?",
+        "choices": [
+          "The family expects the neighbour to join them.",
+          "One plate is reserved for soup.",
+          "A plate broke the previous evening."
+        ],
+        "explain": "The seventh place was added after the unexpected visit. Setting it early the next day suggests the guest is expected."
+      },
+      {
+        "prompt": "What is the best rendering of كُنَّا نُعِدُّ here?",
+        "choices": [
+          "We were preparing",
+          "We will prepare",
+          "We have just finished"
+        ],
+        "explain": "كُنَّا places the scene in the past. The following imperfect verb نُعِدُّ presents the preparation as an activity in progress before the knock at the door."
+      }
+    ]
+  },
+  "s20": {
+    "topic": "Giving a reason for going",
+    "phrase": "لِتَشْتَرِيَ حَلِيبًا وَبَيْضًا",
+    "questions": [
+      {
+        "prompt": "Why does Nur return to the shop the first time?",
+        "choices": [
+          "To give back extra change",
+          "To buy bread",
+          "To exchange the eggs"
+        ],
+        "explain": "Milk and eggs cost nine dirhams. Nur pays ten and receives two back, so she returns one. Bread explains the later trip."
+      },
+      {
+        "prompt": "What does the initial لِـ in لِتَشْتَرِيَ express?",
+        "choices": [
+          "The purpose of the trip",
+          "The price of the milk",
+          "The time of the trip"
+        ],
+        "explain": "This لِـ means “in order to”. The following verb is subjunctive, with a final fatḥa on the ي. Nur went to the shop to buy milk and eggs."
+      }
+    ]
+  },
+  "s21": {
+    "topic": "A shared grandfather",
+    "phrase": "لِزِيَارَةِ جَدِّهِمَا",
+    "questions": [
+      {
+        "prompt": "Which clue helps the children find the right path?",
+        "choices": [
+          "The sound of running water",
+          "A sign in the field",
+          "Their grandfather calling out"
+        ],
+        "explain": "Layla asks Omar to listen. They hear water behind the trees on the left and return to the fork."
+      },
+      {
+        "prompt": "Who is included in the ending ـهِمَا of جَدِّهِمَا?",
+        "choices": [
+          "Omar and Layla",
+          "Omar alone",
+          "All the villagers"
+        ],
+        "explain": "The dual pronoun refers to exactly two people. Compare أُخْتِهِ, “his sister”, with جَدِّهِمَا, “their grandfather”."
+      }
+    ]
+  },
+  "s22": {
+    "topic": "Counting seeds",
+    "phrase": "ثَلَاثَ بَذْرَاتٍ",
+    "questions": [
+      {
+        "prompt": "When does a green shoot first appear above the soil?",
+        "choices": [
+          "On the fourth morning",
+          "On the first evening",
+          "On the second morning"
+        ],
+        "explain": "The first two entries report no visible change. The narrator waits and draws the shoot on the fourth morning."
+      },
+      {
+        "prompt": "Why is the number written ثَلَاثَ with بَذْرَاتٍ?",
+        "choices": [
+          "The singular بَذْرَة is feminine.",
+          "The seeds are green.",
+          "The teacher is a woman."
+        ],
+        "explain": "With three through ten, the numeral takes the opposite grammatical gender to the singular noun. Compare ثَلَاثَ بَذْرَاتٍ with ثَلَاثَةَ أَقْلَامٍ, “three pens”."
+      }
+    ]
+  },
+  "s23": {
+    "topic": "Colour and agreement",
+    "phrase": "سَفِينَةٍ بَيْضَاءَ",
+    "questions": [
+      {
+        "prompt": "How does Amina check whether the girl knows the book?",
+        "choices": [
+          "She asks about the ship’s colour.",
+          "She asks for a name on the cover.",
+          "She asks where the book was printed."
+        ],
+        "explain": "The girl identifies the white ship and even mentions a black cat, a detail that interests Amina."
+      },
+      {
+        "prompt": "Which word describes the ship?",
+        "choices": [
+          "بَيْضَاءَ",
+          "أَزْرَقَ",
+          "صَغِيرًا"
+        ],
+        "explain": "سَفِينَة is feminine, so the adjective is بَيْضَاء. The masculine أَزْرَق describes the sea. Both colour adjectives here take a fatḥa in the indefinite genitive because they are diptotes."
+      }
+    ]
+  },
+  "s24": {
+    "topic": "Who lives where?",
+    "phrase": "أَنَا أَسْكُنُ فِي الْمَدِينَةِ",
+    "questions": [
+      {
+        "prompt": "What does Grandma use to keep the book open?",
+        "choices": [
+          "The green stone",
+          "The black stone",
+          "A cup of tea"
+        ],
+        "explain": "Sara puts two stones in her pocket and gives Grandma the green one. Its weight keeps the wind from turning the pages."
+      },
+      {
+        "prompt": "Which form means “I live”?",
+        "choices": [
+          "أَسْكُنُ",
+          "تَسْكُنُ",
+          "جَدَّتِي"
+        ],
+        "explain": "The initial أَ marks the first-person singular here. In the next sentence تَسْكُنُ has جَدَّتِي as its subject, so it means “she lives”."
+      }
+    ]
+  },
+  "s25": {
+    "topic": "Tracing a pronoun",
+    "phrase": "وَانْكَسَرَتْ شَاشَتُهُ",
+    "questions": [
+      {
+        "prompt": "Why does the narrator reply with a photo of a plant?",
+        "choices": [
+          "The friends have already planted mint together.",
+          "The repaired phone needs testing.",
+          "The friend has lost his plant."
+        ],
+        "explain": "The invitation arrives on the repaired phone after the visit. The plant by the window shows what the friends have already done."
+      },
+      {
+        "prompt": "What does the final ـهُ in شَاشَتُهُ refer to?",
+        "choices": [
+          "The phone",
+          "The screen",
+          "The repair shop"
+        ],
+        "explain": "The screen belongs to هَاتِف, a masculine noun, so the suffix means “its”. The feminine verb form انْكَسَرَتْ agrees with the screen, شَاشَة."
+      }
+    ]
+  }
+}

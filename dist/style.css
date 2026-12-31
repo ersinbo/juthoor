@@ -128,3 +128,80 @@ dialog:has(#textReview){width:min(94%,760px)}
 .focusRoots summary{font-weight:600;font-size:15px;color:var(--accent)}
 .focusRoots a span{flex:1}
 .focusRoots bdi{font:23px/1.5 Naskh}
+
+/* Library and study surfaces */
+.libraryHeader .row{flex-wrap:nowrap}
+.libraryHeader button{white-space:nowrap}
+.hero{background-image:linear-gradient(90deg,#153f35 42%,transparent 68%),url(garden.svg);background-size:100% 100%,auto 100%;background-position:center,right center}
+.hero article{max-width:48%}
+.hero h2{font-size:clamp(2rem,4vw,3rem);margin:0;text-wrap:balance}
+.hero .ar{text-align:left;color:#f8dfab;line-height:1.55;font-size:2.1rem}
+.hero p{max-width:40ch;margin:9px 0 0}
+.hero .label{font-size:13px;letter-spacing:1.6px}
+.hero .ghost{color:white;background:#153f35;border:1px solid #ffffff85}
+.hero .actions{gap:10px}
+.grid.collections{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.collections .tile{padding:14px 14px 20px}
+.collections .ar{font-size:29px;padding:14px 3px;white-space:nowrap}
+.collections .tile:nth-child(4) .ar{background:#f1e4dc;color:#733e32}
+.privacy a{text-decoration:underline;text-underline-offset:3px}
+.tile:hover,.item:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 4px 14px #143d3010}
+:focus-visible{outline:3px solid #bc812c;outline-offset:3px}
+#readingLevels button[aria-pressed=true]{color:white}
+.listenBar,.answerList{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.listenBar{margin:16px 0 5px}
+.listenBar button,.listenBar select{padding:10px 12px;color:var(--ink);background:var(--soft);border:1px solid var(--line);min-height:42px}
+.listenBar .copyLink{background:transparent;margin-left:auto}
+.listenBar .primary{color:white;background:var(--accent)}
+.listenBar [hidden]{display:none}
+.listenBar button span{font-size:.8rem;margin-right:3px}
+#listenStatus{display:block;margin-bottom:8px}
+.playingLine{background:var(--soft);border-radius:4px;box-shadow:0 3px 0 #c59c50;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.reading .word{max-width:100%;overflow-wrap:anywhere}
+.readerHint{display:block;margin-top:3px}
+.practice{padding-top:24px}
+.practice h3{margin:0}
+.practice fieldset{margin:22px 0 0;padding:16px;min-width:0;border:1px solid var(--line);border-radius:14px}
+.practice legend{font-size:14px;color:var(--mute);font-weight:650;padding:0 6px}
+.practice .phrase{margin:0 0 10px;font-size:1.75rem;background:var(--soft);padding:4px 14px;border-radius:8px}
+.answerList button{text-align:start;font-size:1rem;font-weight:500;line-height:1.4;padding:10px 14px;border:1px solid var(--line);background:var(--card)}
+.answerList button[lang=ar]{font:normal 1.5rem/1.6 Naskh,serif}
+.answerList button[aria-pressed=true]{background:#fce7d7;border-color:#a75d21;color:#733e19}
+.solved button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.solved button{cursor:default}
+.explanation:not(:empty){margin-top:14px}
+.solved .explanation{border-left:3px solid var(--accent);padding-left:12px}
+@media(max-width:1020px){
+  .grid.collections{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{background-size:100% 100%,57% auto;background-image:linear-gradient(90deg,#153f35 45%,transparent 74%),url(garden.svg)}
+  .hero article{max-width:55%}
+}
+@media(max-width:650px){
+  .hero{background-image:linear-gradient(0deg,transparent 17%,#153f35 37%),url(garden.svg);background-size:100% 100%,100% auto;background-position:center,center bottom;padding:22px 18px 43vw}
+  .hero article{max-width:100%}
+  .hero .actions,.listenBar{gap:6px}
+  .hero .btn{padding:11px 9px}
+  .grid.collections{grid-template-columns:1fr}
+  .collections .tile{display:grid;grid-template-columns:40% minmax(0,1fr);padding:12px}
+  .collections .ar{padding:12px 3px;font-size:24px;white-space:normal}
+  .readerHint span{display:none}
+  .listenBar button,.listenBar select{padding:8px}
+  .listenBar .copyLink{margin:0}
+  .practice fieldset{padding:12px}
+  .answerList button:not([lang=ar]){width:100%}
+}
+@media(max-width:370px){
+  .libraryHeader h1{font-size:25px}
+  .libraryHeader button{padding:11px}
+  .reading .actions{gap:6px}
+  .reading .actions button{padding:11px}
+}
+
+.punctuated{white-space:nowrap}
+.punctuated .word{white-space:normal}
+@media(max-width:600px){
+  .listenBar .copyLink{font-size:14px}
+  .listenBar select{max-width:31%}
+  .reading .row h2{max-width:100%;overflow-wrap:anywhere}
+  .reading .ar{overflow-wrap:anywhere}
+}

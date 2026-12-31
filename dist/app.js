@@ -77,33 +77,41 @@ function tile(x) {
 }
 
 function home() {
-  let x = library().find(x => x.id === db.last) || samples[0],
-    p = db.pos[x.id]
-  main.innerHTML = row(title('Your library'), actions('<small>'+library().length+' readings</small>',btn('+ Add text','textReview()','primary'))) +
-    '<div class="hero"><article><div class="label">' + (p ? 'Continue reading' : 'Start reading') +
-    '</div><div class="ar" style="text-align:left">' + esc(x.ar) + '</div><h2 dir="auto">' + esc(x.en) + '</h2>' + (p ?
-      '<div class="bar"><div style="width:' + Math.round((p.done ? 1 : p.page / p.total) * 100) + '%"></div></div>Page ' + (p
-        .page + 1) + ' of ' + p.total + '<br>' : '') + go(p ? 'Resume →' : 'Open reader →', 'read/' + x.id) +
-    '</article></div>' + row('<h2>Collections</h2>', go(due().length + ' due for review', 'review')) + '<div class="grid">' +
+  const all=library()
+  let x=all.find(v=>v.id===db.last)||samples[0]
+  if(db.pos[x.id]?.done&&x.id.startsWith('s')){
+    const sameLevel=samples.filter(v=>v.level===x.level&&!db.pos[v.id]?.done)
+    x=sameLevel[0]||x
+  }
+  const p=db.pos[x.id],dueCount=due().length
+  const lead=p?(p.done?'Read again':'Continue reading'):(x.level||'')+' · '+(practiceBank[x.id]?.topic||'Start reading')
+  main.innerHTML = '<div class="libraryHeader">'+row(title('Your library'),btn('+ Add text','textReview()','primary'))+'</div>'+
+    '<div class="hero"><article><div class="label">'+esc(lead)+'</div><h2 dir="auto">'+esc(x.en)+'</h2>'+
+    '<div class="ar" lang="ar">'+esc(x.ar)+'</div>'+
+    (p?'<div class="bar"><div style="width:'+Math.round((p.done?1:p.page/p.total)*100)+'%"></div></div>Page '+(p.page+1)+' of '+p.total:
+      '<p>Read in Arabic with English alongside. Select a word to hear it, explore its root or save it for review.</p>')+
+    actions(go(p?'Resume →':'Open reader →','read/'+x.id),go('Browse stories','samples','ghost'))+
+    '</article></div>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
+    '<div class="grid collections">'+
     [{
       id: 'samples',
       ar: 'نصوص قصيرة',
       en: 'Short readings',
-      desc: samples.length+' texts · A1–C2 · 12 longer beginner stories'
+      desc: samples.length+' stories · A1–C2 · Guided practice'
     }, {
       id:'fiqh',ar:'الْفِقْهُ الْأَكْبَرُ',en:'Towards al-Fiqh al-Akbar',desc:pathDone()+' / 31 complete · Adaptive reading'
     }, {
       id: 'quran',
       ar: 'القرآن الكريم',
       en: 'Qur’an',
-      desc: '114 surahs · English notes'
+      desc: '114 surahs · English translation'
     }, {
       id: 'hadith',
       ar: 'الأربعون النووية',
       en: 'Nawawi’s Forty',
       desc: '42 hadiths · Arabic & English'
     }].map(x => tile(x).replace('#read/', '#')).join('') + '</div>' + (db.texts.length ?
-      '<h2>My texts</h2><div class="grid">' + db.texts.map(tile).join('') + '</div>' : '') + progress()
+      '<h2>My texts</h2><div class="grid">' + db.texts.map(tile).join('') + '</div>' : '') + progress() + '<p class="muted privacy">Your library and progress stay in this browser. <a href="#settings">Download a backup</a> before changing devices or clearing site data.</p>'
 }
 
 function searchable(list, render) {
@@ -144,12 +152,17 @@ function collection(t) {
     quran: 'Qur’an',
     hadith: 'Nawawi’s Forty'
   } [t]) + credit(t[0]);
+  if(t==='samples'){
+    const done=samples.filter(x=>db.pos[x.id]?.practised).length
+    main.innerHTML+='<p>Start with A1 for short, everyday sentences. B1–B2 introduce longer stories, and C1–C2 explore style and inference.</p>'+
+      '<p class="muted">Practice completed for '+done+' of '+samples.length+' stories · Levels are approximate.</p>'
+  }
   searchable(library().filter(x => x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
     ...x,
     i,
-    search: [x.en, x.ar, x.desc, ...(x.focus||[]), i + 1].join(' ')
+    search: [x.en, x.ar, x.desc, practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
-    ar(x.ar)) + '<small>' + esc(x.desc) + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
+    ar(x.ar)) + '<small>' + esc(x.desc) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
     ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
 }
 
@@ -221,7 +234,7 @@ function focusRoots(x){
 }
 function gradedPage(parts){
   const line=key=>parts.map(p=>'<span data-part="'+p.order+'">'+esc(p[key])+'</span>').join(' ')
-  const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+renderArabic(p)).join(' ')
+  const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+'<span data-sentence="'+p.order+'">'+renderArabic(p)+'</span>').join(' ')
   return '<section data-page="'+parts[0].page+'"><p class="ar" lang="ar" dir="rtl">'+arabic+'</p>'+
     (db.hide||!parts[0].b?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
       (parts[0].literal?'<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>':''))+'</section>'
@@ -247,19 +260,20 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    readerTools() + focusRoots(x) + '<div id="stats"></div><small>Hover or use arrow keys for meanings. Click to pin a meaning. Enter opens details. Press 0–5 to rate.</small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
+    listenBar() + readerTools() + focusRoots(x) + '<div id="stats"></div><small class="readerHint">Select a word for its meaning, pronunciation and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
-      '</section>').join('')) + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
+      '</section>').join('')) + (db.continuous||page===pages.length-1?practiceBlock(x):'') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
     '</div></article>';
+  setupPractice()
   $('#stats').innerHTML = pageStats();
   scrollTo(0, 0);
   trackScroll()
@@ -268,7 +282,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = db.last.startsWith('f')?'fiqh':''
+  location.hash = db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
 }
 
 function resizeText(n) {
@@ -300,7 +314,7 @@ function voiceOptions(){
 function audioSettings(){
   const box=document.createElement('section')
   box.className='panel audio-settings'
-  box.innerHTML='<h2>Arabic audio</h2><p>The two original short readings use SILMA. New graded texts use your device’s Arabic voice. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
+  box.innerHTML='<h2>Arabic audio</h2><p>Stories labelled “SILMA” use synthetic Arabic narration cached for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
     '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
     '<label>Device voice <select id="arabicVoice"></select></label>'+
     actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
@@ -329,29 +343,6 @@ function speak(w,key=w,deviceOnly=false){
   u.rate=speed()
   u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Arabic speech unavailable. Check your device’s Arabic voices.')}
   speechSynthesis.speak(u)
-}
-function speakReading(){
-  const x=active.x
-  const parts=db.continuous?active.pages.flat():active.pages[page]
-  if(x.id.startsWith('q')){
-    const num=n=>String(n).padStart(3,'0')
-    const chapter=Number(x.id.slice(1))+1
-    const queue=parts.map(p=>'https://verses.quran.com/Alafasy/mp3/'+num(chapter)+num(p.n)+'.mp3')
-    if(chapter!==1&&chapter!==9&&parts[0].n===1&&parts[0].a.startsWith('بِسْمِ'))queue.unshift('https://verses.quran.com/Alafasy/mp3/001001.mp3')
-    stopRecording()
-    const audio=new Audio()
-    player=audio
-    function next(){
-      if(player!==audio||!queue.length)return
-      audio.src=queue.shift()
-      audio.playbackRate=speed()
-      audio.play().catch(()=>{if(player===audio)msg('Recitation unavailable. Check your connection.')})
-    }
-    audio.onended=next
-    next()
-    return
-  }
-  speak(parts.map(p=>p.a).join('\n'),x.id.startsWith('s')&&!x.parts?x.id:null)
 }
 dlg.addEventListener('close', stopRecording);
 function readings(w,a,lex){
@@ -553,7 +544,7 @@ function settings() {
       'db.dark=!db.dark;save();route()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
     '<div class="ar center">جذور اللغة العربية</div></div><div class="panel"><h2>Backup and transfer'+infoButton('Backup and transfer')+'</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
     btn('Download backup', 'backup()', 'primary') +
-    '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. New text imports are disabled.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
+    '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. Reviewed web texts with new IDs are added to your library.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
     credit('q') + credit('h') +
     '<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
   $('.panel').insertAdjacentHTML('beforeend', readerPrefs());
@@ -656,7 +647,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-va89dfb0630ff9a'
+const CACHE = 'juthoor-v5df377e5c5679b'
 async function route() {
   stopRecording()
   clearPreview()
@@ -675,7 +666,8 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h, graded, fiqh] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh'].map(load));
+      let [s, c, h, graded, fiqh, practice] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice'].map(load));
+      practiceBank=practice
       fiqhBooks=buildFiqh(fiqh)
       samples = s.map(([name, body], i) => ({
         id: 's' + i,

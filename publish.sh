@@ -7,6 +7,9 @@ if [[ ${1:-} == --rebuild ]]; then
     "$desktop/.venv311/bin/python" -B "$script" "$desktop"
   done
 fi
+node --check dist/listen.js
+node --check dist/practice.js
+node --check dist/narration.js
 node --check dist/syntax.js
 node --check dist/fiqh.js
 node --check dist/app.js

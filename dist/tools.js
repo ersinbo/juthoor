@@ -121,8 +121,7 @@ function readerTools() {
   const pages = active.pages
   return '<details class="readingTools"><summary>Reading options'+infoButton('Reading options')+'</summary>' + readerPrefs() + actions(btn('Review text & words','textReview(true)'),btn('Focus mode',
       'focusReader()'), btn(db.continuous ? 'Page mode' : 'Continuous reading', 'changeMode()'), btn('Export to Anki',
-      'anki(true)'), btn('Listen to page', 'speakReading()'), btn('Stop audio',
-      'stopRecording();window.speechSynthesis?.cancel()')) +
+      'anki(true)')) +
     '<label>Page <select class="pageSelect" onchange="jump(Number(this.value))">' + pages.map((ps, i) => '<option value="' +
       i + '" ' + (i === page ? 'selected' : '') + '>' + (i + 1) + (ps[0].n ? ' · verse ' + ps[0].n : '') + '</option>').join(
       '') + '</select></label> <label>Words per page <select onchange="repaginate(Number(this.value))">' + [60, 120, 240,
@@ -531,7 +530,7 @@ const helpText = new Map(Object.entries({
   'Page mode':'Divide the reading into pages and resume at the current section.',
   'Hide diacritics':'Hide vowel marks while reading. The original Arabic text is preserved.',
   'Show diacritics':'Restore the original vowel marks in this reading.',
-  'Listen to page':'Hear the current passage. The original two readings use SILMA, Qur’an pages stream Alafasy recitation and other passages use your selected Arabic voice.',
+  'Listen to page':'Hear the current passage. Readings with downloaded audio use SILMA, Qur’an pages stream Alafasy recitation and other passages use your selected Arabic voice.',
   'Stop audio':'Stop the current recording or device speech.',
   'Export to Anki':'Choose the levels and examples to include in a flashcard import file.',
   'Download CSV':'Download all saved vocabulary as a spreadsheet-compatible file.',

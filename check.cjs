@@ -85,3 +85,30 @@ graded.forEach((story,i)=>{
   assert(part.info.every(a=>a.gloss&&a.lemma&&a.pos))
  }
 })
+
+// Phrase anchors and narration keys must follow the actual, vocalised Arabic.
+const stories=Object.fromEntries(read('samples').map(([_,body],i)=>['s'+i,body]))
+const sentences=new Set()
+for(const x of graded){
+  stories[x.id]=x.parts.map(p=>p.a).join(' ')
+  for(const p of x.parts)sentences.add(p.a)
+}
+const bank=read('practice')
+assert.deepEqual(Object.keys(bank).sort(),Object.keys(stories).sort())
+for(const [id,lesson] of Object.entries(bank)){
+  assert(lesson.topic&&lesson.phrase&&stories[id].includes(lesson.phrase),id)
+  assert.equal(lesson.questions.length,2)
+  for(const q of lesson.questions){
+    assert(q.prompt&&q.explain&&q.choices.every(x=>x.trim()))
+    assert.equal(q.choices.length,3)
+    assert.equal(new Set(q.choices).size,3)
+  }
+}
+const narration=JSON.parse(fs.readFileSync('dist/narration.js','utf8').trim().slice('const narration='.length,-1))
+for(const [sentence,file] of Object.entries(narration)){
+  assert(sentences.has(sentence),sentence)
+  const hash=require('node:crypto').createHash('sha256').update(sentence).digest('hex').slice(0,16)
+  assert.equal(file,'speech/'+hash+'.mp3')
+  assert(fs.statSync('dist/'+file).size>=5000,file)
+}
+console.log(Object.keys(bank).length*2,'practice questions,',Object.keys(narration).length,'offline sentences')

@@ -143,7 +143,8 @@ function renderArabic(part) {
     return '<button class="word ' + (c ? 'saved level' + Number(c.rating) : '') + '" data-index="' + idx +
       '" onclick="pinWord(this)">' +
       (db.plain ? w.replace(/\p{M}/gu, '') : w) + '</button>'
-  })
+  }).replace(/(«|“)?(<button class="word [^>]+>[^<]+<\/button>)([؟،؛.!»”]+)?/gu,
+    (html,open,word,close)=>open||close?'<span class="punctuated">'+html+'</span>':word)
 }
 
 function grammarPanel(a) {
@@ -190,6 +191,7 @@ function progress() {
 let player
 
 function stopRecording() {
+  endListening()
   window.speechSynthesis?.cancel()
   if (player) {
     player.pause();

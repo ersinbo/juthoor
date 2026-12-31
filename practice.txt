@@ -1,0 +1,78 @@
+s0|Words from one root|كَتَبَ الْكَاتِبُ كِتَابًا
+What did the student read about?|Arabic|The history of libraries|How to write a novel|Look for عَنِ after the description of the new book. It introduces the topic, the Arabic language.
+Which word names the person doing the writing?|الْكَاتِبُ|كَتَبَ|كِتَابًا|All three share ك ت ب. The verb tells you what happened, the writer is the subject, and the book is the object. Notice the long vowel after ك in كَاتِب.
+s1|Locating a scene|تَحْتَ الشَّجَرَةِ
+What did Layla do after sitting down?|She read a short story.|She picked flowers.|She planted a tree.|The verb وَقَرَأَتْ adds a second action to جَلَسَتْ. Both verbs describe Layla.
+Which phrase places Layla beneath something?|تَحْتَ الشَّجَرَةِ|إِلَى الْحَدِيقَةِ|فِي الصَّبَاحِ|تَحْتَ means “under”. The noun naming the landmark follows in the genitive, with a final kasra here. The other phrases tell you where she went and when.
+s2|My key, my bag|أَيْنَ مِفْتَاحِي
+Where does Sami’s mother tell him to look?|In the door|Inside his bag|Under a book|The last line gives the location, فِي الْبَابِ. The bag contains three other things.
+What does the final ي add to مِفْتَاحِي?|My|His|Two|Attach ـِي to مِفْتَاح to say “my key”. You can hear the same long ī in أُمِّي, “my mother”, and حَقِيبَتِي, “my bag”.
+s3|Two halves|نَقْسِمُهَا نِصْفَيْنِ
+Which drink does the narrator order?|Mint tea|Coffee without sugar|Tea with milk|The narrator switches to أَنَا before ordering. The coffee belongs to the sister.
+What tells you that the single piece becomes two halves?|The ending of نِصْفَيْنِ|The prefix of نَقْسِمُ|The ending of نَقْسِمُهَا|نِصْف means “half”. The dual ending ـَيْنِ marks two here. In نَقْسِمُهَا the initial نـ means “we” and ـهَا refers to the piece.
+s4|A sound under the seat|صَوْتًا ضَعِيفًا
+Where did the kitten fall asleep that evening?|In Maryam’s shoe|Under a bus seat|Inside a shopping bag|The seat is where Maryam first heard the kitten. The story changes location before the evening scene.
+Why do both words in صَوْتًا ضَعِيفًا end in ـًا?|The adjective agrees with the object.|Both are separate actions.|They describe two sounds.|صَوْتًا is the indefinite object of “she heard”. Its adjective follows it and shares its masculine singular form, indefiniteness and accusative case.
+s5|Prices and the dual|بِدِرْهَمَيْنِ
+How much money is left after buying bread and tomatoes?|Five dirhams|Three dirhams|Seven dirhams|The narrator starts with ten and spends two on bread and three on tomatoes. The story leaves the flower purchase open.
+How does the narrator express the price of the bread?|بِدِرْهَمَيْنِ|بِدِرْهَمٍ|بِثَلَاثَةِ دَرَاهِمَ|The attached بِـ introduces the price and takes the genitive. The dual form دِرْهَمَيْنِ already expresses two, so no separate numeral is needed.
+s6|Following pronouns|فِي جَيْبِهِ
+Why does Nabil reach for his phone?|The note reminds him to call his sister.|He wants to return the coat.|He needs to photograph a price tag.|The message was already in the second-hand coat, but it makes Nabil think about a month of silence in his own family.
+What does the ending ـهِ on جَيْبِهِ express?|A relationship to the owner or item|A plural number of pockets|Movement towards the pocket|The attached pronoun means “his” or “its”. Here the pocket belongs to the coat Nabil just bought. The preceding فِي supplies the meaning “in”.
+s7|Two actions at once|وَنَحْنُ نُشَاهِدُ
+Why do the neighbours gather on their balconies?|They can follow the match on the radio.|They are waiting for an electrician.|They want to see the stadium.|One neighbour turns up the radio. Even when the lights return, the listeners stay together outside.
+What is the match clause doing in the opening sentence?|Describing what was happening when the power failed|Giving the reason for the power failure|Predicting what will happen next|The circumstantial و connects the outage to an action already in progress. وَنَحْنُ نُشَاهِدُ is naturally rendered as “while we were watching”.
+s8|Expressing a limited purpose|إِلَّا لِتَعْلِيقِ رَفٍّ وَاحِدٍ
+What problem surprises the organisers?|They run out of storage space.|Nobody donates anything.|All the tools break.|Loss and damage are initial fears. The actual difficulty comes from the generosity of the donors.
+What does the combination of لَمْ and إِلَّا emphasise?|Salma has just one use for the drill.|Salma never needs a drill.|Salma has several shelves to put up.|The negative opening is narrowed by إِلَّا, “except”. In natural English Salma “only” needs the drill to put up one shelf.
+s9|Verbs after أَنْ|أَنْ يَصِفُوا مَدِينَتَهُمْ
+How does Hind fill a page about a single street?|By listening to a succession of sounds|By counting the houses|By interviewing the bread seller|The doors, the vendor and the footsteps all reach her through the window while her eyes are closed.
+Which form changes to يَصِفُوا after أَنْ?|يَصِفُونَ|يَصِفُ|وَصَفُوا|The plural present verb loses its final ن in the subjunctive after أَنْ. The وا still points to the students as the people doing the describing.
+s10|A turn in the argument|غَيْرَ أَنَّ قَائِلَهَا
+How does the translator keep the surprise intact?|He changes the punctuation.|He adds an explanatory footnote.|He deletes the phrase.|The translator keeps the three words and changes what follows them, leaving readers to discover the irony.
+What relationship does غَيْرَ أَنَّ signal here?|Contrast|Purpose|Chronological order|The literal meaning is clear, yet the speaker intends its opposite. Read the expression as a unit meaning “however” or “yet”.
+s11|Negating a past event|لَمْ يَعْتَرِضْ أَحَدٌ
+What does the pharmacist discover about the bench?|It made a long walk manageable.|It belonged to a customer.|It blocked the pharmacy entrance.|An elderly customer rested there halfway to the pharmacy. His stops were brief enough to escape notice.
+When does the lack of objection belong?|When the council made its decision|At some unspecified future date|At every council meeting|لَمْ gives the following imperfect verb a negative past meaning and puts it in the jussive. The final sukūn in يَعْتَرِضْ is visible here.
+s12|A passive construction|مِقْيَاسٌ يُعَوَّلُ عَلَيْهِ
+What explains the scale of the path on the map?|The many stories connected with it|Its true physical length|Its position north of the village|Grandfather repeatedly stops on a short walk to tell stories. His drawing gives more space to places rich in memories.
+Which translation best captures يُعَوَّلُ عَلَيْهِ?|That can be relied on|That draws the map|That points north|The passive verb leaves the person relying on the scale unnamed. The pronoun in عَلَيْهِ refers back to مِقْيَاسٌ, giving the sense “a reliable scale”.
+s13|Imagining a reaction|لَوْ قِيلَ لِصَانِعِ السَّاعَاتِ
+What does the final question challenge?|Whether filling every saved minute is a gain|Whether clocks can measure seconds|Whether people still repair watches|The watchmaker’s patience sets up a question about how we use the minutes that new tools give us.
+How should the opening لَوْ قِيلَ be read?|If someone were to say|As soon as he said|Because they said|لَوْ frames an imagined situation. قِيلَ is passive, literally “it were said”. The لَـ in لَاسْتَغْرَبَ introduces the imagined response.
+s14|A quiet house|وَالْبَيْتُ هَادِئٌ
+Why does Dad look down at the narrator’s feet?|The narrator is wearing the missing shoes.|He has dropped a key.|The floor is wet.|Dad’s glance gives the answer before the narrator realises where the shoes are.
+Which word describes the house as quiet?|هَادِئٌ|الْبَيْتُ|أَفْتَحُ|الْبَيْتُ هَادِئٌ is a complete sentence. Arabic needs no separate present-tense word for “is” here. Compare الْبَيْتُ الْهَادِئُ, “the quiet house”.
+s15|Talking about routines|كُلَّ يَوْمِ جُمُعَةٍ
+What does the narrator bring back from the neighbour’s home?|A plate of olives|A bag of flour|A fifth loaf|The hot loaf goes to the neighbour. The olives travel back and become part of the family meal.
+How often does Mum make bread in the opening line?|Every Friday|Every morning|Only on this Friday|كُلَّ means “every” in this time expression. يَوْمِ جُمُعَةٍ identifies the recurring day. Shorten it to كُلَّ يَوْمٍ and the meaning becomes “every day”.
+s16|A pair of cups|وَكُوبَيْنِ مِنَ الْمَاءِ
+What makes the narrator start counting again?|The moving light turns out to be a plane.|A cloud covers the moon.|The brother spills his water.|Listening reveals the engine of a plane. The second count includes only stars.
+Which part of كُوبَيْنِ tells us how many cups they carry?|ـَيْنِ|كُو|The initial ك|The dual ending marks two cups. They are the object of نَحْمِلُ, so the form ends in ـَيْنِ. As a subject the same pair would be كُوبَانِ.
+s17|Saying who has something|لِجَدِّي دَفْتَرٌ أَزْرَقُ
+What do the three words in the notebook share?|The letters ع ل م|The same first letter|The same number of letters|Knowledge, teacher and “I learn” are connected by the root ع ل م. Added letters change how the root is used.
+Who owns the blue notebook?|The narrator’s grandfather|The narrator’s teacher|The narrator|لِـ introduces the owner. لِجَدِّي literally means “to my grandfather”. With the thing possessed following it, the natural translation is “My grandfather has …”.
+s18|Adjectives in a sentence|الْأَرْضُ جَافَّةٌ
+What changes by the following morning?|Three birds gather at the dish.|The dish is in the sun.|The first bird still cannot fly.|One bird drinks and flies away. By the next morning several birds have found the water.
+Why does جَافَّةٌ have a feminine ending?|الْأَرْضُ is grammatically feminine.|The narrator is speaking to a sister.|The phrase refers to several places.|الْأَرْضُ is feminine even though it has no final ة. The adjective agrees with it. Compare the masculine pair الْيَوْمُ حَارٌّ at the start of the same line.
+s19|Setting the scene|كُنَّا نُعِدُّ مَائِدَةَ الْإِفْطَارِ
+Why are there seven plates from the start on the second day?|The family expects the neighbour to join them.|One plate is reserved for soup.|A plate broke the previous evening.|The seventh place was added after the unexpected visit. Setting it early the next day suggests the guest is expected.
+What is the best rendering of كُنَّا نُعِدُّ here?|We were preparing|We will prepare|We have just finished|كُنَّا places the scene in the past. The following imperfect verb نُعِدُّ presents the preparation as an activity in progress before the knock at the door.
+s20|Giving a reason for going|لِتَشْتَرِيَ حَلِيبًا وَبَيْضًا
+Why does Nur return to the shop the first time?|To give back extra change|To buy bread|To exchange the eggs|Milk and eggs cost nine dirhams. Nur pays ten and receives two back, so she returns one. Bread explains the later trip.
+What does the initial لِـ in لِتَشْتَرِيَ express?|The purpose of the trip|The price of the milk|The time of the trip|This لِـ means “in order to”. The following verb is subjunctive, with a final fatḥa on the ي. Nur went to the shop to buy milk and eggs.
+s21|A shared grandfather|لِزِيَارَةِ جَدِّهِمَا
+Which clue helps the children find the right path?|The sound of running water|A sign in the field|Their grandfather calling out|Layla asks Omar to listen. They hear water behind the trees on the left and return to the fork.
+Who is included in the ending ـهِمَا of جَدِّهِمَا?|Omar and Layla|Omar alone|All the villagers|The dual pronoun refers to exactly two people. Compare أُخْتِهِ, “his sister”, with جَدِّهِمَا, “their grandfather”.
+s22|Counting seeds|ثَلَاثَ بَذْرَاتٍ
+When does a green shoot first appear above the soil?|On the fourth morning|On the first evening|On the second morning|The first two entries report no visible change. The narrator waits and draws the shoot on the fourth morning.
+Why is the number written ثَلَاثَ with بَذْرَاتٍ?|The singular بَذْرَة is feminine.|The seeds are green.|The teacher is a woman.|With three through ten, the numeral takes the opposite grammatical gender to the singular noun. Compare ثَلَاثَ بَذْرَاتٍ with ثَلَاثَةَ أَقْلَامٍ, “three pens”.
+s23|Colour and agreement|سَفِينَةٍ بَيْضَاءَ
+How does Amina check whether the girl knows the book?|She asks about the ship’s colour.|She asks for a name on the cover.|She asks where the book was printed.|The girl identifies the white ship and even mentions a black cat, a detail that interests Amina.
+Which word describes the ship?|بَيْضَاءَ|أَزْرَقَ|صَغِيرًا|سَفِينَة is feminine, so the adjective is بَيْضَاء. The masculine أَزْرَق describes the sea. Both colour adjectives here take a fatḥa in the indefinite genitive because they are diptotes.
+s24|Who lives where?|أَنَا أَسْكُنُ فِي الْمَدِينَةِ
+What does Grandma use to keep the book open?|The green stone|The black stone|A cup of tea|Sara puts two stones in her pocket and gives Grandma the green one. Its weight keeps the wind from turning the pages.
+Which form means “I live”?|أَسْكُنُ|تَسْكُنُ|جَدَّتِي|The initial أَ marks the first-person singular here. In the next sentence تَسْكُنُ has جَدَّتِي as its subject, so it means “she lives”.
+s25|Tracing a pronoun|وَانْكَسَرَتْ شَاشَتُهُ
+Why does the narrator reply with a photo of a plant?|The friends have already planted mint together.|The repaired phone needs testing.|The friend has lost his plant.|The invitation arrives on the repaired phone after the visit. The plant by the window shows what the friends have already done.
+What does the final ـهُ in شَاشَتُهُ refer to?|The phone|The screen|The repair shop|The screen belongs to هَاتِف, a masculine noun, so the suffix means “its”. The feminine verb form انْكَسَرَتْ agrees with the screen, شَاشَة.
