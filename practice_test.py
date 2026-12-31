@@ -43,6 +43,8 @@ with sync_playwright() as pw:
         p.goto(url+'#samples')
         p.reload()
         expect(p.locator('main')).to_contain_text('Practice completed for 26 of 26 stories')
+        p.goto(url+'#conversations')
+        expect(p.locator('main')).to_contain_text('12 of 12 conversations practised')
         assert not errors,errors
-        print(width,'offline speech, sharing and 52 exercises passed',flush=True)
+        print(width,'offline speech, sharing and 76 exercises passed',flush=True)
         ctx.close()

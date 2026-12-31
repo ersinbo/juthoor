@@ -119,7 +119,7 @@ function pageStats() {
 
 function readerTools() {
   const pages = active.pages
-  return '<details class="readingTools"><summary>Reading options'+infoButton('Reading options')+'</summary>' + readerPrefs() + actions(btn('Review text & words','textReview(true)'),btn('Focus mode',
+  return '<details class="readingTools"><summary>Reading options'+infoButton('Reading options')+'</summary><div id="stats"></div>' + readerPrefs() + actions(btn('Review text & words','textReview(true)'),btn('Focus mode',
       'focusReader()'), btn(db.continuous ? 'Page mode' : 'Continuous reading', 'changeMode()'), btn('Export to Anki',
       'anki(true)')) +
     '<label>Page <select class="pageSelect" onchange="jump(Number(this.value))">' + pages.map((ps, i) => '<option value="' +

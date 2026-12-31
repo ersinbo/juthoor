@@ -6,6 +6,7 @@ out=src/'dist'
 lines=(src/'practice.txt').read_text().splitlines()
 stories={'s'+str(i):t[1] for i,t in enumerate(json.loads((out/'samples.json').read_text()))}
 stories.update({x['id']:' '.join(p['a'] for p in x['parts']) for x in json.loads((out/'graded.json').read_text())})
+stories.update({x['id']:' '.join(p['a'] for p in x['parts']) for x in json.loads((out/'conversations.json').read_text())})
 bank={}
 assert len(lines)==3*len(stories)
 for i in range(0,len(lines),3):

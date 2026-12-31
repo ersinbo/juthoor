@@ -1,6 +1,6 @@
 # Juthoor · جذور
 
-A static Arabic reader for GitHub Pages. The 213 built-in readings include 31 al-Fiqh al-Akbar path entries, 26 graded texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+A static Arabic reader for GitHub Pages. The 225 built-in readings include 12 everyday conversations, 31 al-Fiqh al-Akbar path entries, 26 graded texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
 
 ## Reading and progress
 
@@ -82,6 +82,10 @@ Open #fiqh for 24 original bilingual exercises, six cumulative reviews and the [
 
 ## Guided practice and narration
 
-Each short reading ends with two questions. Edit practice.txt in three-line groups (reading ID, topic and exact phrase, then two questions with the correct option first, two distractors and feedback). Run `python3 practice.py` after edits. The app shuffles answer choices and stores completion in the reading position. Personal texts have no public share link.
+Each short reading and dialogue ends with two questions. Edit practice.txt in three-line groups (reading ID, topic and exact phrase, then two questions with the correct option first, two distractors and feedback). Run `python3 practice.py` after edits. The app shuffles answer choices and stores completion in the reading position. Personal texts have no public share link.
 
 Run `python3 narrate.py /path/to/Arabic_lute` with the local SILMA setup to render new graded sentences. Use `python3 narrate.py --index` to include only fully rendered stories. Review the audio before publishing. The SHA-256 prefix in each filename binds the clip to the exact vocalised sentence. Run `bash publish.sh --check` and `python3 practice_test.py URL` to check the bank, offline speech, sharing and saved progress.
+
+## Everyday conversations
+
+The 12 original Modern Standard Arabic dialogues use s26–s37. Each turn has a natural translation, a literal reading, and one record per Arabic word with a gloss, lemma, root when relevant, part of speech, zero-based natural English word positions and an explanation. Edit conversations.txt, run `python3 conversations.py`, then build the practice bank. Keep the IDs stable. Run `python3 dialogue_test.py URL` to verify both roles and all highlighted spans offline. Role-play uses English cue cards, including when the regular translation is hidden. It does not record the learner.

@@ -622,5 +622,293 @@
         "explain": "The screen belongs to هَاتِف, a masculine noun, so the suffix means “its”. The feminine verb form انْكَسَرَتْ agrees with the screen, شَاشَة."
       }
     ]
+  },
+  "s26": {
+    "topic": "Ordering politely",
+    "phrase": "لَوْ سَمَحْتَ",
+    "questions": [
+      {
+        "prompt": "What does the baker quote three dirhams for?",
+        "choices": [
+          "Both loaves together",
+          "Each loaf separately",
+          "A loaf of each colour"
+        ],
+        "explain": "The ending of لِلرَّغِيفَيْنِ gives the quantity covered by the price. Both loaves are brown."
+      },
+      {
+        "prompt": "How would you say “please” to one woman using this expression?",
+        "choices": [
+          "لَوْ سَمَحْتِ",
+          "لَوْ سَمَحْتُ",
+          "لَوْ سَمَحْتَ"
+        ],
+        "explain": "The final vowel on the ت changes with the person addressed. A kasra addresses one woman, a fatḥa one man, and a ḍamma refers to the speaker."
+      }
+    ]
+  },
+  "s27": {
+    "topic": "Pointing something out",
+    "phrase": "هَذِهِ الْحَافِلَةُ",
+    "questions": [
+      {
+        "prompt": "Where should the visitor look for the bus to the station?",
+        "choices": [
+          "In front of the restaurant",
+          "Inside the market",
+          "Behind the station"
+        ],
+        "explain": "The first bus goes to the market. The driver points out the correct bus with هُنَاكَ and names a nearby landmark."
+      },
+      {
+        "prompt": "Which expression means “this bus”?",
+        "choices": [
+          "هَذِهِ الْحَافِلَةُ",
+          "هَذِهِ حَافِلَةٌ",
+          "تِلْكَ الْحَافِلَةُ"
+        ],
+        "explain": "With the definite noun, هَذِهِ الْحَافِلَةُ is one phrase. Without the article, هَذِهِ حَافِلَةٌ is a sentence meaning “This is a bus”. تِلْكَ points farther away."
+      }
+    ]
+  },
+  "s28": {
+    "topic": "This one and that one",
+    "phrase": "ذَلِكَ فَارِغٌ",
+    "questions": [
+      {
+        "prompt": "Which seat can the reader use?",
+        "choices": [
+          "The seat by the window",
+          "The seat reserved for a friend",
+          "Neither seat"
+        ],
+        "explain": "The student declines the first request but then invites the reader to take the other seat."
+      },
+      {
+        "prompt": "Which word points to the more distant seat?",
+        "choices": [
+          "ذَلِكَ",
+          "هَذَا",
+          "هَذِهِ"
+        ],
+        "explain": "Both ذَلِكَ and هَذَا refer to masculine singular things. Distance distinguishes them. The feminine هَذِهِ could point to a nearby window."
+      }
+    ]
+  },
+  "s29": {
+    "topic": "A negative question",
+    "phrase": "أَلَيْسَ هَذَا بَيْتَ سَامِرٍ",
+    "questions": [
+      {
+        "prompt": "What leads the caller to apologise?",
+        "choices": [
+          "The number is wrong.",
+          "Samer has gone out.",
+          "The resident cannot hear the caller."
+        ],
+        "explain": "The resident asks who Samer is and then explicitly describes the number as خَاطِئٌ."
+      },
+      {
+        "prompt": "Why does بَيْتَ end in a fatḥa?",
+        "choices": [
+          "It is the predicate of لَيْسَ.",
+          "It is a past verb.",
+          "It follows a preposition."
+        ],
+        "explain": "لَيْسَ takes a nominative subject and an accusative predicate. Here the subject is هَذَا. The name سَامِرٍ is genitive because it identifies whose house it is."
+      }
+    ]
+  },
+  "s30": {
+    "topic": "Asking for a renewal",
+    "phrase": "أَيَّ كِتَابٍ تَقْصِدِينَ",
+    "questions": [
+      {
+        "prompt": "How much extra time does the reader get?",
+        "choices": [
+          "One week",
+          "One day",
+          "One month"
+        ],
+        "explain": "The remaining chapter explains the request. The librarian grants أُسْبُوعٌ آخَرُ, “another week”."
+      },
+      {
+        "prompt": "What does تَقْصِدِينَ tell you about the person addressed?",
+        "choices": [
+          "The librarian is speaking to one woman.",
+          "The librarian is speaking to two readers.",
+          "The librarian is speaking to one man."
+        ],
+        "explain": "The indicative ending ـِينَ with the تـ prefix identifies a feminine singular addressee. To one man the librarian would say تَقْصِدُ."
+      }
+    ]
+  },
+  "s31": {
+    "topic": "Describing a pattern",
+    "phrase": "نُجُومٌ بَيْضَاءُ",
+    "questions": [
+      {
+        "prompt": "What distinguishes the missing scarf?",
+        "choices": [
+          "White stars on a red background",
+          "Red stars on a white background",
+          "A plain red design"
+        ],
+        "explain": "أَحْمَرُ describes the scarf. The separate phrase after عَلَيْهِ describes the decoration on it."
+      },
+      {
+        "prompt": "Why is بَيْضَاءُ feminine singular here?",
+        "choices": [
+          "It describes a non-human plural.",
+          "It describes the passenger.",
+          "It describes a single scarf."
+        ],
+        "explain": "نُجُومٌ is a plural of things. In standard Arabic its adjective normally takes feminine singular agreement, even though نَجْم is masculine."
+      }
+    ]
+  },
+  "s32": {
+    "topic": "Counting minutes",
+    "phrase": "كَمْ دَقِيقَةً",
+    "questions": [
+      {
+        "prompt": "Where should the traveller go?",
+        "choices": [
+          "Platform three",
+          "Platform two",
+          "Platform ten"
+        ],
+        "explain": "The attendant corrects the platform number. Ten is the number of minutes remaining."
+      },
+      {
+        "prompt": "Which form follows كَمْ when asking “How many minutes?”",
+        "choices": [
+          "دَقِيقَةً",
+          "دَقَائِقَ",
+          "دَقِيقَتَانِ"
+        ],
+        "explain": "The interrogative is followed by a singular accusative unit. The answer uses a different pattern, with a plural noun after ten."
+      }
+    ]
+  },
+  "s33": {
+    "topic": "Bringing and arriving",
+    "phrase": "لَا تُحْضِرِي شَيْئًا",
+    "questions": [
+      {
+        "prompt": "What does the guest offer to do instead of bringing food?",
+        "choices": [
+          "Arrive early to help",
+          "Bring the plates",
+          "Move dinner to another day"
+        ],
+        "explain": "The host says everything is ready. The guest offers her time and uses لِأُسَاعِدَكِ to explain why she will come early."
+      },
+      {
+        "prompt": "Which form means “I bring”?",
+        "choices": [
+          "أُحْضِرُ",
+          "أَحْضُرُ",
+          "أَحْضَرَ"
+        ],
+        "explain": "Listen for the vowels. أُحْضِرُ comes from أَحْضَرَ, “he brought”. أَحْضُرُ comes from حَضَرَ, “he attended”."
+      }
+    ]
+  },
+  "s34": {
+    "topic": "Expressing obligation",
+    "phrase": "عَلَيَّ أَنْ أُعِيدَهَا",
+    "questions": [
+      {
+        "prompt": "When must the bicycle be returned?",
+        "choices": [
+          "Before the shop closes at six",
+          "Exactly at six",
+          "Two hours after closing"
+        ],
+        "explain": "قَبْلَ sets a deadline. The visitor needs to return the bicycle before closing time."
+      },
+      {
+        "prompt": "How would the visitor say “We must return it”?",
+        "choices": [
+          "عَلَيْنَا أَنْ نُعِيدَهَا",
+          "عَلَيَّ أَنْ أُعِيدَهَا",
+          "عَلَيْكَ أَنْ تُعِيدَهَا"
+        ],
+        "explain": "Both the pronoun on عَلَى and the prefix of the verb must change. The final ـهَا stays the same because the bicycle is still the object."
+      }
+    ]
+  },
+  "s35": {
+    "topic": "A single remaining option",
+    "phrase": "لَمْ يَبْقَ إِلَّا مَوْعِدٌ وَاحِدٌ",
+    "questions": [
+      {
+        "prompt": "What time is available on Thursday?",
+        "choices": [
+          "10.30 in the morning",
+          "12.30 in the afternoon",
+          "10.30 in the evening"
+        ],
+        "explain": "The client first checks that the appointment is before noon. The receptionist confirms ten and a half, meaning half past ten."
+      },
+      {
+        "prompt": "What happens to يَبْقَى after لَمْ?",
+        "choices": [
+          "The final ى drops.",
+          "A ن is added.",
+          "The verb becomes passive."
+        ],
+        "explain": "A weak-final verb loses its last weak letter in the jussive. The fatḥa on ق is still visible in لَمْ يَبْقَ."
+      }
+    ]
+  },
+  "s36": {
+    "topic": "Sequencing actions",
+    "phrase": "سَأَفْحَصُهَا أَوَّلًا",
+    "questions": [
+      {
+        "prompt": "What has the watchmaker promised?",
+        "choices": [
+          "An inspection followed by a call",
+          "A completed repair today",
+          "A replacement battery immediately"
+        ],
+        "explain": "The customer asks for a repair today. The watchmaker only commits to checking the watch and calling afterwards."
+      },
+      {
+        "prompt": "Which word explicitly puts the call after the inspection?",
+        "choices": [
+          "ثُمَّ",
+          "مُنْذُ",
+          "فَقَطْ"
+        ],
+        "explain": "ثُمَّ marks a later step. مُنْذُ identifies how long ago the battery was changed, while فَقَطْ emphasises the short interval."
+      }
+    ]
+  },
+  "s37": {
+    "topic": "Describing an indefinite noun",
+    "phrase": "طَرْدٌ لَا يَحْمِلُ اسْمِي",
+    "questions": [
+      {
+        "prompt": "What should the resident do with the parcel?",
+        "choices": [
+          "Keep it until the courier arrives",
+          "Take it to the third floor",
+          "Leave it in the lobby"
+        ],
+        "explain": "دَعْهُ عِنْدَكَ asks the resident to keep the parcel where it is. The courier will stop by soon."
+      },
+      {
+        "prompt": "Why is there no الَّذِي before لَا يَحْمِلُ اسْمِي?",
+        "choices": [
+          "The noun being described is indefinite.",
+          "The parcel is masculine.",
+          "The verb is negative."
+        ],
+        "explain": "A descriptive clause can follow an indefinite noun directly. With a definite noun the corresponding phrase is الطَّرْدُ الَّذِي لَا يَحْمِلُ اسْمِي."
+      }
+    ]
   }
 }

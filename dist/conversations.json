@@ -1,0 +1,3331 @@
+[
+  {
+    "id": "s26",
+    "level": "A1",
+    "ar": "فِي الْمَخْبَزِ",
+    "en": "At the bakery",
+    "task": "Order two loaves and ask for the price.",
+    "parts": [
+      {
+        "a": "أُرِيدُ رَغِيفَيْنِ، مِنْ فَضْلِكَ.",
+        "b": "I’d like two loaves, please.",
+        "literal": "I want two loaves, out of your kindness.",
+        "speaker": "Customer",
+        "info": [
+          {
+            "gloss": "I want",
+            "lemma": "أَرَادَ",
+            "root": "رود",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The initial أُ marks the speaker. The request becomes more polite with the last two words.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "two loaves",
+            "lemma": "رَغِيف",
+            "root": "رغف",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The object of أُرِيدُ is dual. The ending ـَيْنِ tells the baker exactly how many loaves to give.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "from",
+            "lemma": "مِنْ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "This preposition begins the polite expression مِنْ فَضْلِكَ, “please”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "your kindness",
+            "lemma": "فَضْل",
+            "root": "فضل",
+            "pos": "noun",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The noun is genitive after مِنْ. The ending ـكَ addresses one man.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "خُبْزٌ أَبْيَضُ أَمْ أَسْمَرُ؟",
+        "b": "White bread or brown?",
+        "literal": "White bread or brown?",
+        "speaker": "Baker",
+        "info": [
+          {
+            "gloss": "bread",
+            "lemma": "خُبْز",
+            "root": "خبز",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The noun is masculine and singular. Both colour words describe this same bread.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "white",
+            "lemma": "أَبْيَض",
+            "root": "بيض",
+            "pos": "adj",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This colour adjective follows خُبْزٌ. It takes a single ḍamma, without tanwīn.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "or",
+            "lemma": "أَمْ",
+            "root": "",
+            "pos": "conj",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The baker offers two alternatives and asks the customer to choose between them.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "brown",
+            "lemma": "أَسْمَر",
+            "root": "سمر",
+            "pos": "adj",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The second adjective describes the same bread. There is no need to repeat خُبْز.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "أَسْمَرُ، لَوْ سَمَحْتَ. كَمِ الثَّمَنُ؟",
+        "b": "Brown, please. How much is it?",
+        "literal": "Brown, if you permit. How much is the price?",
+        "speaker": "Customer",
+        "info": [
+          {
+            "gloss": "brown",
+            "lemma": "أَسْمَر",
+            "root": "سمر",
+            "pos": "adj",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The customer repeats only the chosen adjective. The noun is understood from the question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "if",
+            "lemma": "لَوْ",
+            "root": "",
+            "pos": "conj",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "لَوْ introduces a condition. Together with سَمَحْتَ it makes the request polite.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you permitted",
+            "lemma": "سَمَحَ",
+            "root": "سمح",
+            "pos": "verb",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The ending ـتَ addresses one man. The whole formula لَوْ سَمَحْتَ functions as “please”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "how much",
+            "lemma": "كَمْ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The final kasra links كَمْ to the next word, which begins with the definite article.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the price",
+            "lemma": "ثَمَن",
+            "root": "ثمن",
+            "pos": "noun",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The definite noun names what the customer wants to know. There is no separate verb for “is”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "ثَلَاثَةُ دَرَاهِمَ لِلرَّغِيفَيْنِ.",
+        "b": "Three dirhams for both loaves.",
+        "literal": "Three dirhams for the two loaves.",
+        "speaker": "Baker",
+        "info": [
+          {
+            "gloss": "three",
+            "lemma": "ثَلَاثَة",
+            "root": "ثلث",
+            "pos": "noun_num",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The singular دِرْهَم is masculine, so the number three is written with ة.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "dirhams",
+            "lemma": "دِرْهَم",
+            "root": "",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The counted plural is genitive after the number. دَرَاهِم is a diptote, so it has a fatḥa here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for the two loaves",
+            "lemma": "رَغِيف",
+            "root": "رغف",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "لِـ introduces the price’s scope. The dual ending tells us that the price covers both loaves.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s27",
+    "level": "A1",
+    "ar": "عِنْدَ الْمَوْقِفِ",
+    "en": "At the bus stop",
+    "task": "Check the destination before boarding.",
+    "parts": [
+      {
+        "a": "هَلْ تَذْهَبُ هَذِهِ الْحَافِلَةُ إِلَى الْمَحَطَّةِ؟",
+        "b": "Does this bus go to the station?",
+        "literal": "Does this bus go to the station?",
+        "speaker": "Visitor",
+        "info": [
+          {
+            "gloss": "does",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "هَلْ turns the statement into a question that can be answered with yes or no.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "goes",
+            "lemma": "ذَهَبَ",
+            "root": "ذهب",
+            "pos": "verb",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The feminine verb agrees with الْحَافِلَةُ, the bus.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this",
+            "lemma": "هَذِهِ",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "This feminine demonstrative points to a specific bus.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the bus",
+            "lemma": "حَافِلَة",
+            "root": "حفل",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "This definite noun identifies what هَذِهِ points to. The bus is the subject of تَذْهَبُ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "to",
+            "lemma": "إِلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "إِلَى introduces the destination.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the station",
+            "lemma": "مَحَطَّة",
+            "root": "حطط",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The destination takes a kasra after the preposition إِلَى.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "لَا، هَذِهِ تَذْهَبُ إِلَى السُّوقِ.",
+        "b": "No, this one goes to the market.",
+        "literal": "No, this one goes to the market.",
+        "speaker": "Driver",
+        "info": [
+          {
+            "gloss": "no",
+            "lemma": "لَا",
+            "root": "",
+            "pos": "part_neg",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "Here لَا is a complete negative answer.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this one",
+            "lemma": "هَذِهِ",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The feminine form stands alone because the listener already knows the noun حَافِلَة.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "goes",
+            "lemma": "ذَهَبَ",
+            "root": "ذهب",
+            "pos": "verb",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The initial تَـ agrees with the bus. The driver is describing its usual route.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "to",
+            "lemma": "إِلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The same preposition introduces a different destination.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the market",
+            "lemma": "سُوق",
+            "root": "سوق",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The kasra follows إِلَى. The article’s ل is assimilated to the following س in speech.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "وَأَيْنَ حَافِلَةُ الْمَحَطَّةِ؟",
+        "b": "And where is the bus to the station?",
+        "literal": "And where is the bus of the station?",
+        "speaker": "Visitor",
+        "info": [
+          {
+            "gloss": "and where",
+            "lemma": "أَيْنَ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "وَ connects this follow-up question to the driver’s answer. أَيْنَ asks for a location.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the bus",
+            "lemma": "حَافِلَة",
+            "root": "حفل",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The first noun in a possessive phrase takes no article of its own.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the station",
+            "lemma": "مَحَطَّة",
+            "root": "حطط",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              6,
+              7
+            ],
+            "features": {},
+            "grammar": "The second noun is genitive. It specifies which bus the visitor needs.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "هُنَاكَ، أَمَامَ الْمَطْعَمِ.",
+        "b": "Over there, in front of the restaurant.",
+        "literal": "There, in front of the restaurant.",
+        "speaker": "Driver",
+        "info": [
+          {
+            "gloss": "over there",
+            "lemma": "هُنَاكَ",
+            "root": "",
+            "pos": "adv",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "This place expression points away from the speaker. Compare هُنَا, “here”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "in front of",
+            "lemma": "أَمَام",
+            "root": "امم",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "This location word is in the accusative and introduces a landmark.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the restaurant",
+            "lemma": "مَطْعَم",
+            "root": "طعم",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The landmark after أَمَامَ is genitive. The root ط ع م links this place to food.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s28",
+    "level": "A1",
+    "ar": "فِي قَاعَةِ الْقِرَاءَةِ",
+    "en": "Is this seat taken?",
+    "task": "Ask before taking a seat.",
+    "parts": [
+      {
+        "a": "هَلْ هَذَا الْمَقْعَدُ فَارِغٌ؟",
+        "b": "Is this seat free?",
+        "literal": "Is this seat empty?",
+        "speaker": "Reader",
+        "info": [
+          {
+            "gloss": "is",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This particle asks for a yes or no answer. Arabic uses no separate present-tense “is” here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this",
+            "lemma": "هَذَا",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "Use هَذَا to point to a masculine singular noun close by.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the seat",
+            "lemma": "مَقْعَد",
+            "root": "قعد",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The article connects the noun to هَذَا. Together they mean “this seat”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "free",
+            "lemma": "فَارِغ",
+            "root": "فرغ",
+            "pos": "adj",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The adjective tells us something about the seat. Without the article it functions as the predicate.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "عَفْوًا، هَذَا لِصَدِيقِي.",
+        "b": "Sorry, this one is for my friend.",
+        "literal": "Pardon, this is for my friend.",
+        "speaker": "Student",
+        "info": [
+          {
+            "gloss": "sorry",
+            "lemma": "عَفْو",
+            "root": "عفو",
+            "pos": "noun",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This accusative expression softens the refusal.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this one",
+            "lemma": "هَذَا",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The speaker leaves the word for seat understood.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for my friend",
+            "lemma": "صَدِيق",
+            "root": "صدق",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The prefix لِـ means “for” and ـِي means “my”. The whole phrase tells us who will use the seat.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "وَذَلِكَ الْمَقْعَدُ عِنْدَ النَّافِذَةِ؟",
+        "b": "And that seat by the window?",
+        "literal": "And that seat beside the window?",
+        "speaker": "Reader",
+        "info": [
+          {
+            "gloss": "and that",
+            "lemma": "ذَلِكَ",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "ذَلِكَ points to a more distant seat. The prefixed وَ links the two questions.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the seat",
+            "lemma": "مَقْعَد",
+            "root": "قعد",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The noun follows the demonstrative and carries the definite article.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "by",
+            "lemma": "عِنْد",
+            "root": "عند",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "This word locates the seat beside a landmark. It takes the accusative as an adverb of place.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the window",
+            "lemma": "نَافِذَة",
+            "root": "نفذ",
+            "pos": "noun",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The noun following عِنْدَ is genitive. The article’s ل is assimilated to ن in speech.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "نَعَمْ، ذَلِكَ فَارِغٌ. تَفَضَّلْ.",
+        "b": "Yes, that one is free. Go ahead.",
+        "literal": "Yes, that is empty. Please proceed.",
+        "speaker": "Student",
+        "info": [
+          {
+            "gloss": "yes",
+            "lemma": "نَعَمْ",
+            "root": "",
+            "pos": "part",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "An affirmative answer can stand alone as a complete reply.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "that one",
+            "lemma": "ذَلِكَ",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "This refers back to the seat by the window.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "free",
+            "lemma": "فَارِغ",
+            "root": "فرغ",
+            "pos": "adj",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The predicate is nominative. Its masculine singular form agrees with the implied seat.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "go ahead",
+            "lemma": "تَفَضَّلَ",
+            "root": "فضل",
+            "pos": "verb",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The imperative addresses one man and functions as a polite invitation. To one woman say تَفَضَّلِي.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s29",
+    "level": "A1",
+    "ar": "رَقْمٌ خَاطِئٌ",
+    "en": "A wrong number",
+    "task": "Check whom you have called and apologise.",
+    "parts": [
+      {
+        "a": "مَسَاءُ الْخَيْرِ. هَلْ سَامِرٌ هُنَاكَ؟",
+        "b": "Good evening. Is Samer there?",
+        "literal": "Evening of goodness. Is Samer there?",
+        "speaker": "Caller",
+        "info": [
+          {
+            "gloss": "evening",
+            "lemma": "مَسَاء",
+            "root": "مسو",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The greeting starts with a noun in a possessive construction. It has no article or tanwīn.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "goodness",
+            "lemma": "خَيْر",
+            "root": "خير",
+            "pos": "noun",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This genitive noun completes the greeting مَسَاءُ الْخَيْرِ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "is",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The caller asks a yes or no question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "Samer",
+            "lemma": "سَامِر",
+            "root": "سمر",
+            "pos": "noun_prop",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "A proper name can take tanwīn even though it refers to a particular person.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "there",
+            "lemma": "هُنَاكَ",
+            "root": "",
+            "pos": "adv",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "This location word completes the question about Samer.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مَسَاءُ النُّورِ. مَنْ سَامِرٌ؟",
+        "b": "Good evening. Who is Samer?",
+        "literal": "Evening of light. Who is Samer?",
+        "speaker": "Resident",
+        "info": [
+          {
+            "gloss": "evening",
+            "lemma": "مَسَاء",
+            "root": "مسو",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The reply echoes the first word of the greeting.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "light",
+            "lemma": "نُور",
+            "root": "نور",
+            "pos": "noun",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The traditional reply replaces “goodness” with “light”. The noun remains genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "who",
+            "lemma": "مَنْ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "مَنْ asks about a person. The vowel distinguishes it from مِنْ, “from”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "Samer",
+            "lemma": "سَامِر",
+            "root": "سمر",
+            "pos": "noun_prop",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The name is nominative in this question about identity.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "أَلَيْسَ هَذَا بَيْتَ سَامِرٍ؟",
+        "b": "Isn’t this Samer’s house?",
+        "literal": "Is this not the house of Samer?",
+        "speaker": "Caller",
+        "info": [
+          {
+            "gloss": "isn’t",
+            "lemma": "لَيْسَ",
+            "root": "ليس",
+            "pos": "verb",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The question prefix أَ is attached to the negative verb لَيْسَ. The caller expects confirmation.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this",
+            "lemma": "هَذَا",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "This demonstrative is the subject of لَيْسَ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "house of",
+            "lemma": "بَيْت",
+            "root": "بيت",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The predicate of لَيْسَ is accusative. بَيْتَ also begins the phrase naming the owner.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "Samer",
+            "lemma": "سَامِر",
+            "root": "سمر",
+            "pos": "noun_prop",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The owner comes second in Arabic and takes the genitive ending ـٍ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "عَفْوًا، الرَّقْمُ خَاطِئٌ.",
+        "b": "Sorry, it’s the wrong number.",
+        "literal": "Pardon, the number is wrong.",
+        "speaker": "Resident",
+        "info": [
+          {
+            "gloss": "sorry",
+            "lemma": "عَفْو",
+            "root": "عفو",
+            "pos": "noun",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This polite expression softens the correction that follows.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the number",
+            "lemma": "رَقْم",
+            "root": "رقم",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              4
+            ],
+            "features": {},
+            "grammar": "The number is the topic. The ل of the article assimilates to ر.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "wrong",
+            "lemma": "خَاطِئ",
+            "root": "خطا",
+            "pos": "adj",
+            "englishPositions": [
+              1,
+              3
+            ],
+            "features": {},
+            "grammar": "An indefinite adjective gives information about the definite subject.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "آسِفٌ عَلَى الْإِزْعَاجِ.",
+        "b": "Sorry to bother you.",
+        "literal": "Sorry for the disturbance.",
+        "speaker": "Caller",
+        "info": [
+          {
+            "gloss": "sorry",
+            "lemma": "آسِف",
+            "root": "اسف",
+            "pos": "adj",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "A male speaker says آسِفٌ. A female speaker says آسِفَةٌ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for",
+            "lemma": "عَلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "With آسِفٌ this preposition introduces the reason for the apology.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the disturbance",
+            "lemma": "إِزْعَاج",
+            "root": "زعج",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "This verbal noun follows عَلَى and takes the genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s30",
+    "level": "A2",
+    "ar": "فِي الْمَكْتَبَةِ",
+    "en": "One more week",
+    "task": "Ask for more time with a library book.",
+    "parts": [
+      {
+        "a": "هَلْ يُمْكِنُنِي تَجْدِيدُ الْإِعَارَةِ؟",
+        "b": "Can I renew the loan?",
+        "literal": "Is renewing the loan possible for me?",
+        "speaker": "Reader",
+        "info": [
+          {
+            "gloss": "question marker",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "هَلْ turns the request into a yes or no question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I can",
+            "lemma": "أَمْكَنَ",
+            "root": "مكن",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "Literally, “it is possible for me”. The attached ـنِي refers to the reader.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "renewing",
+            "lemma": "تَجْدِيد",
+            "root": "جدد",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "This verbal noun is the delayed subject of يُمْكِنُ, so it is nominative.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the loan",
+            "lemma": "إِعَارَة",
+            "root": "عور",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The second term of تَجْدِيدُ الْإِعَارَةِ is genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "أَيَّ كِتَابٍ تَقْصِدِينَ؟",
+        "b": "Which book do you mean?",
+        "literal": "Which book do you mean?",
+        "speaker": "Librarian",
+        "info": [
+          {
+            "gloss": "which",
+            "lemma": "أَيّ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The interrogative is the object of تَقْصِدِينَ and comes first in the question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "book",
+            "lemma": "كِتَاب",
+            "root": "كتب",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The noun after أَيَّ is genitive. It defines what the librarian is asking about.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you mean",
+            "lemma": "قَصَدَ",
+            "root": "قصد",
+            "pos": "verb",
+            "englishPositions": [
+              2,
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The initial تَـ and ending ـِينَ together address one woman.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "هَذَا. بَقِيَ لِي فَصْلٌ وَاحِدٌ.",
+        "b": "This one. I have one chapter left.",
+        "literal": "This one. One chapter remains for me.",
+        "speaker": "Reader",
+        "info": [
+          {
+            "gloss": "this one",
+            "lemma": "هَذَا",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The reader points to the book. كِتَاب is masculine, so she uses هَذَا.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "remains",
+            "lemma": "بَقِيَ",
+            "root": "بقي",
+            "pos": "verb",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "The past form describes the resulting situation. English naturally uses “left”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for me",
+            "lemma": "لِ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The preposition لِـ carries a first-person suffix. The phrase identifies the reader with the chapter left to read.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "a chapter",
+            "lemma": "فَصْل",
+            "root": "فصل",
+            "pos": "noun",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "This is the subject of بَقِيَ. The ḍamma with tanwīn marks the nominative.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "one",
+            "lemma": "وَاحِد",
+            "root": "وحد",
+            "pos": "adj",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "Like an adjective, وَاحِد follows its noun and agrees with it in case and gender.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "لَكِ أُسْبُوعٌ آخَرُ.",
+        "b": "You have one more week.",
+        "literal": "For you is another week.",
+        "speaker": "Librarian",
+        "info": [
+          {
+            "gloss": "for you",
+            "lemma": "لِ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The kasra in ـكِ indicates that the librarian is addressing one woman.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "a week",
+            "lemma": "أُسْبُوع",
+            "root": "سبع",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              4
+            ],
+            "features": {},
+            "grammar": "This noun is the delayed subject of a sentence beginning with لَكِ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "another",
+            "lemma": "آخَر",
+            "root": "اخر",
+            "pos": "adj",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The adjective follows أُسْبُوعٌ. It has a single ḍamma because آخَر is a diptote.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s31",
+    "level": "A2",
+    "ar": "وِشَاحٌ مَفْقُودٌ",
+    "en": "The lost scarf",
+    "task": "Describe an item at the lost property desk.",
+    "parts": [
+      {
+        "a": "تَرَكْتُ وِشَاحِي فِي الْقِطَارِ.",
+        "b": "I left my scarf on the train.",
+        "literal": "I left my scarf in the train.",
+        "speaker": "Passenger",
+        "info": [
+          {
+            "gloss": "I left",
+            "lemma": "تَرَكَ",
+            "root": "ترك",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The ending ـتُ identifies the speaker as the person who left something behind.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "my scarf",
+            "lemma": "وِشَاح",
+            "root": "وشح",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The direct object carries the possessive suffix ـِي. The case vowel is not separately audible.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "on",
+            "lemma": "فِي",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "Arabic uses فِي to place the scarf inside the train. English usually says “on the train”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the train",
+            "lemma": "قِطَار",
+            "root": "قطر",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The noun after فِي is genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مَا لَوْنُهُ؟",
+        "b": "What colour is it?",
+        "literal": "What is its colour?",
+        "speaker": "Clerk",
+        "info": [
+          {
+            "gloss": "what",
+            "lemma": "مَا",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "Here مَا asks for information about a thing.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "its colour",
+            "lemma": "لَوْن",
+            "root": "لون",
+            "pos": "noun",
+            "englishPositions": [
+              1,
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The suffix ـهُ refers to the masculine noun وِشَاح. Arabic asks for “its colour”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "أَحْمَرُ، وَعَلَيْهِ نُجُومٌ بَيْضَاءُ.",
+        "b": "Red, with white stars on it.",
+        "literal": "Red, and on it are white stars.",
+        "speaker": "Passenger",
+        "info": [
+          {
+            "gloss": "red",
+            "lemma": "أَحْمَر",
+            "root": "حمر",
+            "pos": "adj",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The masculine adjective describes the scarf. The subject is understood.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "and on it",
+            "lemma": "عَلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              1,
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "وَ joins the descriptions. عَلَى changes to عَلَيْـ when the pronoun is attached.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "stars",
+            "lemma": "نَجْم",
+            "root": "نجم",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "This broken plural is the late subject after the location عَلَيْهِ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "white",
+            "lemma": "أَبْيَض",
+            "root": "بيض",
+            "pos": "adj",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "A non-human plural such as نُجُوم takes a feminine singular adjective, بَيْضَاءُ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "وَجَدْنَاهُ! هَا هُوَ ذَا.",
+        "b": "We found it! Here it is.",
+        "literal": "We found it! Here it is.",
+        "speaker": "Clerk",
+        "info": [
+          {
+            "gloss": "we found it",
+            "lemma": "وَجَدَ",
+            "root": "وجد",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "ـنَا is the subject “we”. The final ـهُ is the object, the scarf.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "here",
+            "lemma": "هَا",
+            "root": "",
+            "pos": "part",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "This particle draws attention to something the clerk is showing.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "it",
+            "lemma": "هُوَ",
+            "root": "",
+            "pos": "pron",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The masculine pronoun refers back to the scarf.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "this",
+            "lemma": "ذَا",
+            "root": "",
+            "pos": "pron_dem",
+            "englishPositions": [
+              3,
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "This demonstrative completes the fixed expression هَا هُوَ ذَا, “here it is”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s32",
+    "level": "A2",
+    "ar": "تَغْيِيرُ الرَّصِيفِ",
+    "en": "A platform change",
+    "task": "Check a platform change and how much time is left.",
+    "parts": [
+      {
+        "a": "مِنْ أَيِّ رَصِيفٍ يَنْطَلِقُ قِطَارُ عَمَّانَ؟",
+        "b": "Which platform does the train to Amman leave from?",
+        "literal": "From which platform does the train of Amman depart?",
+        "speaker": "Traveller",
+        "info": [
+          {
+            "gloss": "from",
+            "lemma": "مِنْ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              8
+            ],
+            "features": {},
+            "grammar": "مِنْ introduces the point of departure. English can put “from” at the end.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "which",
+            "lemma": "أَيّ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The preceding preposition puts أَيِّ in the genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "platform",
+            "lemma": "رَصِيف",
+            "root": "رصف",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "This noun completes the phrase أَيِّ رَصِيفٍ and is genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "departs",
+            "lemma": "اِنْطَلَقَ",
+            "root": "طلق",
+            "pos": "verb",
+            "englishPositions": [
+              2,
+              7
+            ],
+            "features": {},
+            "grammar": "This present verb describes a scheduled departure. The subject follows it.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the train",
+            "lemma": "قِطَار",
+            "root": "قطر",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The subject of يَنْطَلِقُ begins a noun phrase identifying the service.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "Amman",
+            "lemma": "عَمَّان",
+            "root": "",
+            "pos": "noun_prop",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The place name is genitive in the construction. As a diptote it takes a fatḥa here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مِنَ الرَّصِيفِ الثَّالِثِ، لَا الثَّانِي.",
+        "b": "From platform three, not two.",
+        "literal": "From the third platform, not the second.",
+        "speaker": "Station attendant",
+        "info": [
+          {
+            "gloss": "from",
+            "lemma": "مِنْ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The final fatḥa helps link مِنْ to the following definite article.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the platform",
+            "lemma": "رَصِيف",
+            "root": "رصف",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The genitive ending follows مِنَ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "third",
+            "lemma": "ثَالِث",
+            "root": "ثلث",
+            "pos": "adj",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The ordinal follows the noun. Both are definite, masculine and genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "not",
+            "lemma": "لَا",
+            "root": "",
+            "pos": "part_neg",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The attendant uses لَا to reject the second alternative.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "second",
+            "lemma": "ثَانٍ",
+            "root": "ثني",
+            "pos": "adj",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The noun for platform is understood. The final ي conceals the short case vowel.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "كَمْ دَقِيقَةً بَقِيَتْ؟",
+        "b": "How many minutes are left?",
+        "literal": "How many minutes remain?",
+        "speaker": "Traveller",
+        "info": [
+          {
+            "gloss": "how many",
+            "lemma": "كَمْ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "This interrogative asks about a count.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "minute",
+            "lemma": "دَقِيقَة",
+            "root": "دقق",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "After interrogative كَمْ the counted unit normally appears in the singular accusative.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "remained",
+            "lemma": "بَقِيَ",
+            "root": "بقي",
+            "pos": "verb",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The feminine ending matches the unit of time being counted.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "بَقِيَتْ عَشْرُ دَقَائِقَ. لَدَيْكَ وَقْتٌ.",
+        "b": "Ten minutes remain. You have time.",
+        "literal": "Ten minutes remain. You have time.",
+        "speaker": "Station attendant",
+        "info": [
+          {
+            "gloss": "remain",
+            "lemma": "بَقِيَ",
+            "root": "بقي",
+            "pos": "verb",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The feminine verb precedes the expression of duration.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "ten",
+            "lemma": "عَشَرَة",
+            "root": "عشر",
+            "pos": "noun_num",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The numeral is the subject. With the feminine singular دَقِيقَة the form is عَشْر.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "minutes",
+            "lemma": "دَقِيقَة",
+            "root": "دقق",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "This plural is genitive after the number. Its pattern takes fatḥa instead of kasra here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you have",
+            "lemma": "لَدَى",
+            "root": "",
+            "pos": "adv",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "لَدَى plus the attached pronoun means “you have”. The ending ـكَ addresses one man.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "time",
+            "lemma": "وَقْت",
+            "root": "وقت",
+            "pos": "noun",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "The delayed subject وَقْتٌ has a nominative ending.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s33",
+    "level": "A2",
+    "ar": "دَعْوَةٌ لِلْعَشَاءِ",
+    "en": "An invitation to dinner",
+    "task": "Accept an invitation and offer to bring something.",
+    "parts": [
+      {
+        "a": "هَلْ تَأْتِينَ لِلْعَشَاءِ غَدًا؟",
+        "b": "Can you come for dinner tomorrow?",
+        "literal": "Will you come for dinner tomorrow?",
+        "speaker": "Host",
+        "info": [
+          {
+            "gloss": "question marker",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "An invitation can be phrased as a yes or no question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you come",
+            "lemma": "أَتَى",
+            "root": "اتي",
+            "pos": "verb",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "تَـ and ـِينَ address one woman. The time word at the end gives this present form future meaning.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for dinner",
+            "lemma": "عَشَاء",
+            "root": "عشو",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The attached preposition لِـ combines with the definite article to give لِلْـ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "tomorrow",
+            "lemma": "غَد",
+            "root": "غدو",
+            "pos": "noun",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "The accusative time word tells us when the invitation is for.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "بِكُلِّ سُرُورٍ! مَاذَا أُحْضِرُ؟",
+        "b": "I’d love to! What shall I bring?",
+        "literal": "With all pleasure! What shall I bring?",
+        "speaker": "Guest",
+        "info": [
+          {
+            "gloss": "with all",
+            "lemma": "كُلّ",
+            "root": "كلل",
+            "pos": "noun",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "بِـ governs كُلِّ, which in turn introduces a second genitive noun.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "pleasure",
+            "lemma": "سُرُور",
+            "root": "سرر",
+            "pos": "noun",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The expression بِكُلِّ سُرُورٍ is a warm way of accepting.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "what",
+            "lemma": "مَاذَا",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The question word represents the object of أُحْضِرُ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I bring",
+            "lemma": "أَحْضَرَ",
+            "root": "حضر",
+            "pos": "verb",
+            "englishPositions": [
+              4,
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The initial أُ marks the speaker. Compare أَحْضَرَ, “brought”, with حَضَرَ, “attended”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "لَا تُحْضِرِي شَيْئًا. كُلُّ شَيْءٍ جَاهِزٌ.",
+        "b": "Don’t bring anything. Everything is ready.",
+        "literal": "Do not bring a thing. Every thing is ready.",
+        "speaker": "Host",
+        "info": [
+          {
+            "gloss": "do not",
+            "lemma": "لَا",
+            "root": "",
+            "pos": "part_neg",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This is a negative command. It puts the following imperfect verb in the jussive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "bring",
+            "lemma": "أَحْضَرَ",
+            "root": "حضر",
+            "pos": "verb",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The feminine ending loses the ن of تُحْضِرِينَ after prohibitive لَا.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "anything",
+            "lemma": "شَيْء",
+            "root": "شيا",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The indefinite object in this negative command naturally means “anything”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "every",
+            "lemma": "كُلّ",
+            "root": "كلل",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The topic كُلُّ means “every” when followed by an indefinite singular noun.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "thing",
+            "lemma": "شَيْء",
+            "root": "شيا",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "Genitive شَيْءٍ completes the expression “everything”. Compare accusative شَيْئًا in the previous sentence.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "ready",
+            "lemma": "جَاهِز",
+            "root": "جهز",
+            "pos": "adj",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "This nominative adjective is the predicate of كُلُّ شَيْءٍ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "إِذَنْ، سَأَحْضُرُ مُبَكِّرَةً لِأُسَاعِدَكِ.",
+        "b": "Then I’ll come early to help you.",
+        "literal": "Then I will attend early in order to help you.",
+        "speaker": "Guest",
+        "info": [
+          {
+            "gloss": "then",
+            "lemma": "إِذَنْ",
+            "root": "",
+            "pos": "part",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This particle introduces the guest’s response to the suggestion.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I will come",
+            "lemma": "حَضَرَ",
+            "root": "حضر",
+            "pos": "verb",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The prefix سَـ signals the future. Compare أَحْضُرُ, “I attend”, with أُحْضِرُ, “I bring”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "early",
+            "lemma": "مُبَكِّر",
+            "root": "بكر",
+            "pos": "adj",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The circumstantial adjective is feminine singular and accusative because it describes the female guest as she arrives.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "to help you",
+            "lemma": "سَاعَدَ",
+            "root": "سعد",
+            "pos": "verb",
+            "englishPositions": [
+              4,
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The initial لِـ gives the purpose and the verb is subjunctive. The final ـكِ addresses the female host.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s34",
+    "level": "B1",
+    "ar": "دَرَّاجَةٌ لِسَاعَتَيْنِ",
+    "en": "Renting a bicycle",
+    "task": "Check the rental fee and the return deadline.",
+    "parts": [
+      {
+        "a": "بِكَمْ تَأْجِيرُ الدَّرَّاجَةِ لِسَاعَتَيْنِ؟",
+        "b": "How much is it to rent a bicycle for two hours?",
+        "literal": "For how much is the rental of the bicycle for two hours?",
+        "speaker": "Visitor",
+        "info": [
+          {
+            "gloss": "how much",
+            "lemma": "كَمْ",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The prefix بِـ turns a question about quantity into a question about price.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "rental",
+            "lemma": "تَأْجِير",
+            "root": "اجر",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The verbal noun is the delayed subject. Its root also appears in أُجْرَة, “fee”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the bicycle",
+            "lemma": "دَرَّاجَة",
+            "root": "درج",
+            "pos": "noun",
+            "englishPositions": [
+              6,
+              7
+            ],
+            "features": {},
+            "grammar": "This noun is genitive after تَأْجِيرُ. It names what is being rented.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "for two hours",
+            "lemma": "سَاعَة",
+            "root": "سوع",
+            "pos": "noun",
+            "englishPositions": [
+              8,
+              9,
+              10
+            ],
+            "features": {},
+            "grammar": "The initial لِـ marks duration. The genitive dual ending expresses two hours.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "عَشَرَةُ دَنَانِيرَ، وَالْخُوذَةُ مَجَّانِيَّةٌ.",
+        "b": "Ten dinars, and the helmet is free.",
+        "literal": "Ten dinars, and the helmet is free.",
+        "speaker": "Attendant",
+        "info": [
+          {
+            "gloss": "ten",
+            "lemma": "عَشَرَة",
+            "root": "عشر",
+            "pos": "noun_num",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The numeral has ة because the singular noun دِينَار is masculine.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "dinars",
+            "lemma": "دِينَار",
+            "root": "",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The broken plural is genitive after the number. This plural pattern takes a fatḥa here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "and the helmet",
+            "lemma": "خُوذَة",
+            "root": "",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "وَ introduces a new nominal sentence with الْخُوذَةُ as its topic.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "free of charge",
+            "lemma": "مَجَّانِيّ",
+            "root": "مجن",
+            "pos": "adj",
+            "englishPositions": [
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The feminine predicate agrees with خُوذَة. It means “free of charge”, unlike فَارِغ, “unoccupied”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "وَمَتَى عَلَيَّ أَنْ أُعِيدَهَا؟",
+        "b": "And when must I return it?",
+        "literal": "And when is it upon me to return it?",
+        "speaker": "Visitor",
+        "info": [
+          {
+            "gloss": "and when",
+            "lemma": "مَتَى",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The prefixed conjunction links the new question about time to the earlier question about price.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I must",
+            "lemma": "عَلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "عَلَى with a first-person suffix expresses obligation. Literally the duty is “upon me”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "to",
+            "lemma": "أَنْ",
+            "root": "",
+            "pos": "part_sub",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "أَنْ introduces the action that the visitor is required to perform.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I return it",
+            "lemma": "أَعَادَ",
+            "root": "عود",
+            "pos": "verb",
+            "englishPositions": [
+              3,
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The verb is subjunctive after أَنْ. The feminine pronoun ـهَا refers to the bicycle.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "قَبْلَ أَنْ نُغْلِقَ الْمَحَلَّ فِي السَّادِسَةِ.",
+        "b": "Before we close the shop at six.",
+        "literal": "Before we close the shop at the sixth hour.",
+        "speaker": "Attendant",
+        "info": [
+          {
+            "gloss": "before",
+            "lemma": "قَبْل",
+            "root": "قبل",
+            "pos": "noun",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This time expression introduces the deadline.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "that",
+            "lemma": "أَنْ",
+            "root": "",
+            "pos": "part_sub",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "After قَبْلَ this particle lets an entire action serve as the time reference.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "we close",
+            "lemma": "أَغْلَقَ",
+            "root": "غلق",
+            "pos": "verb",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The prefix نُـ refers to the staff. The final fatḥa marks the subjunctive after أَنْ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the shop",
+            "lemma": "مَحَلّ",
+            "root": "حلل",
+            "pos": "noun",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The shop is the direct object of “we close”, so it is accusative.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "at",
+            "lemma": "فِي",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "فِي introduces a clock time here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "six",
+            "lemma": "سَادِس",
+            "root": "سدس",
+            "pos": "adj",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "The feminine ordinal refers to the implied noun السَّاعَة, “hour”. The expression means six o’clock.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s35",
+    "level": "B1",
+    "ar": "مَوْعِدٌ جَدِيدٌ",
+    "en": "Changing an appointment",
+    "task": "Move a booking and confirm the new time.",
+    "parts": [
+      {
+        "a": "أَوَدُّ تَأْجِيلَ مَوْعِدِي إِلَى الْخَمِيسِ.",
+        "b": "I’d like to move my appointment to Thursday.",
+        "literal": "I would like the postponement of my appointment until Thursday.",
+        "speaker": "Client",
+        "info": [
+          {
+            "gloss": "I would like",
+            "lemma": "وَدَّ",
+            "root": "ودد",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "This first-person imperfect is a polite way to introduce a request.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "postponing",
+            "lemma": "تَأْجِيل",
+            "root": "اجل",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "This verbal noun is the direct object of أَوَدُّ and starts a possessive construction.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "my appointment",
+            "lemma": "مَوْعِد",
+            "root": "وعد",
+            "pos": "noun",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The suffix ـِي identifies the appointment as the speaker’s.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "to",
+            "lemma": "إِلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "This preposition introduces the new date.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "Thursday",
+            "lemma": "خَمِيس",
+            "root": "خمس",
+            "pos": "noun",
+            "englishPositions": [
+              7
+            ],
+            "features": {},
+            "grammar": "The name of the day is definite in Arabic. Its kasra follows إِلَى.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "لَمْ يَبْقَ إِلَّا مَوْعِدٌ وَاحِدٌ.",
+        "b": "Only one appointment is left.",
+        "literal": "Nothing remains except one appointment.",
+        "speaker": "Receptionist",
+        "info": [
+          {
+            "gloss": "did not",
+            "lemma": "لَمْ",
+            "root": "",
+            "pos": "part_neg",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "With إِلَّا the negative construction limits the available choices to one.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "remains",
+            "lemma": "بَقِيَ",
+            "root": "بقي",
+            "pos": "verb",
+            "englishPositions": [
+              3,
+              4
+            ],
+            "features": {},
+            "grammar": "The jussive after لَمْ drops the final weak letter of يَبْقَى. The fatḥa remains on ق.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "except",
+            "lemma": "إِلَّا",
+            "root": "",
+            "pos": "part_restrict",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "After negation this particle produces the meaning “only”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "an appointment",
+            "lemma": "مَوْعِد",
+            "root": "وعد",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The appointment is the subject of يَبْقَ. It remains nominative after إِلَّا here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "one",
+            "lemma": "وَاحِد",
+            "root": "وحد",
+            "pos": "adj",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The number follows the noun and agrees with it in case and gender.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "هَلْ هُوَ قَبْلَ الظُّهْرِ؟",
+        "b": "Is it before noon?",
+        "literal": "Is it before noon?",
+        "speaker": "Client",
+        "info": [
+          {
+            "gloss": "question marker",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The client asks for confirmation rather than an exact time.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "it",
+            "lemma": "هُوَ",
+            "root": "",
+            "pos": "pron",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The masculine pronoun refers to مَوْعِد.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "before",
+            "lemma": "قَبْل",
+            "root": "قبل",
+            "pos": "noun",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The time word takes the accusative and relates the appointment to noon.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "noon",
+            "lemma": "ظُهْر",
+            "root": "ظهر",
+            "pos": "noun",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The noun after قَبْلَ is genitive.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "نَعَمْ، فِي الْعَاشِرَةِ وَالنِّصْفِ.",
+        "b": "Yes, at half past ten.",
+        "literal": "Yes, at the tenth hour and a half.",
+        "speaker": "Receptionist",
+        "info": [
+          {
+            "gloss": "yes",
+            "lemma": "نَعَمْ",
+            "root": "",
+            "pos": "part",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The receptionist first confirms that the time is before noon.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "at",
+            "lemma": "فِي",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The preposition introduces the exact hour.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "ten",
+            "lemma": "عَاشِر",
+            "root": "عشر",
+            "pos": "adj",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The feminine ordinal agrees with an understood سَاعَة. English uses the cardinal “ten”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "and a half",
+            "lemma": "نِصْف",
+            "root": "نصف",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The conjunction links the half hour to the hour. Arabic names the hour first.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s36",
+    "level": "B1",
+    "ar": "عِنْدَ السَّاعَاتِيِّ",
+    "en": "At the watchmaker’s",
+    "task": "Explain a fault and ask when the repair will be ready.",
+    "parts": [
+      {
+        "a": "تَتَأَخَّرُ سَاعَتِي خَمْسَ دَقَائِقَ كُلَّ يَوْمٍ.",
+        "b": "My watch loses five minutes every day.",
+        "literal": "My watch falls behind five minutes each day.",
+        "speaker": "Customer",
+        "info": [
+          {
+            "gloss": "loses time",
+            "lemma": "تَأَخَّرَ",
+            "root": "اخر",
+            "pos": "verb",
+            "englishPositions": [
+              2
+            ],
+            "features": {},
+            "grammar": "The initial تَـ agrees with سَاعَتِي. For a clock this verb means to run slow.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "my watch",
+            "lemma": "سَاعَة",
+            "root": "سوع",
+            "pos": "noun",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The ة becomes ت before the possessive suffix. The watch is the subject.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "five",
+            "lemma": "خَمْسَة",
+            "root": "خمس",
+            "pos": "noun_num",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The accusative number measures how far the watch falls behind. دَقِيقَة is feminine, so the numeral lacks ة.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "minutes",
+            "lemma": "دَقِيقَة",
+            "root": "دقق",
+            "pos": "noun",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "This genitive broken plural takes a fatḥa because it is a diptote.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "every",
+            "lemma": "كُلّ",
+            "root": "كلل",
+            "pos": "noun",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "The accusative expression كُلَّ يَوْمٍ gives the frequency of the problem.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "day",
+            "lemma": "يَوْم",
+            "root": "يوم",
+            "pos": "noun",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "The singular genitive noun after كُلَّ gives the repeated unit of time.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مَتَى غَيَّرْتَ الْبَطَّارِيَّةَ؟",
+        "b": "When did you change the battery?",
+        "literal": "When did you change the battery?",
+        "speaker": "Watchmaker",
+        "info": [
+          {
+            "gloss": "when",
+            "lemma": "مَتَى",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The watchmaker asks when a past action took place.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you changed",
+            "lemma": "غَيَّرَ",
+            "root": "غير",
+            "pos": "verb",
+            "englishPositions": [
+              1,
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The past ending ـتَ addresses one man. The doubled ي belongs to the verb pattern.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the battery",
+            "lemma": "بَطَّارِيَّة",
+            "root": "",
+            "pos": "noun",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The battery is the direct object and carries the accusative fatḥa.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مُنْذُ أُسْبُوعٍ فَقَطْ. هَلْ تُصْلِحُهَا الْيَوْمَ؟",
+        "b": "Just a week ago. Can you fix it today?",
+        "literal": "Only a week ago. Will you repair it today?",
+        "speaker": "Customer",
+        "info": [
+          {
+            "gloss": "ago",
+            "lemma": "مُنْذُ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "Before a duration, مُنْذُ can tell us how long ago an event happened.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "a week",
+            "lemma": "أُسْبُوع",
+            "root": "سبع",
+            "pos": "noun",
+            "englishPositions": [
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "The time unit is genitive after مُنْذُ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "only",
+            "lemma": "فَقَطْ",
+            "root": "",
+            "pos": "adv",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "The limiting word follows the duration, unlike “just” in the natural translation.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "question marker",
+            "lemma": "هَلْ",
+            "root": "",
+            "pos": "part_interrog",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The speaker now shifts from answering a question to asking one.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you repair it",
+            "lemma": "أَصْلَحَ",
+            "root": "صلح",
+            "pos": "verb",
+            "englishPositions": [
+              5,
+              6,
+              7
+            ],
+            "features": {},
+            "grammar": "The feminine object suffix ـهَا refers to the watch in this request for a repair.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "today",
+            "lemma": "يَوْم",
+            "root": "يوم",
+            "pos": "noun",
+            "englishPositions": [
+              8
+            ],
+            "features": {},
+            "grammar": "الْيَوْمَ is an accusative expression of time here.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "سَأَفْحَصُهَا أَوَّلًا، ثُمَّ أَتَّصِلُ بِكَ.",
+        "b": "I’ll check it first, then call you.",
+        "literal": "I will inspect it first, then I will contact you.",
+        "speaker": "Watchmaker",
+        "info": [
+          {
+            "gloss": "I will inspect it",
+            "lemma": "فَحَصَ",
+            "root": "فحص",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1,
+              2
+            ],
+            "features": {},
+            "grammar": "سَـ points to the future, أَ marks the speaker and ـهَا refers back to the watch.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "first",
+            "lemma": "أَوَّل",
+            "root": "اول",
+            "pos": "adv",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "This adverb places the inspection before the call.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "then",
+            "lemma": "ثُمَّ",
+            "root": "",
+            "pos": "conj",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "The conjunction orders two actions with a gap between them.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I call",
+            "lemma": "اِتَّصَلَ",
+            "root": "وصل",
+            "pos": "verb",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "The initial أَ marks the speaker. The earlier future marker also sets the time for this verb.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "you",
+            "lemma": "بِ",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "The verb اِتَّصَلَ uses بِـ before the person contacted. The suffix ـكَ refers to the customer.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s37",
+    "level": "B1",
+    "ar": "طَرْدٌ لِلْجَارِ",
+    "en": "A neighbour’s parcel",
+    "task": "Explain a delivery mistake and arrange collection.",
+    "parts": [
+      {
+        "a": "وَصَلَنِي طَرْدٌ لَا يَحْمِلُ اسْمِي.",
+        "b": "I received a parcel that doesn’t bear my name.",
+        "literal": "A parcel that does not bear my name reached me.",
+        "speaker": "Resident",
+        "info": [
+          {
+            "gloss": "reached me",
+            "lemma": "وَصَلَ",
+            "root": "وصل",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The object ـنِي refers to the resident. In Arabic the parcel is the subject of the verb.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "a parcel",
+            "lemma": "طَرْد",
+            "root": "طرد",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "The indefinite subject is followed by a whole clause describing it.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "does not",
+            "lemma": "لَا",
+            "root": "",
+            "pos": "part_neg",
+            "englishPositions": [
+              5
+            ],
+            "features": {},
+            "grammar": "This particle negates the following imperfect verb.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "bears",
+            "lemma": "حَمَلَ",
+            "root": "حمل",
+            "pos": "verb",
+            "englishPositions": [
+              4,
+              6
+            ],
+            "features": {},
+            "grammar": "The subject of “bears” is understood from طَرْدٌ. No relative pronoun is needed after this indefinite noun.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "my name",
+            "lemma": "اِسْم",
+            "root": "سمو",
+            "pos": "noun",
+            "englishPositions": [
+              7,
+              8
+            ],
+            "features": {},
+            "grammar": "The object of يَحْمِلُ has the possessive ending ـِي.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "مَا الْعُنْوَانُ الْمَكْتُوبُ عَلَيْهِ؟",
+        "b": "What address is written on it?",
+        "literal": "What is the address written on it?",
+        "speaker": "Courier",
+        "info": [
+          {
+            "gloss": "what",
+            "lemma": "مَا",
+            "root": "",
+            "pos": "pron_interrog",
+            "englishPositions": [
+              0
+            ],
+            "features": {},
+            "grammar": "This interrogative requests information about the address.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the address",
+            "lemma": "عُنْوَان",
+            "root": "عنون",
+            "pos": "noun",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The definite noun is nominative in the question.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "written",
+            "lemma": "مَكْتُوب",
+            "root": "كتب",
+            "pos": "adj",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "This passive participle describes the address. It matches the noun in definiteness, gender, number and case.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "on it",
+            "lemma": "عَلَى",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4,
+              5
+            ],
+            "features": {},
+            "grammar": "The suffix refers to the parcel. The preposition changes from عَلَى to عَلَيْـ before it.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "الطَّابِقُ الثَّالِثُ. أَنَا فِي الطَّابِقِ الثَّانِي.",
+        "b": "The third floor. I’m on the second floor.",
+        "literal": "The third floor. I am on the second floor.",
+        "speaker": "Resident",
+        "info": [
+          {
+            "gloss": "the floor",
+            "lemma": "طَابِق",
+            "root": "طبق",
+            "pos": "noun",
+            "englishPositions": [
+              0,
+              2
+            ],
+            "features": {},
+            "grammar": "This short answer gives the address as a nominative phrase.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "third",
+            "lemma": "ثَالِث",
+            "root": "ثلث",
+            "pos": "adj",
+            "englishPositions": [
+              1
+            ],
+            "features": {},
+            "grammar": "The definite ordinal follows the noun and matches its nominative case.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I",
+            "lemma": "أَنَا",
+            "root": "",
+            "pos": "pron",
+            "englishPositions": [
+              3
+            ],
+            "features": {},
+            "grammar": "The independent pronoun introduces a contrast with the address on the parcel.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "on",
+            "lemma": "فِي",
+            "root": "",
+            "pos": "prep",
+            "englishPositions": [
+              4
+            ],
+            "features": {},
+            "grammar": "Arabic uses فِي to identify the floor where someone lives.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "the floor",
+            "lemma": "طَابِق",
+            "root": "طبق",
+            "pos": "noun",
+            "englishPositions": [
+              5,
+              7
+            ],
+            "features": {},
+            "grammar": "This time the same noun is genitive because it follows فِي.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "second",
+            "lemma": "ثَانٍ",
+            "root": "ثني",
+            "pos": "adj",
+            "englishPositions": [
+              6
+            ],
+            "features": {},
+            "grammar": "The ordinal agrees with the preceding genitive noun. The case ending is not visible on the final ي.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      },
+      {
+        "a": "دَعْهُ عِنْدَكَ، سَأَمُرُّ بَعْدَ قَلِيلٍ.",
+        "b": "Keep it with you. I’ll stop by shortly.",
+        "literal": "Leave it with you. I will pass by after a little while.",
+        "speaker": "Courier",
+        "info": [
+          {
+            "gloss": "leave it",
+            "lemma": "وَدَعَ",
+            "root": "ودع",
+            "pos": "verb",
+            "englishPositions": [
+              0,
+              1
+            ],
+            "features": {},
+            "grammar": "The imperative دَعْ addresses one man and the pronoun ـهُ refers to the parcel.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "with you",
+            "lemma": "عِنْد",
+            "root": "عند",
+            "pos": "noun",
+            "englishPositions": [
+              2,
+              3
+            ],
+            "features": {},
+            "grammar": "This place expression plus ـكَ means “at your place” or “in your care”.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "I will stop by",
+            "lemma": "مَرَّ",
+            "root": "مرر",
+            "pos": "verb",
+            "englishPositions": [
+              4,
+              5,
+              6
+            ],
+            "features": {},
+            "grammar": "The future marker سَـ precedes the first-person verb. The doubled ر represents the last two root consonants.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "after",
+            "lemma": "بَعْد",
+            "root": "بعد",
+            "pos": "noun",
+            "englishPositions": [
+              7
+            ],
+            "features": {},
+            "grammar": "The time expression begins with accusative بَعْدَ.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          },
+          {
+            "gloss": "a little",
+            "lemma": "قَلِيل",
+            "root": "قلل",
+            "pos": "adj",
+            "englishPositions": [
+              7
+            ],
+            "features": {},
+            "grammar": "بَعْدَ قَلِيلٍ means “shortly”. The implied unit is a short amount of time.",
+            "source": "Juthoor · dialogue notes",
+            "reviewed": true
+          }
+        ]
+      }
+    ]
+  }
+]

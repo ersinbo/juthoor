@@ -89,7 +89,26 @@ graded.forEach((story,i)=>{
 // Phrase anchors and narration keys must follow the actual, vocalised Arabic.
 const stories=Object.fromEntries(read('samples').map(([_,body],i)=>['s'+i,body]))
 const sentences=new Set()
-for(const x of graded){
+const conversations=read('conversations')
+assert.equal(conversations.length,12)
+for(const [i,x] of conversations.entries()){
+  assert.equal(x.id,'s'+(26+i))
+  assert.equal(new Set(x.parts.map(p=>p.speaker)).size,2)
+  for(const p of x.parts){
+    assert.equal(p.info.length,p.a.match(/[ء-ٰٟٱ]+/gu).length)
+    const en=p.b.match(/[a-zA-Z]+(?:['’][a-zA-Z]+)*/g)
+    const covered=new Set()
+    for(const word of p.info){
+      assert(word.lemma&&word.gloss&&word.grammar&&word.pos&&word.reviewed)
+      for(const j of word.englishPositions){
+        assert(en[j],p.b)
+        covered.add(j)
+      }
+    }
+    assert.equal(covered.size,en.length,p.b)
+  }
+}
+for(const x of [...graded,...conversations]){
   stories[x.id]=x.parts.map(p=>p.a).join(' ')
   for(const p of x.parts)sentences.add(p.a)
 }

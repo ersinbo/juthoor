@@ -205,3 +205,50 @@ dialog:has(#textReview){width:min(94%,760px)}
   .reading .row h2{max-width:100%;overflow-wrap:anywhere}
   .reading .ar{overflow-wrap:anywhere}
 }
+@media(min-width:1021px){
+  .grid.collections{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .collections .tile{grid-column:span 2}
+  .collections .tile:nth-child(-n+2){grid-column:span 3;display:grid;grid-template-columns:39% 1fr;align-items:center;gap:0 18px;padding:16px}
+  .collections .tile:nth-child(-n+2) .ar{grid-row:span 2;margin:0}
+  .collections .tile:nth-child(-n+2) h3{align-self:end}
+  .collections .tile:nth-child(-n+2) small{align-self:start}
+}
+@media(min-width:651px) and (max-width:1020px){.collections .tile:last-child{grid-column:span 2}}
+.dialogueCard p{margin:5px 0}
+.roleOptions{background:var(--soft);border-radius:14px;padding:14px;margin-bottom:14px}
+.roleOptions p{margin-bottom:8px;font-weight:600}
+.roleOptions select{max-width:100%;margin-left:4px;background:var(--card);color:var(--ink)}
+.roleOptions small:not(:empty){display:block;margin-top:8px}
+.conversation .turn{margin:0 8% 12px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px 14px 14px 2px}
+.conversation .turn:nth-child(even){margin:0 0 12px 8%;border-radius:14px 14px 2px;background:var(--paper)}
+.turn .row strong{font-size:.92rem;color:var(--mute)}
+.turn .row button{padding:8px 12px}
+.turn p.ar{margin:10px 0}
+.turn p:last-child{margin-bottom:0}
+.turn .literalLine{margin-top:10px}
+.turn .cue{padding:14px 0 4px}
+.nextLesson{display:inline-block;margin-top:22px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  .conversation .turn,.conversation .turn:nth-child(even){margin:0 0 10px;padding:12px}
+  .roleOptions select{margin:6px 0 0}
+}
+
+.listenBar .copyLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px}
+.listenBar .copyLink span{font-size:14px;margin:0}
+.roleOptions{margin-top:4px}
+.roleOptions select{padding:10px}
+.roleOptions small:empty{display:none}
+.reading .conversation{padding-top:8px}
+@media(max-width:600px){
+  .listenBar{gap:5px;margin:12px 0 4px}
+  .listenBar .copyLink{margin-left:auto}
+  .listenBar .copyLink span{display:none}
+  .listenBar select{padding-inline:6px;max-width:29%}
+  .listenBar #pageRate{max-width:24%}
+  .readerHint{font-size:14px}
+  .readingTools{margin:6px 0 0;padding:8px 0}
+  .roleOptions{padding:12px}
+  .roleOptions p{margin:0}
+  .roleOptions select{margin-left:3px}
+  .reading .ar{margin-bottom:8px}
+}

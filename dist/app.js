@@ -57,7 +57,7 @@ function dialog(html) {
 }
 
 function library() {
-  return [...db.texts, ...samples, ...fiqhBooks, ...chapters.map((c, i) => ({
+  return [...db.texts, ...samples, ...dialogues, ...fiqhBooks, ...chapters.map((c, i) => ({
     id: 'q' + i,
     en: c.transliteration,
     ar: c.name,
@@ -80,7 +80,7 @@ function home() {
   const all=library()
   let x=all.find(v=>v.id===db.last)||samples[0]
   if(db.pos[x.id]?.done&&x.id.startsWith('s')){
-    const sameLevel=samples.filter(v=>v.level===x.level&&!db.pos[v.id]?.done)
+    const sameLevel=(x.task?dialogues:samples).filter(v=>v.level===x.level&&!db.pos[v.id]?.done)
     x=sameLevel[0]||x
   }
   const p=db.pos[x.id],dueCount=due().length
@@ -98,6 +98,8 @@ function home() {
       ar: 'نصوص قصيرة',
       en: 'Short readings',
       desc: samples.length+' stories · A1–C2 · Guided practice'
+    }, {
+      id:'conversations',ar:'حِوَارَات يَوْمِيَّة',en:'Everyday conversations',desc:dialogues.length+' dialogues · A1–B1 · Role-play'
     }, {
       id:'fiqh',ar:'الْفِقْهُ الْأَكْبَرُ',en:'Towards al-Fiqh al-Akbar',desc:pathDone()+' / 31 complete · Adaptive reading'
     }, {
@@ -120,17 +122,19 @@ function searchable(list, render) {
   let input = $('main input');
   let levels,longOnly
   if(list.some(x=>x.level)){
-   input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels','A1','A2','B1','B2','C1','C2'].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
+   input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels',...new Set(list.map(x=>x.level))].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
    levels=$('#readingLevels')
+   if(list.some(x=>x.focus)){
    levels.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="longBeginner"> Longer beginner stories · A1 and A2</label>')
    longOnly=$('#longBeginner')
    longOnly.onchange=()=>{
     if(longOnly.checked)levels.firstElementChild.click()
     filter()
    }
+   }
    levels.onclick=e=>{
     if(!e.target.matches('button'))return
-    if(/^[BC]/.test(e.target.dataset.level))longOnly.checked=false
+    if(longOnly&&/^[BC]/.test(e.target.dataset.level))longOnly.checked=false
     for(const button of levels.children)button.setAttribute('aria-pressed',String(button===e.target))
     filter()
    }
@@ -157,7 +161,7 @@ function collection(t) {
     main.innerHTML+='<p>Start with A1 for short, everyday sentences. B1–B2 introduce longer stories, and C1–C2 explore style and inference.</p>'+
       '<p class="muted">Practice completed for '+done+' of '+samples.length+' stories · Levels are approximate.</p>'
   }
-  searchable(library().filter(x => x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
+  searchable(library().filter(x => !x.task&&x.id[0] === t[0]).sort((a,b)=>t==='samples'?a.level.localeCompare(b.level):0).map((x, i) => ({
     ...x,
     i,
     search: [x.en, x.ar, x.desc, practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
@@ -260,12 +264,12 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
-      '<h2 dir="auto">' + esc(x.en) + '</h2>', db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
+      '<h2 dir="auto">' + esc(x.en) + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    listenBar() + readerTools() + focusRoots(x) + '<div id="stats"></div><small class="readerHint">Select a word for its meaning, pronunciation and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(gradedPage).join('') : (db
+    listenBar() + readerTools() + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.task?dialoguePage:gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k) +
@@ -273,6 +277,7 @@ function draw(delta = 0) {
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
     '</div></article>';
+  if(x.task&&active.role)setRole(active.role)
   setupPractice()
   $('#stats').innerHTML = pageStats();
   scrollTo(0, 0);
@@ -282,7 +287,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
+  location.hash = active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
 }
 
 function resizeText(n) {
@@ -647,7 +652,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v5df377e5c5679b'
+const CACHE = 'juthoor-va5c842f36889cf'
 async function route() {
   stopRecording()
   clearPreview()
@@ -666,8 +671,9 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h, graded, fiqh, practice] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice'].map(load));
+      let [s, c, h, graded, fiqh, practice, conversations] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice','conversations'].map(load));
       practiceBank=practice
+      dialogues=conversations.map(x=>({...x,body:x.parts.map(p=>p.a).join('\n'),english:x.parts.map(p=>p.b).join(' '),desc:x.level+' · '+x.parts.length+' lines · '+practice[x.id].topic}))
       fiqhBooks=buildFiqh(fiqh)
       samples = s.map(([name, body], i) => ({
         id: 's' + i,
@@ -691,6 +697,7 @@ async function route() {
     if (seq !== token) return
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
     else if(t==='fiqh')fiqhShelf();
+    else if(t==='conversations')dialogueShelf();
     else if (t === 'read') await reader(id, seq);
     else if (t === 'roots') await roots(id, seq);
     else if (t === 'review') review();
@@ -882,6 +889,7 @@ function adjacentLine(el,step){
   while(i>=0&&i<words.length){
     const candidate=main.querySelector('.word[data-index="'+i+'"]')
     const box=candidate.getBoundingClientRect()
+    if(!box.width){i+=step;continue}
     if(Math.abs(box.top-r.top)>r.height/2){
       if(top!=null&&Math.abs(box.top-top)>r.height/2)break
       top=box.top
@@ -904,7 +912,13 @@ document.addEventListener('keydown',e=>{
 function moveWord(key){
   const keepPin=pinned
   const step=['ArrowLeft','ArrowDown'].includes(key)?1:-1
-  const wordAt=i=>main.querySelector('.word[data-index="'+i+'"]')
+  const wordAt=i=>{
+    while(i>=0&&i<words.length){
+      const target=main.querySelector('.word[data-index="'+i+'"]')
+      if(target&&!target.closest('[hidden]'))return target
+      i+=step
+    }
+  }
   const el=currentWord||$('.reading .word:focus')
   let next
   if(!el)next=wordAt(0)

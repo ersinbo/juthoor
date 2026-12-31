@@ -2,7 +2,7 @@
 import base64, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
 out=Path(__file__).parent/'dist'
-stories=json.loads((out/'graded.json').read_text())
+stories=json.loads((out/'conversations.json').read_text())+json.loads((out/'graded.json').read_text())
 def filename(t):
     return 'speech/'+hashlib.sha256(t.encode()).hexdigest()[:16]+'.mp3'
 def index():

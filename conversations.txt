@@ -1,0 +1,281 @@
+# A1|فِي الْمَخْبَزِ|At the bakery|Customer|Baker|Order two loaves and ask for the price.
+أُرِيدُ رَغِيفَيْنِ، مِنْ فَضْلِكَ.|I’d like two loaves, please.|I want two loaves, out of your kindness.
+I want|أَرَادَ|رود|verb|0 1|The initial أُ marks the speaker. The request becomes more polite with the last two words.
+two loaves|رَغِيف|رغف|noun|2 3|The object of أُرِيدُ is dual. The ending ـَيْنِ tells the baker exactly how many loaves to give.
+from|مِنْ||prep|4|This preposition begins the polite expression مِنْ فَضْلِكَ, “please”.
+your kindness|فَضْل|فضل|noun|4|The noun is genitive after مِنْ. The ending ـكَ addresses one man.
+خُبْزٌ أَبْيَضُ أَمْ أَسْمَرُ؟|White bread or brown?|White bread or brown?
+bread|خُبْز|خبز|noun|1|The noun is masculine and singular. Both colour words describe this same bread.
+white|أَبْيَض|بيض|adj|0|This colour adjective follows خُبْزٌ. It takes a single ḍamma, without tanwīn.
+or|أَمْ||conj|2|The baker offers two alternatives and asks the customer to choose between them.
+brown|أَسْمَر|سمر|adj|3|The second adjective describes the same bread. There is no need to repeat خُبْز.
+أَسْمَرُ، لَوْ سَمَحْتَ. كَمِ الثَّمَنُ؟|Brown, please. How much is it?|Brown, if you permit. How much is the price?
+brown|أَسْمَر|سمر|adj|0|The customer repeats only the chosen adjective. The noun is understood from the question.
+if|لَوْ||conj|1|لَوْ introduces a condition. Together with سَمَحْتَ it makes the request polite.
+you permitted|سَمَحَ|سمح|verb|1|The ending ـتَ addresses one man. The whole formula لَوْ سَمَحْتَ functions as “please”.
+how much|كَمْ||pron_interrog|2 3|The final kasra links كَمْ to the next word, which begins with the definite article.
+the price|ثَمَن|ثمن|noun|4 5|The definite noun names what the customer wants to know. There is no separate verb for “is”.
+ثَلَاثَةُ دَرَاهِمَ لِلرَّغِيفَيْنِ.|Three dirhams for both loaves.|Three dirhams for the two loaves.
+three|ثَلَاثَة|ثلث|noun_num|0|The singular دِرْهَم is masculine, so the number three is written with ة.
+dirhams|دِرْهَم||noun|1|The counted plural is genitive after the number. دَرَاهِم is a diptote, so it has a fatḥa here.
+for the two loaves|رَغِيف|رغف|noun|2 3 4|لِـ introduces the price’s scope. The dual ending tells us that the price covers both loaves.
+
+# A1|عِنْدَ الْمَوْقِفِ|At the bus stop|Visitor|Driver|Check the destination before boarding.
+هَلْ تَذْهَبُ هَذِهِ الْحَافِلَةُ إِلَى الْمَحَطَّةِ؟|Does this bus go to the station?|Does this bus go to the station?
+does|هَلْ||part_interrog|0|هَلْ turns the statement into a question that can be answered with yes or no.
+goes|ذَهَبَ|ذهب|verb|3|The feminine verb agrees with الْحَافِلَةُ, the bus.
+this|هَذِهِ||pron_dem|1|This feminine demonstrative points to a specific bus.
+the bus|حَافِلَة|حفل|noun|2|This definite noun identifies what هَذِهِ points to. The bus is the subject of تَذْهَبُ.
+to|إِلَى||prep|4|إِلَى introduces the destination.
+the station|مَحَطَّة|حطط|noun|5 6|The destination takes a kasra after the preposition إِلَى.
+لَا، هَذِهِ تَذْهَبُ إِلَى السُّوقِ.|No, this one goes to the market.|No, this one goes to the market.
+no|لَا||part_neg|0|Here لَا is a complete negative answer.
+this one|هَذِهِ||pron_dem|1 2|The feminine form stands alone because the listener already knows the noun حَافِلَة.
+goes|ذَهَبَ|ذهب|verb|3|The initial تَـ agrees with the bus. The driver is describing its usual route.
+to|إِلَى||prep|4|The same preposition introduces a different destination.
+the market|سُوق|سوق|noun|5 6|The kasra follows إِلَى. The article’s ل is assimilated to the following س in speech.
+وَأَيْنَ حَافِلَةُ الْمَحَطَّةِ؟|And where is the bus to the station?|And where is the bus of the station?
+and where|أَيْنَ||pron_interrog|0 1 2|وَ connects this follow-up question to the driver’s answer. أَيْنَ asks for a location.
+the bus|حَافِلَة|حفل|noun|3 4|The first noun in a possessive phrase takes no article of its own.
+the station|مَحَطَّة|حطط|noun|5 6 7|The second noun is genitive. It specifies which bus the visitor needs.
+هُنَاكَ، أَمَامَ الْمَطْعَمِ.|Over there, in front of the restaurant.|There, in front of the restaurant.
+over there|هُنَاكَ||adv|0 1|This place expression points away from the speaker. Compare هُنَا, “here”.
+in front of|أَمَام|امم|noun|2 3 4|This location word is in the accusative and introduces a landmark.
+the restaurant|مَطْعَم|طعم|noun|5 6|The landmark after أَمَامَ is genitive. The root ط ع م links this place to food.
+
+# A1|فِي قَاعَةِ الْقِرَاءَةِ|Is this seat taken?|Reader|Student|Ask before taking a seat.
+هَلْ هَذَا الْمَقْعَدُ فَارِغٌ؟|Is this seat free?|Is this seat empty?
+is|هَلْ||part_interrog|0|This particle asks for a yes or no answer. Arabic uses no separate present-tense “is” here.
+this|هَذَا||pron_dem|1|Use هَذَا to point to a masculine singular noun close by.
+the seat|مَقْعَد|قعد|noun|2|The article connects the noun to هَذَا. Together they mean “this seat”.
+free|فَارِغ|فرغ|adj|3|The adjective tells us something about the seat. Without the article it functions as the predicate.
+عَفْوًا، هَذَا لِصَدِيقِي.|Sorry, this one is for my friend.|Pardon, this is for my friend.
+sorry|عَفْو|عفو|noun|0|This accusative expression softens the refusal.
+this one|هَذَا||pron_dem|1 2|The speaker leaves the word for seat understood.
+for my friend|صَدِيق|صدق|noun|3 4 5 6|The prefix لِـ means “for” and ـِي means “my”. The whole phrase tells us who will use the seat.
+وَذَلِكَ الْمَقْعَدُ عِنْدَ النَّافِذَةِ؟|And that seat by the window?|And that seat beside the window?
+and that|ذَلِكَ||pron_dem|0 1|ذَلِكَ points to a more distant seat. The prefixed وَ links the two questions.
+the seat|مَقْعَد|قعد|noun|2|The noun follows the demonstrative and carries the definite article.
+by|عِنْد|عند|noun|3|This word locates the seat beside a landmark. It takes the accusative as an adverb of place.
+the window|نَافِذَة|نفذ|noun|4 5|The noun following عِنْدَ is genitive. The article’s ل is assimilated to ن in speech.
+نَعَمْ، ذَلِكَ فَارِغٌ. تَفَضَّلْ.|Yes, that one is free. Go ahead.|Yes, that is empty. Please proceed.
+yes|نَعَمْ||part|0|An affirmative answer can stand alone as a complete reply.
+that one|ذَلِكَ||pron_dem|1 2|This refers back to the seat by the window.
+free|فَارِغ|فرغ|adj|3 4|The predicate is nominative. Its masculine singular form agrees with the implied seat.
+go ahead|تَفَضَّلَ|فضل|verb|5 6|The imperative addresses one man and functions as a polite invitation. To one woman say تَفَضَّلِي.
+
+# A1|رَقْمٌ خَاطِئٌ|A wrong number|Caller|Resident|Check whom you have called and apologise.
+مَسَاءُ الْخَيْرِ. هَلْ سَامِرٌ هُنَاكَ؟|Good evening. Is Samer there?|Evening of goodness. Is Samer there?
+evening|مَسَاء|مسو|noun|1|The greeting starts with a noun in a possessive construction. It has no article or tanwīn.
+goodness|خَيْر|خير|noun|0|This genitive noun completes the greeting مَسَاءُ الْخَيْرِ.
+is|هَلْ||part_interrog|2|The caller asks a yes or no question.
+Samer|سَامِر|سمر|noun_prop|3|A proper name can take tanwīn even though it refers to a particular person.
+there|هُنَاكَ||adv|4|This location word completes the question about Samer.
+مَسَاءُ النُّورِ. مَنْ سَامِرٌ؟|Good evening. Who is Samer?|Evening of light. Who is Samer?
+evening|مَسَاء|مسو|noun|1|The reply echoes the first word of the greeting.
+light|نُور|نور|noun|0|The traditional reply replaces “goodness” with “light”. The noun remains genitive.
+who|مَنْ||pron_interrog|2 3|مَنْ asks about a person. The vowel distinguishes it from مِنْ, “from”.
+Samer|سَامِر|سمر|noun_prop|4|The name is nominative in this question about identity.
+أَلَيْسَ هَذَا بَيْتَ سَامِرٍ؟|Isn’t this Samer’s house?|Is this not the house of Samer?
+isn’t|لَيْسَ|ليس|verb|0|The question prefix أَ is attached to the negative verb لَيْسَ. The caller expects confirmation.
+this|هَذَا||pron_dem|1|This demonstrative is the subject of لَيْسَ.
+house of|بَيْت|بيت|noun|3|The predicate of لَيْسَ is accusative. بَيْتَ also begins the phrase naming the owner.
+Samer|سَامِر|سمر|noun_prop|2|The owner comes second in Arabic and takes the genitive ending ـٍ.
+عَفْوًا، الرَّقْمُ خَاطِئٌ.|Sorry, it’s the wrong number.|Pardon, the number is wrong.
+sorry|عَفْو|عفو|noun|0|This polite expression softens the correction that follows.
+the number|رَقْم|رقم|noun|2 4|The number is the topic. The ل of the article assimilates to ر.
+wrong|خَاطِئ|خطا|adj|1 3|An indefinite adjective gives information about the definite subject.
+آسِفٌ عَلَى الْإِزْعَاجِ.|Sorry to bother you.|Sorry for the disturbance.
+sorry|آسِف|اسف|adj|0|A male speaker says آسِفٌ. A female speaker says آسِفَةٌ.
+for|عَلَى||prep|1|With آسِفٌ this preposition introduces the reason for the apology.
+the disturbance|إِزْعَاج|زعج|noun|2 3|This verbal noun follows عَلَى and takes the genitive.
+
+# A2|فِي الْمَكْتَبَةِ|One more week|Reader|Librarian|Ask for more time with a library book.
+هَلْ يُمْكِنُنِي تَجْدِيدُ الْإِعَارَةِ؟|Can I renew the loan?|Is renewing the loan possible for me?
+question marker|هَلْ||part_interrog|0|هَلْ turns the request into a yes or no question.
+I can|أَمْكَنَ|مكن|verb|0 1|Literally, “it is possible for me”. The attached ـنِي refers to the reader.
+renewing|تَجْدِيد|جدد|noun|2|This verbal noun is the delayed subject of يُمْكِنُ, so it is nominative.
+the loan|إِعَارَة|عور|noun|3 4|The second term of تَجْدِيدُ الْإِعَارَةِ is genitive.
+أَيَّ كِتَابٍ تَقْصِدِينَ؟|Which book do you mean?|Which book do you mean?
+which|أَيّ||pron_interrog|0|The interrogative is the object of تَقْصِدِينَ and comes first in the question.
+book|كِتَاب|كتب|noun|1|The noun after أَيَّ is genitive. It defines what the librarian is asking about.
+you mean|قَصَدَ|قصد|verb|2 3 4|The initial تَـ and ending ـِينَ together address one woman.
+هَذَا. بَقِيَ لِي فَصْلٌ وَاحِدٌ.|This one. I have one chapter left.|This one. One chapter remains for me.
+this one|هَذَا||pron_dem|0 1|The reader points to the book. كِتَاب is masculine, so she uses هَذَا.
+remains|بَقِيَ|بقي|verb|6|The past form describes the resulting situation. English naturally uses “left”.
+for me|لِ||prep|2 3|The preposition لِـ carries a first-person suffix. The phrase identifies the reader with the chapter left to read.
+a chapter|فَصْل|فصل|noun|5|This is the subject of بَقِيَ. The ḍamma with tanwīn marks the nominative.
+one|وَاحِد|وحد|adj|4|Like an adjective, وَاحِد follows its noun and agrees with it in case and gender.
+لَكِ أُسْبُوعٌ آخَرُ.|You have one more week.|For you is another week.
+for you|لِ||prep|0 1|The kasra in ـكِ indicates that the librarian is addressing one woman.
+a week|أُسْبُوع|سبع|noun|2 4|This noun is the delayed subject of a sentence beginning with لَكِ.
+another|آخَر|اخر|adj|3|The adjective follows أُسْبُوعٌ. It has a single ḍamma because آخَر is a diptote.
+
+# A2|وِشَاحٌ مَفْقُودٌ|The lost scarf|Passenger|Clerk|Describe an item at the lost property desk.
+تَرَكْتُ وِشَاحِي فِي الْقِطَارِ.|I left my scarf on the train.|I left my scarf in the train.
+I left|تَرَكَ|ترك|verb|0 1|The ending ـتُ identifies the speaker as the person who left something behind.
+my scarf|وِشَاح|وشح|noun|2 3|The direct object carries the possessive suffix ـِي. The case vowel is not separately audible.
+on|فِي||prep|4|Arabic uses فِي to place the scarf inside the train. English usually says “on the train”.
+the train|قِطَار|قطر|noun|5 6|The noun after فِي is genitive.
+مَا لَوْنُهُ؟|What colour is it?|What is its colour?
+what|مَا||pron_interrog|0|Here مَا asks for information about a thing.
+its colour|لَوْن|لون|noun|1 2 3|The suffix ـهُ refers to the masculine noun وِشَاح. Arabic asks for “its colour”.
+أَحْمَرُ، وَعَلَيْهِ نُجُومٌ بَيْضَاءُ.|Red, with white stars on it.|Red, and on it are white stars.
+red|أَحْمَر|حمر|adj|0|The masculine adjective describes the scarf. The subject is understood.
+and on it|عَلَى||prep|1 4 5|وَ joins the descriptions. عَلَى changes to عَلَيْـ when the pronoun is attached.
+stars|نَجْم|نجم|noun|3|This broken plural is the late subject after the location عَلَيْهِ.
+white|أَبْيَض|بيض|adj|2|A non-human plural such as نُجُوم takes a feminine singular adjective, بَيْضَاءُ.
+وَجَدْنَاهُ! هَا هُوَ ذَا.|We found it! Here it is.|We found it! Here it is.
+we found it|وَجَدَ|وجد|verb|0 1 2|ـنَا is the subject “we”. The final ـهُ is the object, the scarf.
+here|هَا||part|3|This particle draws attention to something the clerk is showing.
+it|هُوَ||pron|4|The masculine pronoun refers back to the scarf.
+this|ذَا||pron_dem|3 4 5|This demonstrative completes the fixed expression هَا هُوَ ذَا, “here it is”.
+
+# A2|تَغْيِيرُ الرَّصِيفِ|A platform change|Traveller|Station attendant|Check a platform change and how much time is left.
+مِنْ أَيِّ رَصِيفٍ يَنْطَلِقُ قِطَارُ عَمَّانَ؟|Which platform does the train to Amman leave from?|From which platform does the train of Amman depart?
+from|مِنْ||prep|8|مِنْ introduces the point of departure. English can put “from” at the end.
+which|أَيّ||pron_interrog|0|The preceding preposition puts أَيِّ in the genitive.
+platform|رَصِيف|رصف|noun|1|This noun completes the phrase أَيِّ رَصِيفٍ and is genitive.
+departs|اِنْطَلَقَ|طلق|verb|2 7|This present verb describes a scheduled departure. The subject follows it.
+the train|قِطَار|قطر|noun|3 4|The subject of يَنْطَلِقُ begins a noun phrase identifying the service.
+Amman|عَمَّان||noun_prop|5 6|The place name is genitive in the construction. As a diptote it takes a fatḥa here.
+مِنَ الرَّصِيفِ الثَّالِثِ، لَا الثَّانِي.|From platform three, not two.|From the third platform, not the second.
+from|مِنْ||prep|0|The final fatḥa helps link مِنْ to the following definite article.
+the platform|رَصِيف|رصف|noun|1|The genitive ending follows مِنَ.
+third|ثَالِث|ثلث|adj|2|The ordinal follows the noun. Both are definite, masculine and genitive.
+not|لَا||part_neg|3|The attendant uses لَا to reject the second alternative.
+second|ثَانٍ|ثني|adj|4|The noun for platform is understood. The final ي conceals the short case vowel.
+كَمْ دَقِيقَةً بَقِيَتْ؟|How many minutes are left?|How many minutes remain?
+how many|كَمْ||pron_interrog|0 1|This interrogative asks about a count.
+minute|دَقِيقَة|دقق|noun|2|After interrogative كَمْ the counted unit normally appears in the singular accusative.
+remained|بَقِيَ|بقي|verb|3 4|The feminine ending matches the unit of time being counted.
+بَقِيَتْ عَشْرُ دَقَائِقَ. لَدَيْكَ وَقْتٌ.|Ten minutes remain. You have time.|Ten minutes remain. You have time.
+remain|بَقِيَ|بقي|verb|2|The feminine verb precedes the expression of duration.
+ten|عَشَرَة|عشر|noun_num|0|The numeral is the subject. With the feminine singular دَقِيقَة the form is عَشْر.
+minutes|دَقِيقَة|دقق|noun|1|This plural is genitive after the number. Its pattern takes fatḥa instead of kasra here.
+you have|لَدَى||adv|3 4|لَدَى plus the attached pronoun means “you have”. The ending ـكَ addresses one man.
+time|وَقْت|وقت|noun|5|The delayed subject وَقْتٌ has a nominative ending.
+
+# A2|دَعْوَةٌ لِلْعَشَاءِ|An invitation to dinner|Host|Guest|Accept an invitation and offer to bring something.
+هَلْ تَأْتِينَ لِلْعَشَاءِ غَدًا؟|Can you come for dinner tomorrow?|Will you come for dinner tomorrow?
+question marker|هَلْ||part_interrog|0|An invitation can be phrased as a yes or no question.
+you come|أَتَى|اتي|verb|1 2|تَـ and ـِينَ address one woman. The time word at the end gives this present form future meaning.
+for dinner|عَشَاء|عشو|noun|3 4|The attached preposition لِـ combines with the definite article to give لِلْـ.
+tomorrow|غَد|غدو|noun|5|The accusative time word tells us when the invitation is for.
+بِكُلِّ سُرُورٍ! مَاذَا أُحْضِرُ؟|I’d love to! What shall I bring?|With all pleasure! What shall I bring?
+with all|كُلّ|كلل|noun|0 1 2|بِـ governs كُلِّ, which in turn introduces a second genitive noun.
+pleasure|سُرُور|سرر|noun|0 1 2|The expression بِكُلِّ سُرُورٍ is a warm way of accepting.
+what|مَاذَا||pron_interrog|3|The question word represents the object of أُحْضِرُ.
+I bring|أَحْضَرَ|حضر|verb|4 5 6|The initial أُ marks the speaker. Compare أَحْضَرَ, “brought”, with حَضَرَ, “attended”.
+لَا تُحْضِرِي شَيْئًا. كُلُّ شَيْءٍ جَاهِزٌ.|Don’t bring anything. Everything is ready.|Do not bring a thing. Every thing is ready.
+do not|لَا||part_neg|0|This is a negative command. It puts the following imperfect verb in the jussive.
+bring|أَحْضَرَ|حضر|verb|1|The feminine ending loses the ن of تُحْضِرِينَ after prohibitive لَا.
+anything|شَيْء|شيا|noun|2|The indefinite object in this negative command naturally means “anything”.
+every|كُلّ|كلل|noun|3|The topic كُلُّ means “every” when followed by an indefinite singular noun.
+thing|شَيْء|شيا|noun|3|Genitive شَيْءٍ completes the expression “everything”. Compare accusative شَيْئًا in the previous sentence.
+ready|جَاهِز|جهز|adj|4 5|This nominative adjective is the predicate of كُلُّ شَيْءٍ.
+إِذَنْ، سَأَحْضُرُ مُبَكِّرَةً لِأُسَاعِدَكِ.|Then I’ll come early to help you.|Then I will attend early in order to help you.
+then|إِذَنْ||part|0|This particle introduces the guest’s response to the suggestion.
+I will come|حَضَرَ|حضر|verb|1 2|The prefix سَـ signals the future. Compare أَحْضُرُ, “I attend”, with أُحْضِرُ, “I bring”.
+early|مُبَكِّر|بكر|adj|3|The circumstantial adjective is feminine singular and accusative because it describes the female guest as she arrives.
+to help you|سَاعَدَ|سعد|verb|4 5 6|The initial لِـ gives the purpose and the verb is subjunctive. The final ـكِ addresses the female host.
+
+# B1|دَرَّاجَةٌ لِسَاعَتَيْنِ|Renting a bicycle|Visitor|Attendant|Check the rental fee and the return deadline.
+بِكَمْ تَأْجِيرُ الدَّرَّاجَةِ لِسَاعَتَيْنِ؟|How much is it to rent a bicycle for two hours?|For how much is the rental of the bicycle for two hours?
+how much|كَمْ||pron_interrog|0 1|The prefix بِـ turns a question about quantity into a question about price.
+rental|تَأْجِير|اجر|noun|2 3 4 5|The verbal noun is the delayed subject. Its root also appears in أُجْرَة, “fee”.
+the bicycle|دَرَّاجَة|درج|noun|6 7|This noun is genitive after تَأْجِيرُ. It names what is being rented.
+for two hours|سَاعَة|سوع|noun|8 9 10|The initial لِـ marks duration. The genitive dual ending expresses two hours.
+عَشَرَةُ دَنَانِيرَ، وَالْخُوذَةُ مَجَّانِيَّةٌ.|Ten dinars, and the helmet is free.|Ten dinars, and the helmet is free.
+ten|عَشَرَة|عشر|noun_num|0|The numeral has ة because the singular noun دِينَار is masculine.
+dinars|دِينَار||noun|1|The broken plural is genitive after the number. This plural pattern takes a fatḥa here.
+and the helmet|خُوذَة||noun|2 3 4|وَ introduces a new nominal sentence with الْخُوذَةُ as its topic.
+free of charge|مَجَّانِيّ|مجن|adj|5 6|The feminine predicate agrees with خُوذَة. It means “free of charge”, unlike فَارِغ, “unoccupied”.
+وَمَتَى عَلَيَّ أَنْ أُعِيدَهَا؟|And when must I return it?|And when is it upon me to return it?
+and when|مَتَى||pron_interrog|0 1|The prefixed conjunction links the new question about time to the earlier question about price.
+I must|عَلَى||prep|2 3|عَلَى with a first-person suffix expresses obligation. Literally the duty is “upon me”.
+to|أَنْ||part_sub|4|أَنْ introduces the action that the visitor is required to perform.
+I return it|أَعَادَ|عود|verb|3 4 5|The verb is subjunctive after أَنْ. The feminine pronoun ـهَا refers to the bicycle.
+قَبْلَ أَنْ نُغْلِقَ الْمَحَلَّ فِي السَّادِسَةِ.|Before we close the shop at six.|Before we close the shop at the sixth hour.
+before|قَبْل|قبل|noun|0|This time expression introduces the deadline.
+that|أَنْ||part_sub|0 1 2|After قَبْلَ this particle lets an entire action serve as the time reference.
+we close|أَغْلَقَ|غلق|verb|1 2|The prefix نُـ refers to the staff. The final fatḥa marks the subjunctive after أَنْ.
+the shop|مَحَلّ|حلل|noun|3 4|The shop is the direct object of “we close”, so it is accusative.
+at|فِي||prep|5|فِي introduces a clock time here.
+six|سَادِس|سدس|adj|6|The feminine ordinal refers to the implied noun السَّاعَة, “hour”. The expression means six o’clock.
+
+# B1|مَوْعِدٌ جَدِيدٌ|Changing an appointment|Client|Receptionist|Move a booking and confirm the new time.
+أَوَدُّ تَأْجِيلَ مَوْعِدِي إِلَى الْخَمِيسِ.|I’d like to move my appointment to Thursday.|I would like the postponement of my appointment until Thursday.
+I would like|وَدَّ|ودد|verb|0 1|This first-person imperfect is a polite way to introduce a request.
+postponing|تَأْجِيل|اجل|noun|2 3|This verbal noun is the direct object of أَوَدُّ and starts a possessive construction.
+my appointment|مَوْعِد|وعد|noun|4 5|The suffix ـِي identifies the appointment as the speaker’s.
+to|إِلَى||prep|6|This preposition introduces the new date.
+Thursday|خَمِيس|خمس|noun|7|The name of the day is definite in Arabic. Its kasra follows إِلَى.
+لَمْ يَبْقَ إِلَّا مَوْعِدٌ وَاحِدٌ.|Only one appointment is left.|Nothing remains except one appointment.
+did not|لَمْ||part_neg|0|With إِلَّا the negative construction limits the available choices to one.
+remains|بَقِيَ|بقي|verb|3 4|The jussive after لَمْ drops the final weak letter of يَبْقَى. The fatḥa remains on ق.
+except|إِلَّا||part_restrict|0|After negation this particle produces the meaning “only”.
+an appointment|مَوْعِد|وعد|noun|2|The appointment is the subject of يَبْقَ. It remains nominative after إِلَّا here.
+one|وَاحِد|وحد|adj|1|The number follows the noun and agrees with it in case and gender.
+هَلْ هُوَ قَبْلَ الظُّهْرِ؟|Is it before noon?|Is it before noon?
+question marker|هَلْ||part_interrog|0|The client asks for confirmation rather than an exact time.
+it|هُوَ||pron|1|The masculine pronoun refers to مَوْعِد.
+before|قَبْل|قبل|noun|2|The time word takes the accusative and relates the appointment to noon.
+noon|ظُهْر|ظهر|noun|3|The noun after قَبْلَ is genitive.
+نَعَمْ، فِي الْعَاشِرَةِ وَالنِّصْفِ.|Yes, at half past ten.|Yes, at the tenth hour and a half.
+yes|نَعَمْ||part|0|The receptionist first confirms that the time is before noon.
+at|فِي||prep|1|The preposition introduces the exact hour.
+ten|عَاشِر|عشر|adj|4|The feminine ordinal agrees with an understood سَاعَة. English uses the cardinal “ten”.
+and a half|نِصْف|نصف|noun|2 3|The conjunction links the half hour to the hour. Arabic names the hour first.
+
+# B1|عِنْدَ السَّاعَاتِيِّ|At the watchmaker’s|Customer|Watchmaker|Explain a fault and ask when the repair will be ready.
+تَتَأَخَّرُ سَاعَتِي خَمْسَ دَقَائِقَ كُلَّ يَوْمٍ.|My watch loses five minutes every day.|My watch falls behind five minutes each day.
+loses time|تَأَخَّرَ|اخر|verb|2|The initial تَـ agrees with سَاعَتِي. For a clock this verb means to run slow.
+my watch|سَاعَة|سوع|noun|0 1|The ة becomes ت before the possessive suffix. The watch is the subject.
+five|خَمْسَة|خمس|noun_num|3|The accusative number measures how far the watch falls behind. دَقِيقَة is feminine, so the numeral lacks ة.
+minutes|دَقِيقَة|دقق|noun|4|This genitive broken plural takes a fatḥa because it is a diptote.
+every|كُلّ|كلل|noun|5|The accusative expression كُلَّ يَوْمٍ gives the frequency of the problem.
+day|يَوْم|يوم|noun|6|The singular genitive noun after كُلَّ gives the repeated unit of time.
+مَتَى غَيَّرْتَ الْبَطَّارِيَّةَ؟|When did you change the battery?|When did you change the battery?
+when|مَتَى||pron_interrog|0|The watchmaker asks when a past action took place.
+you changed|غَيَّرَ|غير|verb|1 2 3|The past ending ـتَ addresses one man. The doubled ي belongs to the verb pattern.
+the battery|بَطَّارِيَّة||noun|4 5|The battery is the direct object and carries the accusative fatḥa.
+مُنْذُ أُسْبُوعٍ فَقَطْ. هَلْ تُصْلِحُهَا الْيَوْمَ؟|Just a week ago. Can you fix it today?|Only a week ago. Will you repair it today?
+ago|مُنْذُ||prep|3|Before a duration, مُنْذُ can tell us how long ago an event happened.
+a week|أُسْبُوع|سبع|noun|1 2|The time unit is genitive after مُنْذُ.
+only|فَقَطْ||adv|0|The limiting word follows the duration, unlike “just” in the natural translation.
+question marker|هَلْ||part_interrog|4|The speaker now shifts from answering a question to asking one.
+you repair it|أَصْلَحَ|صلح|verb|5 6 7|The feminine object suffix ـهَا refers to the watch in this request for a repair.
+today|يَوْم|يوم|noun|8|الْيَوْمَ is an accusative expression of time here.
+سَأَفْحَصُهَا أَوَّلًا، ثُمَّ أَتَّصِلُ بِكَ.|I’ll check it first, then call you.|I will inspect it first, then I will contact you.
+I will inspect it|فَحَصَ|فحص|verb|0 1 2|سَـ points to the future, أَ marks the speaker and ـهَا refers back to the watch.
+first|أَوَّل|اول|adv|3|This adverb places the inspection before the call.
+then|ثُمَّ||conj|4|The conjunction orders two actions with a gap between them.
+I call|اِتَّصَلَ|وصل|verb|5|The initial أَ marks the speaker. The earlier future marker also sets the time for this verb.
+you|بِ||prep|6|The verb اِتَّصَلَ uses بِـ before the person contacted. The suffix ـكَ refers to the customer.
+
+# B1|طَرْدٌ لِلْجَارِ|A neighbour’s parcel|Resident|Courier|Explain a delivery mistake and arrange collection.
+وَصَلَنِي طَرْدٌ لَا يَحْمِلُ اسْمِي.|I received a parcel that doesn’t bear my name.|A parcel that does not bear my name reached me.
+reached me|وَصَلَ|وصل|verb|0 1|The object ـنِي refers to the resident. In Arabic the parcel is the subject of the verb.
+a parcel|طَرْد|طرد|noun|2 3|The indefinite subject is followed by a whole clause describing it.
+does not|لَا||part_neg|5|This particle negates the following imperfect verb.
+bears|حَمَلَ|حمل|verb|4 6|The subject of “bears” is understood from طَرْدٌ. No relative pronoun is needed after this indefinite noun.
+my name|اِسْم|سمو|noun|7 8|The object of يَحْمِلُ has the possessive ending ـِي.
+مَا الْعُنْوَانُ الْمَكْتُوبُ عَلَيْهِ؟|What address is written on it?|What is the address written on it?
+what|مَا||pron_interrog|0|This interrogative requests information about the address.
+the address|عُنْوَان|عنون|noun|1|The definite noun is nominative in the question.
+written|مَكْتُوب|كتب|adj|2 3|This passive participle describes the address. It matches the noun in definiteness, gender, number and case.
+on it|عَلَى||prep|4 5|The suffix refers to the parcel. The preposition changes from عَلَى to عَلَيْـ before it.
+الطَّابِقُ الثَّالِثُ. أَنَا فِي الطَّابِقِ الثَّانِي.|The third floor. I’m on the second floor.|The third floor. I am on the second floor.
+the floor|طَابِق|طبق|noun|0 2|This short answer gives the address as a nominative phrase.
+third|ثَالِث|ثلث|adj|1|The definite ordinal follows the noun and matches its nominative case.
+I|أَنَا||pron|3|The independent pronoun introduces a contrast with the address on the parcel.
+on|فِي||prep|4|Arabic uses فِي to identify the floor where someone lives.
+the floor|طَابِق|طبق|noun|5 7|This time the same noun is genitive because it follows فِي.
+second|ثَانٍ|ثني|adj|6|The ordinal agrees with the preceding genitive noun. The case ending is not visible on the final ي.
+دَعْهُ عِنْدَكَ، سَأَمُرُّ بَعْدَ قَلِيلٍ.|Keep it with you. I’ll stop by shortly.|Leave it with you. I will pass by after a little while.
+leave it|وَدَعَ|ودع|verb|0 1|The imperative دَعْ addresses one man and the pronoun ـهُ refers to the parcel.
+with you|عِنْد|عند|noun|2 3|This place expression plus ـكَ means “at your place” or “in your care”.
+I will stop by|مَرَّ|مرر|verb|4 5 6|The future marker سَـ precedes the first-person verb. The doubled ر represents the last two root consonants.
+after|بَعْد|بعد|noun|7|The time expression begins with accusative بَعْدَ.
+a little|قَلِيل|قلل|adj|7|بَعْدَ قَلِيلٍ means “shortly”. The implied unit is a short amount of time.

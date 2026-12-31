@@ -30,8 +30,8 @@ async function test(){
  for(const [i,c] of read('arabic').entries())await check('q'+i,c.verses.map(v=>({a:v.text,n:v.id})))
  for(const [i,h] of read('nawawi40').hadiths.entries())await check('h'+i,h.arabic.match(/(?:\S+\s*){1,100}/g).map(a=>({a})))
  for(const [i,x] of read('samples').entries())await check('s'+i,[{a:x[1]}])
- for(const x of [...read('graded'),...ctx.buildFiqh(read('fiqh'))])await check(x.id,x.parts)
- assert.equal(count,213)
+ for(const x of [...read('graded'),...read('conversations'),...ctx.buildFiqh(read('fiqh'))])await check(x.id,x.parts)
+ assert.equal(count,225)
  assert.equal(unparsed,0)
  console.log({count,total,context,unparsed,gaps})
 }

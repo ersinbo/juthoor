@@ -19,7 +19,7 @@ function practiceBlock(x){
   const lesson=practiceBank[x.id]
   if(!lesson)return ''
   return '<aside class="practice" aria-label="Story practice"><div class="row"><h3>Check your understanding</h3>'+
-    '<small id="score" aria-live="polite"></small></div><div id="questions"></div></aside>'
+    '<small id="score" aria-live="polite"></small></div><div id="questions"></div>'+nextLesson(x)+'</aside>'
 }
 
 function setupPractice(){

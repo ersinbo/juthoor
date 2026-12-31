@@ -76,3 +76,39 @@ Which form means “I live”?|أَسْكُنُ|تَسْكُنُ|جَدَّتِ�
 s25|Tracing a pronoun|وَانْكَسَرَتْ شَاشَتُهُ
 Why does the narrator reply with a photo of a plant?|The friends have already planted mint together.|The repaired phone needs testing.|The friend has lost his plant.|The invitation arrives on the repaired phone after the visit. The plant by the window shows what the friends have already done.
 What does the final ـهُ in شَاشَتُهُ refer to?|The phone|The screen|The repair shop|The screen belongs to هَاتِف, a masculine noun, so the suffix means “its”. The feminine verb form انْكَسَرَتْ agrees with the screen, شَاشَة.
+s26|Ordering politely|لَوْ سَمَحْتَ
+What does the baker quote three dirhams for?|Both loaves together|Each loaf separately|A loaf of each colour|The ending of لِلرَّغِيفَيْنِ gives the quantity covered by the price. Both loaves are brown.
+How would you say “please” to one woman using this expression?|لَوْ سَمَحْتِ|لَوْ سَمَحْتُ|لَوْ سَمَحْتَ|The final vowel on the ت changes with the person addressed. A kasra addresses one woman, a fatḥa one man, and a ḍamma refers to the speaker.
+s27|Pointing something out|هَذِهِ الْحَافِلَةُ
+Where should the visitor look for the bus to the station?|In front of the restaurant|Inside the market|Behind the station|The first bus goes to the market. The driver points out the correct bus with هُنَاكَ and names a nearby landmark.
+Which expression means “this bus”?|هَذِهِ الْحَافِلَةُ|هَذِهِ حَافِلَةٌ|تِلْكَ الْحَافِلَةُ|With the definite noun, هَذِهِ الْحَافِلَةُ is one phrase. Without the article, هَذِهِ حَافِلَةٌ is a sentence meaning “This is a bus”. تِلْكَ points farther away.
+s28|This one and that one|ذَلِكَ فَارِغٌ
+Which seat can the reader use?|The seat by the window|The seat reserved for a friend|Neither seat|The student declines the first request but then invites the reader to take the other seat.
+Which word points to the more distant seat?|ذَلِكَ|هَذَا|هَذِهِ|Both ذَلِكَ and هَذَا refer to masculine singular things. Distance distinguishes them. The feminine هَذِهِ could point to a nearby window.
+s29|A negative question|أَلَيْسَ هَذَا بَيْتَ سَامِرٍ
+What leads the caller to apologise?|The number is wrong.|Samer has gone out.|The resident cannot hear the caller.|The resident asks who Samer is and then explicitly describes the number as خَاطِئٌ.
+Why does بَيْتَ end in a fatḥa?|It is the predicate of لَيْسَ.|It is a past verb.|It follows a preposition.|لَيْسَ takes a nominative subject and an accusative predicate. Here the subject is هَذَا. The name سَامِرٍ is genitive because it identifies whose house it is.
+s30|Asking for a renewal|أَيَّ كِتَابٍ تَقْصِدِينَ
+How much extra time does the reader get?|One week|One day|One month|The remaining chapter explains the request. The librarian grants أُسْبُوعٌ آخَرُ, “another week”.
+What does تَقْصِدِينَ tell you about the person addressed?|The librarian is speaking to one woman.|The librarian is speaking to two readers.|The librarian is speaking to one man.|The indicative ending ـِينَ with the تـ prefix identifies a feminine singular addressee. To one man the librarian would say تَقْصِدُ.
+s31|Describing a pattern|نُجُومٌ بَيْضَاءُ
+What distinguishes the missing scarf?|White stars on a red background|Red stars on a white background|A plain red design|أَحْمَرُ describes the scarf. The separate phrase after عَلَيْهِ describes the decoration on it.
+Why is بَيْضَاءُ feminine singular here?|It describes a non-human plural.|It describes the passenger.|It describes a single scarf.|نُجُومٌ is a plural of things. In standard Arabic its adjective normally takes feminine singular agreement, even though نَجْم is masculine.
+s32|Counting minutes|كَمْ دَقِيقَةً
+Where should the traveller go?|Platform three|Platform two|Platform ten|The attendant corrects the platform number. Ten is the number of minutes remaining.
+Which form follows كَمْ when asking “How many minutes?”|دَقِيقَةً|دَقَائِقَ|دَقِيقَتَانِ|The interrogative is followed by a singular accusative unit. The answer uses a different pattern, with a plural noun after ten.
+s33|Bringing and arriving|لَا تُحْضِرِي شَيْئًا
+What does the guest offer to do instead of bringing food?|Arrive early to help|Bring the plates|Move dinner to another day|The host says everything is ready. The guest offers her time and uses لِأُسَاعِدَكِ to explain why she will come early.
+Which form means “I bring”?|أُحْضِرُ|أَحْضُرُ|أَحْضَرَ|Listen for the vowels. أُحْضِرُ comes from أَحْضَرَ, “he brought”. أَحْضُرُ comes from حَضَرَ, “he attended”.
+s34|Expressing obligation|عَلَيَّ أَنْ أُعِيدَهَا
+When must the bicycle be returned?|Before the shop closes at six|Exactly at six|Two hours after closing|قَبْلَ sets a deadline. The visitor needs to return the bicycle before closing time.
+How would the visitor say “We must return it”?|عَلَيْنَا أَنْ نُعِيدَهَا|عَلَيَّ أَنْ أُعِيدَهَا|عَلَيْكَ أَنْ تُعِيدَهَا|Both the pronoun on عَلَى and the prefix of the verb must change. The final ـهَا stays the same because the bicycle is still the object.
+s35|A single remaining option|لَمْ يَبْقَ إِلَّا مَوْعِدٌ وَاحِدٌ
+What time is available on Thursday?|10.30 in the morning|12.30 in the afternoon|10.30 in the evening|The client first checks that the appointment is before noon. The receptionist confirms ten and a half, meaning half past ten.
+What happens to يَبْقَى after لَمْ?|The final ى drops.|A ن is added.|The verb becomes passive.|A weak-final verb loses its last weak letter in the jussive. The fatḥa on ق is still visible in لَمْ يَبْقَ.
+s36|Sequencing actions|سَأَفْحَصُهَا أَوَّلًا
+What has the watchmaker promised?|An inspection followed by a call|A completed repair today|A replacement battery immediately|The customer asks for a repair today. The watchmaker only commits to checking the watch and calling afterwards.
+Which word explicitly puts the call after the inspection?|ثُمَّ|مُنْذُ|فَقَطْ|ثُمَّ marks a later step. مُنْذُ identifies how long ago the battery was changed, while فَقَطْ emphasises the short interval.
+s37|Describing an indefinite noun|طَرْدٌ لَا يَحْمِلُ اسْمِي
+What should the resident do with the parcel?|Keep it until the courier arrives|Take it to the third floor|Leave it in the lobby|دَعْهُ عِنْدَكَ asks the resident to keep the parcel where it is. The courier will stop by soon.
+Why is there no الَّذِي before لَا يَحْمِلُ اسْمِي?|The noun being described is indefinite.|The parcel is masculine.|The verb is negative.|A descriptive clause can follow an indefinite noun directly. With a definite noun the corresponding phrase is الطَّرْدُ الَّذِي لَا يَحْمِلُ اسْمِي.
