@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(12000)
  p.goto(url+'#lessons')
  p.wait_for_selector('.bookStats')
- assert p.locator('.bookStats').count()==8
+ assert p.locator('.bookStats').count()==16
  p.wait_for_function('navigator.serviceWorker.controller != null',timeout=90000)
  p.context.set_offline(True)
  p.reload()
@@ -43,8 +43,8 @@ with sync_playwright() as pw:
    p.click('#word-audio button')
    p.wait_for_function('player?.currentTime>0 && player.playbackRate===0.7')
    p.evaluate('stopRecording()')
- print('Eight offline readings and sixteen checks passed',flush=True)
- for shelf,count in [('lessons',8),('fiqh',31),('hadith',42),('quran',114),('samples',26),('conversations',12)]:
+ print('Sixteen offline readings and 32 checks passed',flush=True)
+ for shelf,count in [('lessons',16),('fiqh',31),('hadith',42),('quran',114),('samples',26),('conversations',12)]:
   p.goto(url+'#'+shelf)
   p.wait_for_function('n=>document.querySelectorAll(".bookStats").length===n',arg=count)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),shelf
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
    assert '% known' not in card.inner_text()
    assert 'Good 42.9%' in card.inner_text() and 'Unrated 57.1%' in card.inner_text()
    assert 'Vocabulary estimate' not in card.inner_text()
- for id in ['q1','h2','f5','m8','s13','s26']:
+ for id in ['q1','h2','f5','m8','m11','m15','s13','s26']:
   p.goto(url+'#read/'+id)
   p.wait_for_function('id=>active?.x.id===id',arg=id)
   assert p.evaluate("""()=>{

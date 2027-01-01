@@ -38,7 +38,7 @@ def token(word,en,lemma,pos,grammar,root=''):
 def noun(k,lesson):
     assert lesson==2 or k not in second
     w,r=lex[k]
-    gloss=k if k in ('sugar','milk') else ('an ' if k=='imam' else 'a ')+k
+    gloss=k if k in ('sugar','milk','water','paper') else ('an ' if k=='imam' else 'a ')+k
     note='The predicate names '+('the person' if k in people else 'what is being pointed out')+'. It is indefinite and nominative. The ending ـٌ is pronounced -un in connected speech.'
     return token(w,gloss,w[:-1],'noun',note,r)
 def clause(code,lesson,join=False):
@@ -162,5 +162,255 @@ reading(2,'The picture quiz','A player has four pairs of picture cards. Try to a
  'Which pair appears in the final round?|A rooster and a horse|A donkey and a camel|A dog and a cat|The last pair is دِيكٌ nearby and حِصَانٌ farther away.',
  'Which word joins the two questions in مَا هَٰذَا وَمَا ذَٰلِكَ؟|وَ|مَا|ذَٰلِكَ|وَ is attached to the second مَا. It connects the two questions just as it connects two statements.')
 assert {a['lemma'] for x in stories for p in x['parts'] for a in p['info'] if a['pos']=='noun'}=={w[:-1] for w,r in lex.values()}
+# Lessons 3–4. A compact vocabulary and sentence patterns keep the Arabic,
+# English alignment and word notes in sync when a scene is revised.
+def entries(rows):
+    return {k:(ar,root) for k,ar,root in (row.split() for row in rows.splitlines())}
+lex.update(entries("""water مَاءٌ موه
+paper وَرَقٌ ورق
+moon قَمَرٌ قمر
+shop دُكَّانٌ دكن
+apples تُفَّاحٌ تفح
+garden بُسْتَانٌ بستن
+room غُرْفَةٌ غرف
+kitchen مَطْبَخٌ طبخ
+watch سَاعَةٌ سوع
+school مَدْرَسَةٌ درس
+classroom فَصْلٌ فصل
+university جَامِعَةٌ جمع
+hospital مُسْتَشْفًى شفي
+engineer مُهَنْدِسٌ هندس
+nurse مُمَرِّضَةٌ مرض
+pupil طَالِبَةٌ طلب
+physician طَبِيبَةٌ طبب
+field حَقْلٌ حقل
+lion أَسَدٌ أسد
+rock صَخْرٌ صخر
+sky سَمَاءٌ سمو
+crescent هِلَالٌ هلل"""))
+descriptions=entries("""open مَفْتُوحٌ فتح
+broken مَكْسُورٌ كسر
+sitting جَالِسٌ جلس
+standing وَاقِفٌ وقف
+new جَدِيدٌ جدد
+old قَدِيمٌ قدم
+small صَغِيرٌ صغر
+big كَبِيرٌ كبر
+clean نَظِيفٌ نظف
+dirty وَسِخٌ وسخ
+cold بَارِدٌ برد
+hot حَارٌّ حرر
+beautiful جَمِيلٌ جمل
+near قَرِيبٌ قرب
+far بَعِيدٌ بعد
+heavy ثَقِيلٌ ثقل
+light خَفِيفٌ خفف
+sweet حُلْوٌ حلو
+ill مَرِيضٌ مرض
+long طَوِيلٌ طول
+tall طَوِيلٌ طول
+short قَصِيرٌ قصر
+rich غَنِيٌّ غني
+poor فَقِيرٌ فقر
+diligent مُجْتَهِدٌ جهد
+clever ذَكِيٌّ ذكو""")
+names={'Ahmad':'أَحْمَدُ','Muhammad':'مُحَمَّدٌ','Yasir':'يَاسِرٌ','Khalid':'خَالِدٌ','Amina':'آمِنَةُ','Fatima':'فَاطِمَةُ'}
+pronouns={'I':'أَنَا','he':'هُوَ','she':'هِيَ','you':'أَنْتَ','youF':'أَنْتِ'}
+places={'India':'الْهِنْدِ','China':'الصِّينِ','Japan':'الْيَابَانِ'}
+preps={'in':'فِي','on':'عَلَى','from':'مِنْ','to':'إِلَى'}
+verbs={'went':('ذَهَبَ','ذهب'),'left':('خَرَجَ','خرج'),'ate':('أَكَلَ','أكل'),'drank':('شَرِبَ','شرب')}
+def subject(k,gen=False):
+    if k in names:
+        ar=names[k]
+        return token(ar,k,ar[:-1],'noun_prop','This name is nominative. It names the person the sentence is about or the person doing the action.')
+    if k in pronouns:
+        ar=pronouns[k]
+        return token(ar,k.rstrip('F'),ar,'pron','An independent subject pronoun. '+{'I':'The speaker can be male or female.','he':'It refers to one male person here.','she':'It refers to one female person here.','you':'This form addresses one male listener.','youF':'This form addresses one female listener.'}[k])
+    if k in places:
+        assert gen
+        return token(places[k],k,places[k][:-1],'noun_prop','The country name is genitive after the preposition. The final kasra marks this case.')
+    ar,root=lex[k]
+    stem=ar[:-1] if k!='hospital' else 'مُسْتَشْفَى'
+    sun=stem[0] in 'تثدذرزسشصضطظلن'
+    word=('ال'+stem[0]+'ّ'+stem[1:] if sun else 'الْ'+stem)+('' if k=='hospital' else 'ِ' if gen else 'ُ')
+    gloss={'water':'the water','paper':'the paper','apples':'the apples','crescent':'the crescent moon'}.get(k,'the '+k)
+    note=('The article makes this noun definite. '+('The lām blends into the following sun letter. The shadda marks the doubled sound.' if sun else 'The lām is pronounced before this moon letter.'))
+    note+=(' The preposition makes the noun genitive.' if gen else ' The noun is nominative as the subject.')
+    if k=='hospital':note+=' The final alif hides the case ending.'
+    return token(word,gloss,stem,'noun',note,root)
+def location(prep,k):
+    ar='مِنَ' if prep=='from' else preps[prep]
+    return [token(ar,prep,preps[prep],'prep','This preposition makes the following noun genitive.'+(' Before the definite article, مِنْ is pronounced مِـنَ in connected speech.' if prep=='from' else '')),subject(k,True)]
+def description(k):
+    if k in descriptions:
+        ar,root=descriptions[k]
+        return token(ar,{'near':'nearby','far':'far away'}.get(k,k),ar[:-1],'adj','This adjective is the predicate. It is indefinite and nominative. It tells us something about the subject.',root)
+    ar,root=lex[k]
+    en={'pupil':'a student','physician':'a doctor','engineer':'an engineer'}.get(k,'a '+k)
+    return token(ar,en,ar[:-1],'noun','This indefinite nominative noun gives the person’s role.'+(' The ending ة marks the feminine form.' if ar.endswith('ةٌ') else ''),root)
+def phrase(script,lesson):
+    if script.startswith('@'):return line(script[1:],2)
+    question=script.startswith('?')
+    script=script.lstrip('?')
+    words=[];english=[]
+    def add(t,en=None):
+        ar,g,m=t
+        en=g if en is None else en
+        m['englishPositions']=list(range(len(english),len(english)+len(en.split())))
+        english.extend(en.split())
+        words.append([ar,m])
+    def verb(k):
+        a,r=verbs[k]
+        return token(a,k,a,'verb','A past-tense verb for one male subject. '+('The following noun names the person who acted.' if not words else 'The subject is understood from the name at the start.'),r)
+    for i,chunk in enumerate(script.split('/')):
+        start=len(words)
+        k,*rest=chunk.split(':')
+        if i:english.append('and')
+        if k in ('where','who','what','origin'):
+            assert lesson==4 and question
+            if k=='where':
+                add(token('أَيْنَ','where','أَيْنَ','adv_interrog','Ask about a location with أَيْنَ. The answer can begin with a preposition.'),'where is')
+                add(subject(rest[0]))
+            elif k=='origin':
+                add(token('مِنْ','from','مِنْ','prep','With أَيْنَ this asks where someone comes from.'),'')
+                add(token('أَيْنَ','where','أَيْنَ','adv_interrog','After مِنْ this question asks about origin.'),'where are')
+                add(subject(rest[0]))
+                words[-3][1]['englishPositions']=[len(english)]
+                english.append('from')
+            else:
+                q='مَنْ' if k=='who' else 'مَاذَا'
+                add(token(q,k,q,'pron_interrog','Ask about '+('a person' if k=='who' else 'a thing')+' with '+q+'.'),k+' is')
+                for t in location(*rest):add(t)
+        elif k in verbs or rest[0] in verbs:
+            assert lesson==4
+            if k in verbs:
+                v=k
+                a,b=verb(v),subject(rest.pop(0))
+                add(b);add(a)
+                words[-2:]=words[-2:][::-1]
+            else:
+                v=rest.pop(0)
+                add(subject(k));add(verb(v))
+            if v in ('ate','drank'):
+                obj=rest[0]
+                ar,r=lex[obj]
+                add(token(ar[:-1]+'ً'+('' if obj=='water' else 'ا'),obj,ar[:-1],'noun','This is the direct object of the verb. The ending ـً marks the indefinite accusative.',r))
+            else:
+                pre,dest=location(*rest)
+                if v=='left':
+                    add(pre,'')
+                    words[-1][1]['englishPositions']=[len(english)-1]
+                    add(dest)
+                elif rest==['to','house']:
+                    add(pre,'')
+                    words[-1][1]['englishPositions']=[len(english)]
+                    add(dest,'home')
+                else:
+                    add(pre);add(dest)
+        else:
+            assert not question
+            s=subject(k)
+            add(s,s[1]+' '+('am' if k=='I' else 'are' if k in ('you','youF','apples') else 'is'))
+            if rest[0] in preps:
+                assert lesson==4
+                pre,dest=location(*rest)
+                add(pre,'at' if rest==['in','university'] else pre[1])
+                add(dest)
+            else:add(description(rest[0]))
+        if i:
+            words[start][0]='وَ'+words[start][0]
+            m=words[start][1]
+            m['grammar']='The attached وَ means “and”. '+m['grammar']
+            m['gloss']='and '+m['gloss']
+            m['englishPositions'].insert(0,min(words[start][1]['englishPositions'])-1)
+    en=' '.join(english)
+    return dict(a=' '.join(w for w,m in words)+('؟' if question else '.'),b=en[0].upper()+en[1:]+('?' if question else '.'),info=[m for w,m in words])
+def story(n,title,setting,scenes,anchor,topic,checks):
+    parts=[]
+    for scene,script in scenes:
+        for i,s in enumerate(script.split()):
+            part=phrase(s,n)
+            if not i:part['scene']=scene
+            if s==anchor:focus=part['a']
+            parts.append(part)
+    for p in parts:
+        assert len(p['info'])==len(p['a'].split())
+        covered=set()
+        for w in p['info']:
+            assert w['englishPositions'] and w['grammar'] and w['gloss']
+            covered.update(w['englishPositions'])
+        assert covered==set(range(len(p['b'].split()))),p['b']
+    total=sum(len(p['info']) for p in parts)
+    assert 52<=total<=110,(title,total)
+    questions=[]
+    for q in checks:
+        prompt,right,b,c,explain=q.split('|')
+        questions.append(dict(prompt=prompt,choices=[right,b,c],explain=explain))
+    assert len(questions)==2
+    stories.append(dict(id='m'+str(len(stories)+1),lesson=n,level='Lesson '+str(n),en=title,setting=setting,ar=parts[0]['a'],desc=f'Lesson {n} · {total} words',parts=parts,practice=dict(topic=topic,phrase=focus,questions=questions)))
+story(3,'The desk by the door','A student is looking for a place to sit. Picture the furniture and notice which things need repair.',[
+ ('At the entrance','@what @door door:open @who @teacher teacher:standing/student:standing'),
+ ('The first desk','@what @desk desk:old/chair:broken @?pen @+pen pen:broken/book:new'),
+ ('Across the room','@what/>what @desk/>chair desk:new/chair:big @?book @-pen pen:new'),
+ ('Ready to begin','teacher:standing/student:sitting book:open/paper:clean')],
+ 'desk:old/chair:broken','Describing a subject',[
+ 'What is wrong with the first chair?|It is broken.|It is dirty.|It is small.|The first chair is described as مَكْسُورٌ. The student sits down in the last scene.',
+ 'Why does الْمَكْتَبُ start with الْ while قَدِيمٌ has no article?|The desk is the subject and “old” describes it.|Both words are names.|The article turns a word into a question.|The definite subject names the desk. The indefinite predicate tells us that it is old.'])
+story(3,'Two shops at dusk','Two friends compare the shop close to home with one farther away. Keep track of which shop has the hot milk.',[
+ ('The nearer shop','@what @house house:small/shop:near shop:open @who @merchant merchant:standing'),
+ ('At the counter','@what/>what @milk/>water milk:cold/water:cold @?sugar @+sugar sugar:sweet'),
+ ('The farther shop','@>what @>shop shop:far shop:big door:open/merchant:sitting'),
+ ('A warm drink','@?water @-milk milk:hot/apples:sweet moon:beautiful')],
+ 'milk:hot/apples:sweet','Sun letters',[
+ 'Which drink is hot at the farther shop?|Milk|Water|Neither drink|The final correction names milk. The next sentence describes it as حَارٌّ.',
+ 'Why is the ل in اللَّبَنُ doubled in speech?|The noun starts with a sun letter.|The noun is plural.|The milk is hot.|The article’s lām merges with the first letter of لَبَنٌ, which is itself a lām.'])
+story(3,'A suitcase of clues','Two children sort items for a trip. One guesses what each item is, and the other describes it.',[
+ ('The clothes','@what @shirt shirt:clean @?shirt @-handkerchief handkerchief:dirty/shirt:new'),
+ ('A heavy surprise','@what/>what @book/>paper book:heavy/paper:light @?book @-stone stone:heavy'),
+ ('Two long shapes','@what @pen pen:long @>what @>key key:short/pen:old'),
+ ('Time to leave','@who @boy boy:standing/door:open @?key @+key key:small')],
+ 'book:heavy/paper:light','Moon letters',[
+ 'Which two things are heavy?|The book and the stone|The stone and the paper|The key and the book|ثَقِيلٌ describes both the book and the stone. The paper is خَفِيفٌ.',
+ 'How do you pronounce the article in الْكِتَابُ?|Pronounce the lām clearly.|Double the kāf.|Skip both the lām and the kāf.|The kāf is a moon letter, so the lām is heard.'])
+story(3,'The animal show','A child identifies animals at a village show. Use the clues about size and posture to follow the changing scene.',[
+ ('By the gate','@what @door door:open @who @boy boy:short/man:tall'),
+ ('The first pair','@what/>what @cat/>dog cat:small/dog:big cat:sitting/dog:standing'),
+ ('The next pair','@?horse @-donkey @>what @>horse donkey:small/horse:big horse:beautiful'),
+ ('The final guess','@>?horse @->camel camel:tall @?cat @-rooster rooster:small/camel:big boy:sitting/man:standing')],
+ 'cat:sitting/dog:standing','Joining descriptions',[
+ 'Which animal is sitting in the first pair?|The cat|The dog|The horse|The phrase الْقِطُّ جَالِسٌ describes the cat. The dog is standing.',
+ 'What does وَ connect here?|Two complete descriptions|Two questions|One noun and its article|Each half has a subject and a predicate. وَ joins them into one sentence.'])
+story(4,'Where is the key?','Amina and Yasir are looking for a key. Follow the questions from the kitchen to the bedroom.',[
+ ('Who is at home?','?where:Amina Amina:in:kitchen ?where:Yasir Yasir:in:room ?who:in:kitchen Amina:in:kitchen'),
+ ('On the bed','?where:watch watch:on:bed ?what:on:bed watch:on:bed/shirt:on:bed shirt:clean'),
+ ('At the desk','?where:book book:on:desk book:open ?what:on:book key:on:book'),
+ ('The answer','?where:key key:on:book book:on:desk ?where:Yasir left:Yasir:from:room went:Yasir:to:kitchen')],
+ 'key:on:book','A noun after عَلَى',[
+ 'What is directly under the key?|The book|The watch|The bed|The key is on the book. The book itself is on the desk.',
+ 'Why does الْكِتَابِ end in a kasra?|It follows عَلَى.|It is the subject.|It is a past-tense verb.|The preposition عَلَى puts the following noun in the genitive case.'])
+story(4,'Three visitors','Three visitors introduce themselves. Listen for changes in the form of “you” and match each person to a country.',[
+ ('Ahmad introduces himself','I:student I:from:India ?where:Ahmad Ahmad:in:university he:diligent'),
+ ('Amina introduces herself','?origin:youF I:from:Japan I:physician ?where:Amina Amina:in:hospital she:physician'),
+ ('Khalid introduces himself','?origin:you I:from:China I:engineer ?where:Khalid Khalid:in:university he:engineer'),
+ ('At the end of the day','left:Ahmad:from:university went:Ahmad:to:hospital ?who:in:hospital Amina:in:hospital/Ahmad:in:hospital')],
+ '?origin:youF','Addressing one person',[
+ 'Who is from Japan?|Amina|Ahmad|Khalid|Amina answers the question addressed to a woman. She says she is from Japan and is a doctor.',
+ 'Which form of “you” addresses a woman here?|أَنْتِ|أَنْتَ|أَنَا|The final kasra in أَنْتِ marks a single female listener. أَنْتَ addresses a single male listener.'])
+story(4,'From school to the garden','Two students leave school for different places. Follow their routes and find out where they meet again.',[
+ ('The classroom','Ahmad:student/Yasir:student Ahmad:sitting/Yasir:standing teacher:in:classroom book:on:desk'),
+ ('Two routes','left:Ahmad:from:classroom went:Ahmad:to:garden left:Yasir:from:school went:Yasir:to:shop'),
+ ('A stop at the shop','shop:open merchant:in:shop water:cold/apples:sweet drank:Yasir:water left:Yasir:from:shop'),
+ ('Together again','?where:Ahmad he:in:garden went:Yasir:to:garden Ahmad:in:garden/Yasir:in:garden ate:Ahmad:apples')],
+ 'went:Yasir:to:shop','Past-tense word order',[
+ 'Where does Yasir go before the garden?|The shop|The hospital|The university|Yasir goes to the shop and drinks water before joining Ahmad in the garden.',
+ 'Which word names the person who went?|يَاسِرٌ|ذَهَبَ|الدُّكَّانِ|The sentence starts with the verb ذَهَبَ. The nominative name يَاسِرٌ is the subject.'])
+story(4,'A visit to the hospital','Muhammad feels ill at school. Trace his journey and find out what he eats and drinks.',[
+ ('At school','Muhammad:student he:diligent ?where:Muhammad Muhammad:in:classroom teacher:standing/Muhammad:sitting Muhammad:ill'),
+ ('Leaving school','left:Muhammad:from:classroom left:Muhammad:from:school Muhammad:went:to:hospital ?where:Muhammad he:in:hospital'),
+ ('In the room','?who:in:room Fatima:in:room she:nurse Khalid:doctor doctor:standing/Muhammad:sitting'),
+ ('A drink and a snack','?what:on:desk water:on:desk/apples:on:desk drank:Muhammad:water ate:Muhammad:apples left:Muhammad:from:hospital went:Muhammad:to:house')],
+ 'drank:Muhammad:water','Direct objects',[
+ 'Where does Muhammad go after leaving the hospital?|Home|To the garden|To the shop|The last destination is الْبَيْتِ, the house.',
+ 'Which word tells us what Muhammad drank?|مَاءً|مُحَمَّدٌ|شَرِبَ|مَاءً is the direct object. The two fatḥas mark the accusative ending.'])
 (base/'dist/lessons.json').write_text(json.dumps(stories,ensure_ascii=False,indent=2)+'\n')
 print([(x['id'],x['desc']) for x in stories])

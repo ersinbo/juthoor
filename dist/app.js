@@ -111,7 +111,7 @@ function home() {
     '</article></div>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
     '<div class="grid collections">'+
     [{
-      id:'lessons',ar:'الدَّرْسُ الأَوَّلُ وَالثَّانِي',en:'First lessons',desc:'Lessons 1 and 2 · 8 guided readings'
+      id:'lessons',ar:'الدُّرُوسُ الْأُولَى',en:'First lessons',desc:'Lessons 1–4 · '+lessonBooks.length+' guided readings'
     }, {
       id: 'samples',
       ar: 'نصوص قصيرة',
@@ -300,7 +300,7 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(x.lesson?go('First lessons','lessons'):k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(x.lesson?go('First lessons','lessons/'+x.lesson):k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading'+(x.lesson?' lessonReading':'')+'">' + row(
       '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
@@ -324,7 +324,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = active.x.lesson?'lessons':active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
+  location.hash = active.x.lesson?'lessons/'+active.x.lesson:active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
 }
 
 function resizeText(n) {
@@ -737,7 +737,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v1538bddf7e657b'
+const CACHE = 'juthoor-v5ec21886137a9e'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')
@@ -801,7 +801,7 @@ async function route() {
     if (seq !== token) return
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
     else if(t==='fiqh')fiqhShelf();
-    else if(t==='lessons')lessonShelf();
+    else if(t==='lessons')lessonShelf(id);
     else if(t==='conversations')dialogueShelf();
     else if (t === 'read') await reader(id, seq);
     else if (t === 'roots') await roots(id, seq);
