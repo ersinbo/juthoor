@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=name=>require('./dist/'+name+'.json')
 const ctx=vm.createContext({active:{},currentWord:{dataset:{}},esc:String,highlight:t=>t,load:async name=>read(name),norm:w=>w.replace(/[\p{M}ـ۞۩]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')})
-for(const name of ['study','syntax','text-review','fiqh'])vm.runInContext(fs.readFileSync('dist/'+name+'.js','utf8'),ctx)
+for(const name of ['study','syntax','text-review','fiqh','sentences','narration'])vm.runInContext(fs.readFileSync('dist/'+name+'.js','utf8'),ctx)
 ctx.db={cards:{}}
 const profiles={},forms=[],ids=new Map()
 const sounds=vm.runInContext(fs.readFileSync('dist/word-index.js','utf8')+';wordOffsets',ctx)
@@ -13,6 +13,14 @@ async function test(){
   count++
   const freq=new Map()
   for(const p of parts){
+   if(!id.startsWith('q')){
+    const parts=ctx.sentenceSlices(p.a)
+    assert.equal(parts.join(''),p.a)
+    for(const text of parts){
+     const key=text.trim().normalize('NFC').replaceAll('ـ','')
+     assert(sounds[key]||vm.runInContext('narration',ctx)[text.trim()],id+' missing clip '+text)
+    }
+   }
    const rows=ctx.syntaxPart(p)
    assert.equal(rows.length,p.info.length,id)
    const tokens=p.a.match(/[\p{Script=Arabic}\p{M}]+/gu).filter(ctx.isWord)
@@ -40,7 +48,7 @@ async function test(){
   profiles[id]=[...freq].flat()
  }
  for(const [i,c] of read('arabic').entries())await check('q'+i,c.verses.map(v=>({a:v.text,n:v.id})))
- for(const [i,h] of read('nawawi40').hadiths.entries())await check('h'+i,h.arabic.match(/(?:\S+\s*){1,100}/g).map(a=>({a})))
+ for(const [i,h] of read('nawawi40').hadiths.entries())await check('h'+i,ctx.readingPassages(h.arabic).map(a=>({a})))
  for(const [i,x] of read('samples').entries())await check('s'+i,[{a:x[1]}])
  for(const x of [...read('graded'),...read('conversations'),...read('lessons'),...ctx.buildFiqh(read('fiqh'))])await check(x.id,x.parts)
  assert.equal(count,233)

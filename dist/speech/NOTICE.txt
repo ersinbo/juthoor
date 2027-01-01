@@ -12,7 +12,7 @@ License: Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/
 Attribution: Ajinkya Kulkarni, Atharva Kulkarni, Sara Abedalmon'em Mohammad Shatnawi, Hanan Aldarmaki. ClArTTS, Interspeech 2023, DOI 10.21437/Interspeech.2023-2224.
 Modification: sample exported to PCM16 WAV, used to condition synthesized speech.
 
-Individual word packs and First lessons use locally synthesized Piper Arabic (Jordan), Kareem medium.
+Individual word packs, First lessons and sentence recordings use locally synthesized Piper Arabic (Jordan), Kareem medium.
 Model and training data information:
 https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/ar/ar_JO/kareem/medium
 https://github.com/AliMokhammad/arabicttstrain/

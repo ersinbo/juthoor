@@ -217,7 +217,6 @@ dialog:has(#textReview){width:min(94%,760px)}
 .conversation .turn{margin:0 8% 12px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px 14px 14px 2px}
 .conversation .turn:nth-child(even){margin:0 0 12px 8%;border-radius:14px 14px 2px;background:var(--paper)}
 .turn .row strong{font-size:.92rem;color:var(--mute)}
-.turn .row button{padding:8px 12px}
 .turn p.ar{margin:10px 0}
 .turn p:last-child{margin-bottom:0}
 .turn .literalLine{margin-top:10px}
@@ -274,11 +273,6 @@ main:focus{outline:none}
 .wordProfile[open] summary .mixBar,.focusReader #readingProfile{display:none}
 .wordProfile h3{margin:14px 0 8px}
 .wordProfile p{max-width:72ch;color:var(--mute)}
-.lessonLines h3{background:var(--soft);border-radius:10px;padding:10px 14px}
-.lessonLines .exchange{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.exchange .naturalLine,.exchange p.ar,.exchange .naturalLine p{margin:0;padding:0}
-.exchange .naturalLine p{text-align:right}
-.exchange button{padding:8px;min-height:44px}
 
 #word-audio button{padding:7px 10px;margin:0 10px 4px 0;font-size:13px}
 .bookStats .bandCaption{font-size:12px;line-height:1.55}
@@ -286,3 +280,11 @@ main:focus{outline:none}
 .bandCaption span{white-space:nowrap}.bandCaption i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 label.longFilter{display:flex;align-items:center;gap:10px;cursor:pointer;margin:8px 0}
 .longFilter input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+
+.reading .sentencePlay{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:26px;height:28px;min-height:0;padding:0;margin-inline:2px;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;line-height:1;opacity:.72}
+.reading .sentencePlay:hover,.reading .sentencePlay:focus-visible,.playingLine .sentencePlay{opacity:1;color:var(--ink);background:var(--soft)}
+.reading .sentencePlay:focus-visible{outline:2px solid var(--accent)}
+.sceneTitle{font:600 14px/1.5 system-ui;color:var(--mute);margin:22px 0 0}
+@media(pointer:coarse){.reading .sentencePlay{width:30px;height:32px}}
+.sentencePlay[data-stop] svg{display:none}
+.sentencePlay[data-stop]::after{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}

@@ -28,11 +28,28 @@ def spoken(w):
     # eSpeak needs the long vowel in the demonstratives made explicit. Never modify displayed text.
     for a,b in [('هَٰذَا','هَاذَا'),('هَذَا','هَاذَا'),('هَٰذِهِ','هَاذِهِ'),('هَذِهِ','هَاذِهِ'),('ذَٰلِكَ','ذَالِكَ'),('ذَلِكَ','ذَالِكَ')]:
         w=w.replace(a,b)
+    # Arabic eSpeak drops the long vowel in vocalised forms of Allah.
+    def name(match):
+        prefix=match[1]
+        onset={'':'أَ','و':'وَ','ف':'فَ','ب':'بِ','ل':'لِ','ت':'تَ'}[prefix]
+        return onset+'لْلَاه'+(match[2] or 'ْ')
+    w=re.sub(r'(?<![ء-يً-ٰ])لِ?ل[َّٰ]*هِ(?![ء-يً-ٰ])','لِلْلَاهِ',w)
+    w=w.replace('فَوَاَللَّهِ','فَوَلْلَاهِ')
+    w=re.sub(r'(?<![ء-يً-ٰ])([وفبلت]?)[َِ]?(?:[اٱ]َ?)?لل[َّٰ]*ه([َُِْ]?)(?![ء-يً-ٰ])',name,w)
     return w.replace('ٱ','ا').replace('ءَا','آ')
-def render(text):
-    f=cache/(hashlib.sha256(text.encode()).hexdigest()+'.mp3')
+def render(text,sentence=False):
+    f=cache/(hashlib.sha256((('sentence2:' if sentence else '')+text).encode()).hexdigest()+'.mp3')
     if f.exists():return f.read_bytes()
-    chunks=[c.audio_float_array for c in voice.synthesize(text,config)]
+    # Short breath groups keep long quotations intelligible.
+    groups=[]
+    pending=[]
+    for word in text.split():
+        pending.append(word)
+        if sentence and (len(pending)>=18 or (len(pending)>=6 and word.endswith(('،','؛',':',',')))):
+            groups.append(' '.join(pending))
+            pending=[]
+    if pending:groups.append(' '.join(pending))
+    chunks=[c.audio_float_array for group in groups for c in voice.synthesize(group,line_config if sentence else config)]
     if not chunks:raise ValueError(text)
     samples=np.concatenate(chunks)
     voiced=np.flatnonzero(abs(samples)>.012)
@@ -41,12 +58,17 @@ def render(text):
     rms=np.sqrt(np.mean(samples**2))
     samples*=min(.135/rms,.82/np.max(abs(samples)))
     pcm=(np.pad(samples,(1900,3800))*32767).astype('<i2').tobytes()
-    data=subprocess.run(['lame','--silent','-r','-s','22.05','-m','m','-b','64','-','-'],input=pcm,stdout=subprocess.PIPE,check=True).stdout
+    data=subprocess.run(['lame','--silent','-r','-s','22.05','-m','m','-b','64','-','-'],input=pcm,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout
     assert len(data)>2000,text
     f.write_bytes(data)
     return data
 voice=PiperVoice.load(sys.argv[1])
+import onnxruntime as ort
+opt=ort.SessionOptions()
+opt.intra_op_num_threads=2
+voice.session=ort.InferenceSession(sys.argv[1],sess_options=opt,providers=['CPUExecutionProvider'])
 voice.use_tashkeel=False
+line_config=SynthesisConfig(length_scale=1.09,noise_scale=.32,noise_w_scale=.21)
 config=SynthesisConfig(length_scale=1.19,noise_scale=.35,noise_w_scale=.22)
 index={}
 bundle=bytearray()
@@ -60,13 +82,17 @@ def flush():
     shards.append(path)
     bundle.clear()
 items=collect()
+lines=json.loads(subprocess.check_output(['node','sentence_audio.cjs']))
+boundary=len(items)
+items+=sorted(set(map(key,lines))-set(items))
 print(len(items),'forms',flush=True)
 for i,w in enumerate(items):
-    data=render(spoken(w))
+    if i==boundary:flush()
+    data=render(spoken(w),i>=boundary)
     if len(bundle)+len(data)>480000:flush()
     index[w]=[len(shards),len(bundle),len(data)]
     bundle.extend(data)
-    if i%250==0:print(i,w,flush=True)
+    if i%25==0:print(i,w,flush=True)
 flush()
 (out/'word-index.js').write_text('const wordPacks='+json.dumps(shards)+',wordOffsets='+json.dumps(index,ensure_ascii=False,separators=(',',':'))+';\n')
 print(len(shards),'packs',len(index),'keys',flush=True)

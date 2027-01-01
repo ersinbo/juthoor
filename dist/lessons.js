@@ -8,7 +8,10 @@ function lessonShelf(){
  lessonBooks.filter(x=>x.lesson===n).map(x=>'<a class="item" href="#read/'+x.id+'"><strong>'+esc(x.en)+'</strong><small>'+esc(x.desc)+(db.pos[x.id]?.practised?' · Practised ✓':db.pos[x.id]?.done?' · Completed':'')+'</small><p>'+esc(x.setting)+'</p>'+bookStats(x)+'</a>').join('')).join('')
 }
 function lessonPage(parts){
- return '<section class="lessonLines" data-page="'+parts[0].page+'">'+parts.map(p=>
- (p.scene?'<h3>'+esc(p.scene)+'</h3>':'')+'<div class="exchange"><button aria-label="Play line '+(p.order+1)+'" onclick="playLine('+p.order+')">▶</button><div><p class="ar" lang="ar" dir="rtl"><span data-sentence="'+p.order+'">'+renderArabic(p)+'</span></p>'+
- (db.hide?'':'<div class="naturalLine"><p lang="en" dir="ltr"><span data-part="'+p.order+'">'+esc(p.b)+'</span></p></div>')+'</div></div>').join('')+'</section>'
+ const scenes=[]
+ for(const p of parts){
+  if(!scenes.length||p.scene)scenes.push([])
+  scenes.at(-1).push(p)
+ }
+ return scenes.map(scene=>(scene[0].scene?'<h3 class="sceneTitle">'+esc(scene[0].scene)+'</h3>':'')+gradedPage(scene)).join('')
 }

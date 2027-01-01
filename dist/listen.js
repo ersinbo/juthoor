@@ -1,5 +1,5 @@
 function offlineReading(x){
-  return !!x.lesson||!!clips[x.id]||!!x.parts?.every(p=>narration[p.a])
+  return !!x.lesson||!!clips[x.id]||!!x.parts?.every(p=>narration[p.a]||spokenSlices(p).every(t=>packedRef(t.trim())))
 }
 // The queue belongs to one reading and one play action. Ignore late events after navigation.
 let session=null
@@ -9,7 +9,7 @@ function listeningParts(){
 function listenBar(){
   const x=active.x,parts=listeningParts(),isQuran=x.id.startsWith('q')
   const label=isQuran?'Verse':x.task?'Line':x.parts?'Sentence':'Passage'
-  const source=isQuran?'Alafasy · online':x.lesson?'Piper · offline':clips[x.id]||parts.every(p=>narration[p.a])?'SILMA · offline':'Device voice'
+  const source=isQuran?'Alafasy · online':x.task&&parts.every(p=>narration[p.a])?'SILMA · offline':parts.every(p=>spokenSlices(p).every(t=>packedRef(t.trim())||narration[t.trim()]))?'Offline audio':'Device voice'
   return '<div class="listenBar">'+
     '<button class="primary" id="listenPage" onclick="toggleListening()"><span aria-hidden="true">▶</span> Listen</button>'+
     '<button id="stopPage" onclick="stopRecording()" hidden>Stop</button>'+
@@ -27,6 +27,11 @@ function setReadingSpeed(n){
   if(session?.device&&!session.paused)startItem(session)
 }
 function endListening(){
+  if(session?.button){
+    const button=session.button
+    button.removeAttribute('data-stop')
+    button.setAttribute('aria-label',button.title)
+  }
   session=null
   main.querySelectorAll('.playingLine').forEach(el=>el.classList.remove('playingLine'))
   const status=$('#listenStatus')
@@ -59,13 +64,20 @@ function toggleListening(){
     if(s===session&&attempt===s.attempt&&!s.paused)startItem(s)
   })
 }
-function speakReading(){
+function speakReading(single=null){
   stopRecording()
   const x=active.x,parts=listeningParts(),choice=$('#partChoice')?.value
-  const queue=(choice?[parts[Number(choice)]]:parts).map(p=>({
-    p,src:clips[x.id]||narration[p.a],text:p.a
-  }))
   const quran=x.id.startsWith('q')
+  if(single&&$('#partChoice'))$('#partChoice').value=''
+  const selected=single?[single.p]:choice?[parts[Number(choice)]]:parts
+  const queue=selected.flatMap(p=>{
+    if(!single&&x.task&&narration[p.a])return [{p,src:narration[p.a],text:p.a}]
+    return spokenSlices(p).flatMap((piece,i)=>{
+      if(single&&i!==single.i)return []
+      const text=piece.trim()
+      return [{p,key:p.order+'-'+i,text,src:x.task||!packedRef(text)?narration[text]:null}]
+    })
+  })
   if(quran){
     const num=n=>String(n).padStart(3,'0')
     const chapter=Number(x.id.slice(1))+1
@@ -74,7 +86,15 @@ function speakReading(){
     if(chapter!==1&&chapter!==9&&queue[0].p.n===1&&queue[0].p.a.startsWith('بِسْمِ'))
       queue.unshift({src:base+'001001.mp3',p:queue[0].p})
   }
-  session={queue,index:0,quran,audio:new Audio(),device:false}
+  session={queue,single,index:0,quran,audio:new Audio(),device:false}
+  if(single){
+    const button=main.querySelector('[data-audio="'+single.p.order+'-'+single.i+'"] .sentencePlay')
+    if(button){
+      session.button=button
+      button.dataset.stop='true'
+      button.setAttribute('aria-label','Stop audio')
+    }
+  }
   $('#stopPage').hidden=false
   $('#listenPage').textContent='Pause'
   startItem(session)
@@ -93,7 +113,7 @@ async function startItem(s){
     status.textContent=s.description=source+' · '+(p.n?'Verse '+p.n:active.x.task?'Line '+(p.order+1):active.x.parts?'Sentence '+(p.order+1):'Passage '+(p.order+1))
   }
   main.querySelectorAll('.playingLine').forEach(el=>el.classList.remove('playingLine'))
-  const line=main.querySelector('[data-sentence="'+p.order+'"]')||document.getElementById('verse'+(p.n||'part'+p.order))?.querySelector('p.ar')
+  const line=(item.key&&main.querySelector('[data-audio="'+item.key+'"]'))||main.querySelector('[data-sentence="'+p.order+'"]')||document.getElementById('verse'+(p.n||'part'+p.order))?.querySelector('p.ar')
   line?.classList.add('playingLine')
   main.querySelector('.naturalLine [data-part="'+p.order+'"]')?.classList.add('playingLine')
   const fail=message=>{
@@ -118,7 +138,8 @@ async function startItem(s){
     describe('Device voice')
     speechSynthesis.speak(u)
   }
-  if(!src&&active.x.lesson){
+  const packed=!src&&!s.quran&&packedRef(text)
+  if(packed){
     s.loading=true
     try{src=await packedSound(text)}catch{}
     if(!current())return
@@ -131,6 +152,6 @@ async function startItem(s){
   audio.onended=next
   audio.src=src
   audio.playbackRate=speed()
-  describe(s.quran?'Alafasy':active.x.lesson?'Piper':'SILMA')
+  describe(s.quran?'Alafasy':packed?'Piper':'SILMA')
   audio.play().catch(device)
 }

@@ -126,9 +126,8 @@ function cardId(word, a) {
   return !db.cards[id]&&a.priorLexeme&&db.cards[a.priorLexeme]?a.priorLexeme:id
 }
 
-function renderArabic(part) {
-  let i = 0
-  return esc(part.a).replace(tokenPattern, w => {
+function renderArabic(part,text=part.a,i=0) {
+  return esc(text).replace(tokenPattern, w => {
     if (!isWord(w)) return w
     const wordIndex=i++,a = part.info?.[wordIndex],
       idx = words.length

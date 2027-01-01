@@ -37,9 +37,9 @@ function revealLine(button){
 function dialoguePage(parts){
   return '<section class="conversation" data-page="'+parts[0].page+'">'+parts.map(p=>
     '<div class="turn" data-speaker="'+esc(p.speaker)+'">'+row('<strong>'+esc(p.speaker)+'</strong>',
-      btn('Play line','playLine('+p.order+')'))+
+      replayIcon('Play line '+(p.order+1),'playLine('+p.order+')'))+
       '<div class="cue" hidden><p>'+esc(p.b)+'</p>'+btn('Reveal Arabic','revealLine(this)')+'</div>'+
-      '<div class="spoken"><p class="ar" lang="ar" dir="rtl"><span data-sentence="'+p.order+'">'+renderArabic(p)+'</span></p>'+
+      '<div class="spoken"><p class="ar" lang="ar" dir="rtl">'+sentenceArabic(p,true)+'</p>'+
       (db.hide?'':'<div class="naturalLine"><p lang="en" dir="ltr"><span data-part="'+p.order+'">'+esc(p.b)+'</span></p></div>'+
         (p.literal===p.b?'':'<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr"><span data-part="'+p.order+'">'+esc(p.literal)+'</span></p></details>'))+
       '</div></div>').join('')+'</section>'

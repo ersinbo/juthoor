@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     assert p.evaluate('!session&&!player')
     p.goto(url+'#read/h0')
     p.wait_for_selector('.guide')
-    p.evaluate('''()=>{window.queue=[];Object.defineProperty(window,"speechSynthesis",{value:{
+    p.evaluate('''()=>{window.queue=[];packedRef=()=>undefined;Object.defineProperty(window,"speechSynthesis",{value:{
       speak:u=>queue.push(u),cancel:()=>{},getVoices:()=>[]}})}''')
     p.click('#listenPage')
     p.click('#listenPage')

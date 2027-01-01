@@ -228,7 +228,7 @@ async function reader(id, seq) {
     let h = k === 'h' ? hadith[i] : null,
       txt = h ? h.arabic : x.body,
       en = h ? (h.guide.incomplete?h.guide.aid:[h.english.narrator,h.english.text].join(' ').replace(/\s+/g,' ').replace(/ +([.,?!])/g,'$1').trim()) : x.english;
-    parts = (txt.match(/(?:\S+\s*){1,100}/g) || []).map((a, j) => ({
+    parts = readingPassages(txt).map((a, j) => ({
       a,
       b: h?.guide.incomplete?'':en,
       summary:h?.guide.incomplete?en:null
@@ -274,7 +274,7 @@ function focusRoots(x){
 }
 function gradedPage(parts){
   const line=key=>parts.map(p=>'<span data-part="'+p.order+'">'+esc(p[key])+'</span>').join(' ')
-  const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+'<span data-sentence="'+p.order+'">'+renderArabic(p)+'</span>').join(' ')
+  const arabic=parts.map((p,i)=>(i&&active.x.focus&&p.order%5===0?'<br><br>':'')+sentenceArabic(p)).join(' ')
   return '<section data-page="'+parts[0].page+'"><p class="ar" lang="ar" dir="rtl">'+arabic+'</p>'+
     (db.hide||!parts[0].b?'':'<div class="naturalLine"><small>Natural English</small><p lang="en" dir="ltr">'+line('b')+'</p></div>'+
       (parts[0].literal?'<details class="literalLine"><summary>Literal English</summary><p lang="en" dir="ltr">'+line('literal')+'</p></details>':''))+'</section>'
@@ -305,10 +305,10 @@ function draw(delta = 0) {
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    listenBar() + '<div id="readingProfile">'+readerProfile()+'</div>' + readerTools() + (x.lesson?'<p>'+esc(x.setting)+'</p>':'') + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.lesson?lessonPage:x.task?dialoguePage:gradedPage).join('') : (db
+    listenBar() + '<div id="readingProfile">'+readerProfile()+'</div>' + readerTools() + (x.lesson?'<p>'+esc(x.setting)+'</p>':'') + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning or use the speaker to hear a '+(k==='q'?'verse':'sentence')+'.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.lesson?lessonPage:x.task?dialoguePage:gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
-        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k,k==='h'&&db.continuous&&v.order>0) +
+        v.n + '</small>' : '') + '<p class="ar" lang="ar">' + sentenceArabic(v) + '</p>' + translationView(v,k,k==='h'&&db.continuous&&v.order>0) +
       '</section>').join('')) + (db.continuous||page===pages.length-1?practiceBlock(x):'') + '<div class="top">' + row(!db.continuous && page ? btn('← Previous', 'draw(-1)') : '', !db
       .continuous && page < pages.length - 1 ?
       btn('Next page →', 'draw(1)', 'primary') : btn(p.done ? 'Completed ✓' : 'Finish reading', 'finish()', 'primary')) +
@@ -355,7 +355,7 @@ function voiceOptions(){
 function audioSettings(){
   const box=document.createElement('section')
   box.className='panel audio-settings'
-  box.innerHTML='<h2>Arabic audio</h2><p>All 12 dialogues and stories marked “Offline audio” use synthetic Arabic narration by SILMA. The first online visit saves these recordings for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. First lessons and individual words in the other built-in collections use offline synthetic speech by Piper or SILMA. Unmatched words in your own texts and other passages use your device’s Arabic voice.</p>'+
+  box.innerHTML='<h2>Arabic audio</h2><p>Built-in stories, lessons, dialogues, hadiths and fiqh readings use synthetic Arabic narration by SILMA or Piper. The first online visit saves these recordings for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. Unmatched words and sentences in your own texts use your device’s Arabic voice.</p>'+
     '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
     '<label>Device voice <select id="arabicVoice"></select></label>'+
     actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
@@ -689,7 +689,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vee9c32acd40a6b'
+const CACHE = 'juthoor-v249dd800d52152'
 async function route() {
   stopRecording()
   clearPreview()

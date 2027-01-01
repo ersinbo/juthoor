@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   for i,q in enumerate(story['practice']['questions']):
    p.locator('#questions fieldset').nth(i).get_by_role('button',name=q['choices'][0],exact=True).click()
   assert 'Both correct' in p.inner_text('#score')
-  p.locator('.exchange button').first.click()
+  p.locator('.sentencePlay').first.click()
   p.wait_for_function('player?.currentTime>0 && player.src.startsWith("data:audio")')
   p.click('#stopPage')
   if story['id']=='m1':

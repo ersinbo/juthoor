@@ -8,7 +8,7 @@ if [[ ${1:-} == --rebuild ]]; then
   done
 fi
 python3 lessons.py
-for script in coverage lessons profiles word-index word-sound; do node --check "dist/$script.js"; done
+for script in coverage lessons sentences profiles word-index word-sound; do node --check "dist/$script.js"; done
 node --check dist/dialogue.js
 node --check dist/listen.js
 node --check dist/practice.js

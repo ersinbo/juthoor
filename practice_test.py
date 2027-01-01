@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         p.reload()
         p.select_option('#pageRate','0.85')
         p.click('#listenPage')
-        p.wait_for_function('player?.currentTime>0 && player.playbackRate===0.85 && player.src.includes("/speech/")')
+        p.wait_for_function('player?.currentTime>0 && player.playbackRate===0.85 && player.src.startsWith("data:audio/")')
         p.wait_for_selector('[data-sentence="1"].playingLine')
         p.select_option('#partChoice','4')
         p.wait_for_selector('[data-sentence="4"].playingLine')

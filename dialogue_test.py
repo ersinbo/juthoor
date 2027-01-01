@@ -46,7 +46,7 @@ with sync_playwright() as pw:
             p.select_option('#roleSelect',index=2)
             assert not p.locator('.turn').nth(1).locator('.word').first.is_visible()
             if n==26:
-                p.get_by_text('Play line',exact=True).nth(1).click()
+                p.get_by_role('button',name='Play line 2',exact=True).click()
                 assert p.evaluate('window.spoken===active.x.parts[1].a || player?.src.includes("/speech/")')
                 p.click('#stopPage')
             p.select_option('#roleSelect',index=0)
