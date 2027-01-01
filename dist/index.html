@@ -15,7 +15,12 @@
 <link rel="apple-touch-icon" href="icons/juthoor-192.png">
 <link rel="preload" href="fonts/NotoNaskhArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="icon" href="icons/juthoor.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<a class="skip" href="#content" onclick="event.preventDefault();main.focus()">Skip to content</a><header><div><a href="#" class="brand"><img src="icons/juthoor.svg" width="42" alt="">Juthoor <b lang="ar">جذور</b></a><nav aria-label="Main"></nav><a href="#settings" id="settings" aria-label="Settings">⚙</a></div></header>
+<a class="skip" href="#content" onclick="event.preventDefault();main.focus()">Skip to content</a><header><div><a href="#" class="brand"><img src="icons/juthoor.svg" width="42" alt="">Juthoor <b lang="ar">جذور</b></a><nav aria-label="Main"></nav><div class="headerTools">
+<button type="button" id="themeToggle" aria-label="Switch to dark mode" onclick="toggleTheme()">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path class="moon" d="M20.8 13.2A9 9 0 0 1 10.8 3.2a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g>
+</svg></button><a href="#settings" id="settings" aria-label="Settings">⚙</a></div></div></header>
 <div id="storageNotice" class="notice" hidden></div>
 <div id="updateNotice" class="notice" hidden>New readings and improvements are ready. <button onclick="location.reload()">Reload Juthoor</button></div>
 <main id="content" tabindex="-1"><noscript>Turn on JavaScript to read Juthoor’s bilingual stories, practise dialogues and save vocabulary in your browser.</noscript>Opening your library…</main><dialog></dialog><div role="status"></div><script src="voices.js"></script><script src="syntax.js"></script><script src="study.js"></script><script src="formation.js"></script><script src="text-review.js"></script><script src="anki.js"></script><script src="tools.js"></script><script src="fiqh.js"></script><script src="narration.js"></script><script src="dialogue.js"></script><script src="sentences.js"></script><script src="listen.js"></script><script src="practice.js"></script><script src="word-index.js"></script><script src="word-sound.js"></script><script src="lessons.js"></script><script src="profiles.js"></script><script src="coverage.js"></script><script src="app.js"></script></html>

@@ -632,7 +632,7 @@ function playPreview(button){
 
 function settings() {
   main.innerHTML = title('Settings') + '<div class="panel"><h2>Reading</h2>' + actions(btn('Toggle dark mode',
-      'db.dark=!db.dark;save();route()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
+      'toggleTheme()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
     '<div id="previewRatings" class="bookStats"></div><div id="readingPreview" class="reading lessonReading" aria-label="Reading preview" role="group"></div></div><div class="panel"><h2>Backup and transfer'+infoButton('Backup and transfer')+'</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
     btn('Download backup', 'backup()', 'primary') +
     '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. Reviewed web texts with new IDs are added to your library.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
@@ -736,7 +736,24 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v964eeb4c710cd8'
+const CACHE = 'juthoor-v8b8bd7413b1e8d'
+function applyTheme(){
+  document.body.classList.toggle('dark',!!db.dark)
+  const button=$('#themeToggle')
+  button.title=db.dark?'Switch to light mode':'Switch to dark mode'
+  button.setAttribute('aria-label',button.title)
+  appearance()
+}
+function toggleTheme(){
+  db.dark=!db.dark
+  save()
+  applyTheme()
+  if($('#previewColors')){
+    $('#previewColors').outerHTML=colorsPanel()
+    syncPaletteButtons()
+  }
+}
+
 async function route() {
   previewObserver?.disconnect()
   stopRecording()
@@ -746,8 +763,7 @@ async function route() {
   scrolling?.disconnect();
   dlg.close();
   document.body.classList.remove('focusReader');
-  document.body.classList.toggle('dark', !!db.dark);
-  appearance();
+  applyTheme()
   document.body.style.setProperty('--size', (db.size || 30) + 'px');
   $('nav').innerHTML = links.map((x, i) => '<a class="' + ((i ? x.toLowerCase() === t : !['review', 'roots', 'vocabulary',
     'settings'

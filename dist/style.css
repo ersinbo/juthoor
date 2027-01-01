@@ -353,3 +353,11 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
  #previewColors .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #previewColors .actions button{height:100%;padding:8px 4px;font-size:13px}
 }
+
+.headerTools{display:flex;align-items:center;flex:none;gap:2px}
+.headerTools :is(#themeToggle,#settings){display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink)}
+.headerTools :is(#themeToggle,#settings):is(:hover,:focus-visible){background:var(--soft);text-decoration:none}
+#themeToggle .sun,.dark #themeToggle .moon{display:none}
+.dark #themeToggle .sun{display:inline}
+@media(max-width:350px){header>div{gap:4px;padding-inline:10px}.brand{gap:5px;font-size:23px}.brand b{font-size:22px;padding-left:5px}}
+@media(min-width:851px) and (max-width:930px){nav{gap:4px}nav a{padding-inline:10px}}
