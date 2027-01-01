@@ -1,6 +1,12 @@
 # Juthoor · جذور
 
-A static Arabic reader for GitHub Pages. The 225 built-in readings include 12 everyday conversations, 31 al-Fiqh al-Akbar path entries, 26 graded texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+A static Arabic reader for GitHub Pages. The 245 built-in readings include 20 guided lesson readings, 12 everyday conversations, 31 al-Fiqh al-Akbar path entries, 26 graded texts, 114 surahs and 42 Nawawi hadiths. There is no backend or API key. Serve locally with `python3 -m http.server 8783 --directory dist` and open http://localhost:8783.
+
+## First lessons
+
+Open `#lessons` to choose a topic. Each numbered page has a grammar guide, reading progress and links to the adjacent lessons. Lesson 5 contrasts a descriptive phrase with a complete sentence. Lesson 6 explains how two nouns express possession. Each reading includes a comprehension question and a grammar question.
+
+Edit `lessons.py` and run `python3 lessons.py` to rebuild the readings. For new Arabic text, run `python3 word_audio.py PATH_TO_PIPER_MODEL CACHE_DIRECTORY` with the local Piper environment, include the new audio packs and index, then run `bash publish.sh --check`. Test with `python3 lessons_test.py http://localhost:8783/` while serving the site locally.
 
 ## Reading and progress
 

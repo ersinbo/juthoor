@@ -111,7 +111,7 @@ function home() {
     '</article></div>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
     '<div class="grid collections">'+
     [{
-      id:'lessons',ar:'الدُّرُوسُ الْأُولَى',en:'First lessons',desc:'Lessons 1–4 · '+lessonBooks.length+' guided readings'
+      id:'lessons',ar:'الدُّرُوسُ الْأُولَى',en:'First lessons',desc:'Lessons 1–'+Math.max(...lessonBooks.map(x=>x.lesson))+' · '+lessonBooks.length+' guided readings'
     }, {
       id: 'samples',
       ar: 'نصوص قصيرة',
@@ -737,7 +737,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v5ec21886137a9e'
+const CACHE = 'juthoor-v6ab6a40d7166bf'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')

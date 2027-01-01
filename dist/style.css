@@ -358,3 +358,42 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
 .lessonHeading:focus{outline:none}
 .lessonGuide b[lang=ar]{font-size:1.42em;line-height:1.65}
 .lessonCard>small{display:block;margin:3px 0 7px}
+
+/* Lesson topics and individual reading lists */
+.lessonTopics,.lessonReadings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 30px}
+.lessonReadings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lessonTopic,.lessonCard{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;overflow-wrap:anywhere}
+.lessonTopic:hover,.lessonCard:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 4px 14px #143d3010}
+.lessonNumber{font-size:13px;font-weight:650;color:var(--mute)}
+.lessonTopic h2{font-size:23px;margin:4px 0 10px}
+.lessonExample{display:block;background:var(--soft);border-radius:10px;padding:6px 12px;text-align:center;font-size:26px;line-height:1.75}
+.lessonMeaning{font-size:14px;color:var(--mute);margin:5px 0 12px}
+.lessonProgress{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.lessonTopic .lessonProgress{margin-top:auto;padding-top:5px}
+.lessonProgress progress{width:100%;height:8px;accent-color:var(--accent)}
+.lessonNav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.lessonNav .btn{padding:9px 13px}
+.lessonGuide{margin:18px 0 24px}
+.lessonGuide p:last-child{margin-bottom:0}
+.lessonCard{margin:0}
+.lessonCard>strong{font-size:19px}
+.lessonCard .bookStats{margin-top:auto}
+@media(max-width:850px){
+ .lessonTopics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .lessonTopics,.lessonReadings{grid-template-columns:1fr;gap:10px}
+ .lessonTopic,.lessonCard{padding:14px}
+ .lessonTopic h2{font-size:21px}
+ .lessonNav .btn{font-size:13px;padding:9px 10px}
+}
+@media(max-width:600px){
+ .lessonTopics{gap:8px;margin:12px 0 24px}
+ .lessonTopic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);align-items:center;gap:2px 10px;padding:10px 12px}
+ .lessonTopic .lessonNumber{grid-column:1;grid-row:1;font-size:12px}
+ .lessonTopic h2{grid-column:1;grid-row:2;font-size:19px;margin:0}
+ .lessonTopic .lessonExample{grid-column:2;grid-row:1 / 3;font-size:21px;padding:3px 6px;line-height:1.55}
+ .lessonTopic .lessonMeaning{display:none}
+ .lessonTopic .lessonProgress{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(40px,1fr);align-items:center;gap:6px 10px;padding:3px 0 0;margin:0;font-size:12px}
+ .lessonTopic .lessonProgress small{grid-column:1 / -1;font-size:12px}
+}

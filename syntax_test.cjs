@@ -51,7 +51,7 @@ async function test(){
  for(const [i,h] of read('nawawi40').hadiths.entries())await check('h'+i,ctx.readingPassages(h.arabic).map(a=>({a})))
  for(const [i,x] of read('samples').entries())await check('s'+i,[{a:x[1]}])
  for(const x of [...read('graded'),...read('conversations'),...read('lessons'),...ctx.buildFiqh(read('fiqh'))])await check(x.id,x.parts)
- assert.equal(count,241)
+ assert.equal(count,245)
  const out='const vocabularyIndex='+JSON.stringify({forms,profiles})+';\n'
  if(process.argv.includes('--index'))fs.writeFileSync('dist/profiles.js',out)
  else assert(fs.readFileSync('dist/profiles.js','utf8')===out,'Run node syntax_test.cjs --index')

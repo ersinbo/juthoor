@@ -249,6 +249,7 @@ def description(k):
     en={'pupil':'a student','physician':'a doctor','engineer':'an engineer'}.get(k,'a '+k)
     return token(ar,en,ar[:-1],'noun','This indefinite nominative noun gives the person’s role.'+(' The ending ة marks the feminine form.' if ar.endswith('ةٌ') else ''),root)
 def phrase(script,lesson):
+    if script.startswith('~'):return grammar_line(script)
     if script.startswith('@'):return line(script[1:],2)
     question=script.startswith('?')
     script=script.lstrip('?')
@@ -412,5 +413,109 @@ story(4,'A visit to the hospital','Muhammad feels ill at school. Trace his journ
  'drank:Muhammad:water','Direct objects',[
  'Where does Muhammad go after leaving the hospital?|Home|To the garden|To the shop|The last destination is الْبَيْتِ, the house.',
  'Which word tells us what Muhammad drank?|مَاءً|مُحَمَّدٌ|شَرِبَ|مَاءً is the direct object. The two fatḥas mark the accusative ending.'])
+# Lessons 5–6 introduce attributive adjectives and the construct state.
+# Each record carries the Arabic word and its aligned English positions.
+def grammar_line(script):
+    fields=script[1:].split(':')
+    construct=fields[0]=='id'
+    if construct:
+        _,head,owner,kind,value=fields
+        adj=None
+    else:
+        head,adj,kind,value=fields
+    feminine={'room','watch','school','university','pupil','physician','sky'}
+    def adjective(k,fem,definite=False):
+        ar,root=descriptions[k]
+        stem=ar[:-1]+('َة' if fem else '')
+        if definite:
+            sun=stem[0] in 'تثدذرزسشصضطظلن'
+            word=('ال'+stem[0]+'ّ'+stem[1:] if sun else 'الْ'+stem)+'ُ'
+        else:word=stem+'ٌ'
+        return word,root
+    def definite(k,case='nom'):
+        ar,root=lex[k]
+        stem=ar[:-1]
+        sun=stem[0] in 'تثدذرزسشصضطظلن'
+        word=('ال'+stem[0]+'ّ'+stem[1:] if sun else 'الْ'+stem)+('ِ' if case=='gen' else 'ُ')
+        return word,root
+    records=[]
+    english=[]
+    def add(ar,gloss,lemma,pos,note,root='',positions=None):
+        if positions is None:
+            positions=list(range(len(english),len(english)+len(gloss.split())))
+            english.extend(gloss.split())
+        t=token(ar,gloss,lemma,pos,note,root)[2]
+        t['englishPositions']=positions
+        records.append((ar,t))
+    if construct:
+        ar,root=lex[head]
+        owner_indef=owner.startswith('!')
+        if owner_indef:owner=owner[1:]
+        # The first noun has no tanwīn in an iḍāfa.
+        headword=ar[:-1]+'ُ'
+        ownerword,ownerroot=lex[owner] if owner_indef else definite(owner,'gen')
+        if owner_indef:ownerword=ownerword[:-1]+'ٍ'
+        headgloss='a '+head if owner_indef else 'the '+head
+        ownergloss=('a ' if owner_indef else 'the ')+owner
+        # English places “of” between the two nouns.
+        add(headword,headgloss,ar[:-1],'noun','This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.',root)
+        english.append('of')
+        add(ownerword,'of '+ownergloss,lex[owner][0][:-1],'noun','The second noun of an iḍāfa is genitive. '+('It is indefinite, so the whole phrase is indefinite.' if owner_indef else 'It is definite, making the whole phrase definite.'),ownerroot,
+            [len(english)-1]+list(range(len(english),len(english)+2)))
+        english.extend(ownergloss.split())
+    else:
+        ar,root=definite(head)
+        add(ar,'the '+head,lex[head][0][:-1],'noun','The definite noun is the subject of this sentence.',root,
+            [0,2])
+        english.extend(['the',adj,head])
+        a,r=adjective(adj,head in feminine,True)
+        add(a,adj,descriptions[adj][0][:-1],'adj','This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.',r,[1])
+    if kind=='pred':
+        a,r=adjective(value,head in feminine)
+        add(a,'is '+value,descriptions[value][0][:-1],'adj','This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.',r)
+    else:
+        assert kind=='on'
+        add('عَلَى','is on','عَلَى','prep','The preposition عَلَى makes the following noun genitive.')
+        a,r=definite(value,'gen')
+        add(a,'the '+value,lex[value][0][:-1],'noun','This noun is genitive after عَلَى. The final kasra marks its case.',r)
+    en=' '.join(english)
+    return dict(a=' '.join(w for w,_ in records)+'.',b=en[0].upper()+en[1:]+'.',info=[m for _,m in records])
+
+story(5,'The new reading room','A librarian describes the objects in a reading room. Notice how the adjective follows the noun it describes.',[
+ ('On the desk','~book:new:on:desk ~pen:long:on:desk ~key:small:on:desk'),
+ ('By the door','~door:old:pred:open ~chair:small:pred:clean ~desk:old:pred:heavy'),
+ ('The next room','~room:small:pred:clean ~book:old:on:chair ~paper:clean:on:desk'),
+ ('A final look','~chair:new:pred:heavy ~door:small:pred:open ~book:new:pred:light'),
+ ('The shelves','~pen:small:pred:clean ~key:old:pred:heavy ~chair:old:pred:light ~room:big:pred:clean')],
+ '~book:new:on:desk','Definite adjective agreement',[
+ 'Which book is on the desk?|The new book|The old book|The light book|The first sentence describes the book as الْجَدِيدُ and places it on the desk.',
+ 'Why does الْجَدِيدُ have ال in الْكِتَابُ الْجَدِيدُ?|It describes a definite noun.|It is a verb.|It follows a preposition.|An attributive adjective agrees with its noun in definiteness. Both words are definite here.'])
+story(5,'A walk through the school','Two pupils look around their school. Compare descriptions of masculine and feminine nouns.',[
+ ('At the entrance','~school:old:pred:clean ~door:big:pred:open ~room:small:pred:clean'),
+ ('In the classroom','~book:new:on:desk ~chair:small:on:desk ~paper:clean:on:desk'),
+ ('At the kitchen','~kitchen:small:pred:clean ~water:cold:on:desk ~milk:hot:on:desk'),
+ ('Before leaving','~room:old:pred:clean ~door:small:pred:open ~book:old:on:chair'),
+ ('The garden entrance','~garden:small:pred:beautiful ~shop:big:pred:open ~room:small:pred:clean ~door:old:pred:open')],
+ '~room:small:pred:clean','Gender in adjective agreement',[
+ 'What do the pupils notice about the small room?|It is clean.|It is dark.|It is locked.|In الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ, the last word tells us that the room is clean.',
+ 'Which definite adjective agrees with الْغُرْفَةُ?|الصَّغِيرَةُ|الصَّغِيرُ|الصَّغِيرَةَ|The feminine adjective takes the ending ة. It is definite and nominative, matching الْغُرْفَةُ.'])
+story(6,'The teacher’s desk','A teacher sorts the belongings of students and staff. Follow the first noun and the person who owns it.',[
+ ('At the desk','~id:book:student:on:desk ~id:pen:teacher:on:desk ~id:key:teacher:on:book'),
+ ('At the door','~id:door:room:pred:open ~id:chair:student:pred:small ~id:desk:teacher:pred:old'),
+ ('Two more objects','~id:book:teacher:on:chair ~id:pen:student:on:book ~id:shirt:boy:on:bed'),
+ ('In the room','~id:door:house:pred:open ~id:chair:teacher:pred:clean ~id:key:student:on:desk'),
+ ('At the end','~id:book:student:on:chair ~id:pen:teacher:on:book ~id:door:room:pred:open')],
+ '~id:book:student:on:desk','The construct state',[
+ 'Whose book is on the desk at the start?|The student’s|The teacher’s|The boy’s|كِتَابُ الطَّالِبِ means “the student’s book”. The second noun identifies the owner.',
+ 'Why does كِتَابُ have no tanwīn in كِتَابُ الطَّالِبِ?|It is the first noun of an iḍāfa.|It is a verb.|It follows عَلَى.|The first noun of an iḍāfa drops tanwīn. The second noun is genitive.'])
+story(6,'Doors and keys','A visitor compares the doors of several buildings. Notice how a definite owner changes the meaning of the whole phrase.',[
+ ('At the house','~id:door:house:pred:open ~id:key:house:on:desk ~id:room:house:pred:small'),
+ ('At the school','~id:door:school:pred:open ~id:book:teacher:on:desk ~id:chair:student:pred:clean'),
+ ('A different building','~id:door:shop:pred:big ~id:key:shop:on:chair ~id:door:room:pred:open'),
+ ('A house on the road','~id:door:!house:pred:small ~id:room:!house:pred:clean ~id:key:!house:on:desk'),
+ ('One last stop','~id:door:!shop:pred:big ~id:key:!room:on:chair ~id:door:school:pred:open ~id:key:house:on:book')],
+ '~id:door:!house:pred:small','Definite and indefinite iḍāfa',[
+ 'What does بَابُ بَيْتٍ mean?|A door of a house|The door of the house|A door of the school|بَيْتٍ is indefinite and genitive. The entire construct phrase is indefinite.',
+ 'Which ending marks the second noun in بَابُ الْبَيْتِ?|Kasra|Ḍamma|Fatḥa|The second noun of a construct phrase is genitive. الْبَيْتِ ends in kasra.'])
 (base/'dist/lessons.json').write_text(json.dumps(stories,ensure_ascii=False,indent=2)+'\n')
 print([(x['id'],x['desc']) for x in stories])

@@ -15638,5 +15638,3552 @@
         }
       ]
     }
+  },
+  {
+    "id": "m17",
+    "lesson": 5,
+    "level": "Lesson 5",
+    "en": "The new reading room",
+    "setting": "A librarian describes the objects in a reading room. Notice how the adjective follows the noun it describes.",
+    "ar": "الْكِتَابُ الْجَدِيدُ عَلَى الْمَكْتَبِ.",
+    "desc": "Lesson 5 · 53 words",
+    "parts": [
+      {
+        "a": "الْكِتَابُ الْجَدِيدُ عَلَى الْمَكْتَبِ.",
+        "b": "The new book is on the desk.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "جَدِيد",
+            "pos": "adj",
+            "gloss": "new",
+            "root": "جدد",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "On the desk"
+      },
+      {
+        "a": "الْقَلَمُ الطَّوِيلُ عَلَى الْمَكْتَبِ.",
+        "b": "The long pen is on the desk.",
+        "info": [
+          {
+            "lemma": "قَلَم",
+            "pos": "noun",
+            "gloss": "the pen",
+            "root": "قلم",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "طَوِيل",
+            "pos": "adj",
+            "gloss": "long",
+            "root": "طول",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْمِفْتَاحُ الصَّغِيرُ عَلَى الْمَكْتَبِ.",
+        "b": "The small key is on the desk.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْبَابُ الْقَدِيمُ مَفْتُوحٌ.",
+        "b": "The old door is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "By the door"
+      },
+      {
+        "a": "الْكُرْسِيُّ الصَّغِيرُ نَظِيفٌ.",
+        "b": "The small chair is clean.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْمَكْتَبُ الْقَدِيمُ ثَقِيلٌ.",
+        "b": "The old desk is heavy.",
+        "info": [
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "ثَقِيل",
+            "pos": "adj",
+            "gloss": "is heavy",
+            "root": "ثقل",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ.",
+        "b": "The small room is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "The next room"
+      },
+      {
+        "a": "الْكِتَابُ الْقَدِيمُ عَلَى الْكُرْسِيِّ.",
+        "b": "The old book is on the chair.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْوَرَقُ النَّظِيفُ عَلَى الْمَكْتَبِ.",
+        "b": "The clean paper is on the desk.",
+        "info": [
+          {
+            "lemma": "وَرَق",
+            "pos": "noun",
+            "gloss": "the paper",
+            "root": "ورق",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "clean",
+            "root": "نظف",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْكُرْسِيُّ الْجَدِيدُ ثَقِيلٌ.",
+        "b": "The new chair is heavy.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "جَدِيد",
+            "pos": "adj",
+            "gloss": "new",
+            "root": "جدد",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "ثَقِيل",
+            "pos": "adj",
+            "gloss": "is heavy",
+            "root": "ثقل",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "A final look"
+      },
+      {
+        "a": "الْبَابُ الصَّغِيرُ مَفْتُوحٌ.",
+        "b": "The small door is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْكِتَابُ الْجَدِيدُ خَفِيفٌ.",
+        "b": "The new book is light.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "جَدِيد",
+            "pos": "adj",
+            "gloss": "new",
+            "root": "جدد",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "خَفِيف",
+            "pos": "adj",
+            "gloss": "is light",
+            "root": "خفف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْقَلَمُ الصَّغِيرُ نَظِيفٌ.",
+        "b": "The small pen is clean.",
+        "info": [
+          {
+            "lemma": "قَلَم",
+            "pos": "noun",
+            "gloss": "the pen",
+            "root": "قلم",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "The shelves"
+      },
+      {
+        "a": "الْمِفْتَاحُ الْقَدِيمُ ثَقِيلٌ.",
+        "b": "The old key is heavy.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "ثَقِيل",
+            "pos": "adj",
+            "gloss": "is heavy",
+            "root": "ثقل",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْكُرْسِيُّ الْقَدِيمُ خَفِيفٌ.",
+        "b": "The old chair is light.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "خَفِيف",
+            "pos": "adj",
+            "gloss": "is light",
+            "root": "خفف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْغُرْفَةُ الْكَبِيرَةُ نَظِيفَةٌ.",
+        "b": "The big room is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "كَبِير",
+            "pos": "adj",
+            "gloss": "big",
+            "root": "كبر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "topic": "Definite adjective agreement",
+      "phrase": "الْكِتَابُ الْجَدِيدُ عَلَى الْمَكْتَبِ.",
+      "questions": [
+        {
+          "prompt": "Which book is on the desk?",
+          "choices": [
+            "The new book",
+            "The old book",
+            "The light book"
+          ],
+          "explain": "The first sentence describes the book as الْجَدِيدُ and places it on the desk."
+        },
+        {
+          "prompt": "Why does الْجَدِيدُ have ال in الْكِتَابُ الْجَدِيدُ?",
+          "choices": [
+            "It describes a definite noun.",
+            "It is a verb.",
+            "It follows a preposition."
+          ],
+          "explain": "An attributive adjective agrees with its noun in definiteness. Both words are definite here."
+        }
+      ]
+    }
+  },
+  {
+    "id": "m18",
+    "lesson": 5,
+    "level": "Lesson 5",
+    "en": "A walk through the school",
+    "setting": "Two pupils look around their school. Compare descriptions of masculine and feminine nouns.",
+    "ar": "الْمَدْرَسَةُ الْقَدِيمَةُ نَظِيفَةٌ.",
+    "desc": "Lesson 5 · 54 words",
+    "parts": [
+      {
+        "a": "الْمَدْرَسَةُ الْقَدِيمَةُ نَظِيفَةٌ.",
+        "b": "The old school is clean.",
+        "info": [
+          {
+            "lemma": "مَدْرَسَة",
+            "pos": "noun",
+            "gloss": "the school",
+            "root": "درس",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "At the entrance"
+      },
+      {
+        "a": "الْبَابُ الْكَبِيرُ مَفْتُوحٌ.",
+        "b": "The big door is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "كَبِير",
+            "pos": "adj",
+            "gloss": "big",
+            "root": "كبر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ.",
+        "b": "The small room is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْكِتَابُ الْجَدِيدُ عَلَى الْمَكْتَبِ.",
+        "b": "The new book is on the desk.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "جَدِيد",
+            "pos": "adj",
+            "gloss": "new",
+            "root": "جدد",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "In the classroom"
+      },
+      {
+        "a": "الْكُرْسِيُّ الصَّغِيرُ عَلَى الْمَكْتَبِ.",
+        "b": "The small chair is on the desk.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْوَرَقُ النَّظِيفُ عَلَى الْمَكْتَبِ.",
+        "b": "The clean paper is on the desk.",
+        "info": [
+          {
+            "lemma": "وَرَق",
+            "pos": "noun",
+            "gloss": "the paper",
+            "root": "ورق",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "clean",
+            "root": "نظف",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْمَطْبَخُ الصَّغِيرُ نَظِيفٌ.",
+        "b": "The small kitchen is clean.",
+        "info": [
+          {
+            "lemma": "مَطْبَخ",
+            "pos": "noun",
+            "gloss": "the kitchen",
+            "root": "طبخ",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "At the kitchen"
+      },
+      {
+        "a": "الْمَاءُ الْبَارِدُ عَلَى الْمَكْتَبِ.",
+        "b": "The cold water is on the desk.",
+        "info": [
+          {
+            "lemma": "مَاء",
+            "pos": "noun",
+            "gloss": "the water",
+            "root": "موه",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "بَارِد",
+            "pos": "adj",
+            "gloss": "cold",
+            "root": "برد",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "اللَّبَنُ الْحَارُّ عَلَى الْمَكْتَبِ.",
+        "b": "The hot milk is on the desk.",
+        "info": [
+          {
+            "lemma": "لَبَن",
+            "pos": "noun",
+            "gloss": "the milk",
+            "root": "لبن",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "حَارّ",
+            "pos": "adj",
+            "gloss": "hot",
+            "root": "حرر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْغُرْفَةُ الْقَدِيمَةُ نَظِيفَةٌ.",
+        "b": "The old room is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "Before leaving"
+      },
+      {
+        "a": "الْبَابُ الصَّغِيرُ مَفْتُوحٌ.",
+        "b": "The small door is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْكِتَابُ الْقَدِيمُ عَلَى الْكُرْسِيِّ.",
+        "b": "The old book is on the chair.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْبُسْتَانُ الصَّغِيرُ جَمِيلٌ.",
+        "b": "The small garden is beautiful.",
+        "info": [
+          {
+            "lemma": "بُسْتَان",
+            "pos": "noun",
+            "gloss": "the garden",
+            "root": "بستن",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "جَمِيل",
+            "pos": "adj",
+            "gloss": "is beautiful",
+            "root": "جمل",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ],
+        "scene": "The garden entrance"
+      },
+      {
+        "a": "الدُّكَّانُ الْكَبِيرُ مَفْتُوحٌ.",
+        "b": "The big shop is open.",
+        "info": [
+          {
+            "lemma": "دُكَّان",
+            "pos": "noun",
+            "gloss": "the shop",
+            "root": "دكن",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "كَبِير",
+            "pos": "adj",
+            "gloss": "big",
+            "root": "كبر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ.",
+        "b": "The small room is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "small",
+            "root": "صغر",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "a": "الْبَابُ الْقَدِيمُ مَفْتُوحٌ.",
+        "b": "The old door is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "The definite noun is the subject of this sentence.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              2
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "old",
+            "root": "قدم",
+            "grammar": "This adjective describes the preceding noun. It agrees in definiteness, gender, number and case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              1
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "topic": "Gender in adjective agreement",
+      "phrase": "الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ.",
+      "questions": [
+        {
+          "prompt": "What do the pupils notice about the small room?",
+          "choices": [
+            "It is clean.",
+            "It is dark.",
+            "It is locked."
+          ],
+          "explain": "In الْغُرْفَةُ الصَّغِيرَةُ نَظِيفَةٌ, the last word tells us that the room is clean."
+        },
+        {
+          "prompt": "Which definite adjective agrees with الْغُرْفَةُ?",
+          "choices": [
+            "الصَّغِيرَةُ",
+            "الصَّغِيرُ",
+            "الصَّغِيرَةَ"
+          ],
+          "explain": "The feminine adjective takes the ending ة. It is definite and nominative, matching الْغُرْفَةُ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "m19",
+    "lesson": 6,
+    "level": "Lesson 6",
+    "en": "The teacher’s desk",
+    "setting": "A teacher sorts the belongings of students and staff. Follow the first noun and the person who owns it.",
+    "ar": "كِتَابُ الطَّالِبِ عَلَى الْمَكْتَبِ.",
+    "desc": "Lesson 6 · 54 words",
+    "parts": [
+      {
+        "a": "كِتَابُ الطَّالِبِ عَلَى الْمَكْتَبِ.",
+        "b": "The book of the student is on the desk.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ],
+        "scene": "At the desk"
+      },
+      {
+        "a": "قَلَمُ الْمُدَرِّسِ عَلَى الْمَكْتَبِ.",
+        "b": "The pen of the teacher is on the desk.",
+        "info": [
+          {
+            "lemma": "قَلَم",
+            "pos": "noun",
+            "gloss": "the pen",
+            "root": "قلم",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "مِفْتَاحُ الْمُدَرِّسِ عَلَى الْكِتَابِ.",
+        "b": "The key of the teacher is on the book.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْغُرْفَةِ مَفْتُوحٌ.",
+        "b": "The door of the room is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "of the room",
+            "root": "غرف",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "At the door"
+      },
+      {
+        "a": "كُرْسِيُّ الطَّالِبِ صَغِيرٌ.",
+        "b": "The chair of the student is small.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "is small",
+            "root": "صغر",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "مَكْتَبُ الْمُدَرِّسِ قَدِيمٌ.",
+        "b": "The desk of the teacher is old.",
+        "info": [
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "قَدِيم",
+            "pos": "adj",
+            "gloss": "is old",
+            "root": "قدم",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "كِتَابُ الْمُدَرِّسِ عَلَى الْكُرْسِيِّ.",
+        "b": "The book of the teacher is on the chair.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ],
+        "scene": "Two more objects"
+      },
+      {
+        "a": "قَلَمُ الطَّالِبِ عَلَى الْكِتَابِ.",
+        "b": "The pen of the student is on the book.",
+        "info": [
+          {
+            "lemma": "قَلَم",
+            "pos": "noun",
+            "gloss": "the pen",
+            "root": "قلم",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "قَمِيصُ الْوَلَدِ عَلَى السَّرِيرِ.",
+        "b": "The shirt of the boy is on the bed.",
+        "info": [
+          {
+            "lemma": "قَمِيص",
+            "pos": "noun",
+            "gloss": "the shirt",
+            "root": "قمص",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "وَلَد",
+            "pos": "noun",
+            "gloss": "of the boy",
+            "root": "ولد",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "سَرِير",
+            "pos": "noun",
+            "gloss": "the bed",
+            "root": "سرر",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْبَيْتِ مَفْتُوحٌ.",
+        "b": "The door of the house is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of the house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "In the room"
+      },
+      {
+        "a": "كُرْسِيُّ الْمُدَرِّسِ نَظِيفٌ.",
+        "b": "The chair of the teacher is clean.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "مِفْتَاحُ الطَّالِبِ عَلَى الْمَكْتَبِ.",
+        "b": "The key of the student is on the desk.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "كِتَابُ الطَّالِبِ عَلَى الْكُرْسِيِّ.",
+        "b": "The book of the student is on the chair.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ],
+        "scene": "At the end"
+      },
+      {
+        "a": "قَلَمُ الْمُدَرِّسِ عَلَى الْكِتَابِ.",
+        "b": "The pen of the teacher is on the book.",
+        "info": [
+          {
+            "lemma": "قَلَم",
+            "pos": "noun",
+            "gloss": "the pen",
+            "root": "قلم",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْغُرْفَةِ مَفْتُوحٌ.",
+        "b": "The door of the room is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "of the room",
+            "root": "غرف",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "topic": "The construct state",
+      "phrase": "كِتَابُ الطَّالِبِ عَلَى الْمَكْتَبِ.",
+      "questions": [
+        {
+          "prompt": "Whose book is on the desk at the start?",
+          "choices": [
+            "The student’s",
+            "The teacher’s",
+            "The boy’s"
+          ],
+          "explain": "كِتَابُ الطَّالِبِ means “the student’s book”. The second noun identifies the owner."
+        },
+        {
+          "prompt": "Why does كِتَابُ have no tanwīn in كِتَابُ الطَّالِبِ?",
+          "choices": [
+            "It is the first noun of an iḍāfa.",
+            "It is a verb.",
+            "It follows عَلَى."
+          ],
+          "explain": "The first noun of an iḍāfa drops tanwīn. The second noun is genitive."
+        }
+      ]
+    }
+  },
+  {
+    "id": "m20",
+    "lesson": 6,
+    "level": "Lesson 6",
+    "en": "Doors and keys",
+    "setting": "A visitor compares the doors of several buildings. Notice how a definite owner changes the meaning of the whole phrase.",
+    "ar": "بَابُ الْبَيْتِ مَفْتُوحٌ.",
+    "desc": "Lesson 6 · 54 words",
+    "parts": [
+      {
+        "a": "بَابُ الْبَيْتِ مَفْتُوحٌ.",
+        "b": "The door of the house is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of the house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "At the house"
+      },
+      {
+        "a": "مِفْتَاحُ الْبَيْتِ عَلَى الْمَكْتَبِ.",
+        "b": "The key of the house is on the desk.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of the house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "غُرْفَةُ الْبَيْتِ صَغِيرَةٌ.",
+        "b": "The room of the house is small.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "the room",
+            "root": "غرف",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of the house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "is small",
+            "root": "صغر",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْمَدْرَسَةِ مَفْتُوحٌ.",
+        "b": "The door of the school is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مَدْرَسَة",
+            "pos": "noun",
+            "gloss": "of the school",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "At the school"
+      },
+      {
+        "a": "كِتَابُ الْمُدَرِّسِ عَلَى الْمَكْتَبِ.",
+        "b": "The book of the teacher is on the desk.",
+        "info": [
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مُدَرِّس",
+            "pos": "noun",
+            "gloss": "of the teacher",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "كُرْسِيُّ الطَّالِبِ نَظِيفٌ.",
+        "b": "The chair of the student is clean.",
+        "info": [
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "طَالِب",
+            "pos": "noun",
+            "gloss": "of the student",
+            "root": "طلب",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الدُّكَّانِ كَبِيرٌ.",
+        "b": "The door of the shop is big.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "دُكَّان",
+            "pos": "noun",
+            "gloss": "of the shop",
+            "root": "دكن",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "كَبِير",
+            "pos": "adj",
+            "gloss": "is big",
+            "root": "كبر",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "A different building"
+      },
+      {
+        "a": "مِفْتَاحُ الدُّكَّانِ عَلَى الْكُرْسِيِّ.",
+        "b": "The key of the shop is on the chair.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "دُكَّان",
+            "pos": "noun",
+            "gloss": "of the shop",
+            "root": "دكن",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْغُرْفَةِ مَفْتُوحٌ.",
+        "b": "The door of the room is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "of the room",
+            "root": "غرف",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ بَيْتٍ صَغِيرٌ.",
+        "b": "A door of a house is small.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "a door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of a house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is indefinite, so the whole phrase is indefinite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "صَغِير",
+            "pos": "adj",
+            "gloss": "is small",
+            "root": "صغر",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "A house on the road"
+      },
+      {
+        "a": "غُرْفَةُ بَيْتٍ نَظِيفَةٌ.",
+        "b": "A room of a house is clean.",
+        "info": [
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "a room",
+            "root": "غرف",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of a house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is indefinite, so the whole phrase is indefinite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "نَظِيف",
+            "pos": "adj",
+            "gloss": "is clean",
+            "root": "نظف",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "مِفْتَاحُ بَيْتٍ عَلَى الْمَكْتَبِ.",
+        "b": "A key of a house is on the desk.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "a key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of a house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is indefinite, so the whole phrase is indefinite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "مَكْتَب",
+            "pos": "noun",
+            "gloss": "the desk",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ دُكَّانٍ كَبِيرٌ.",
+        "b": "A door of a shop is big.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "a door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "دُكَّان",
+            "pos": "noun",
+            "gloss": "of a shop",
+            "root": "دكن",
+            "grammar": "The second noun of an iḍāfa is genitive. It is indefinite, so the whole phrase is indefinite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "كَبِير",
+            "pos": "adj",
+            "gloss": "is big",
+            "root": "كبر",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scene": "One last stop"
+      },
+      {
+        "a": "مِفْتَاحُ غُرْفَةٍ عَلَى الْكُرْسِيِّ.",
+        "b": "A key of a room is on the chair.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "a key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "غُرْفَة",
+            "pos": "noun",
+            "gloss": "of a room",
+            "root": "غرف",
+            "grammar": "The second noun of an iḍāfa is genitive. It is indefinite, so the whole phrase is indefinite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كُرْسِيّ",
+            "pos": "noun",
+            "gloss": "the chair",
+            "root": "كرسي",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "a": "بَابُ الْمَدْرَسَةِ مَفْتُوحٌ.",
+        "b": "The door of the school is open.",
+        "info": [
+          {
+            "lemma": "بَاب",
+            "pos": "noun",
+            "gloss": "the door",
+            "root": "بوب",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "مَدْرَسَة",
+            "pos": "noun",
+            "gloss": "of the school",
+            "root": "درس",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "مَفْتُوح",
+            "pos": "adj",
+            "gloss": "is open",
+            "root": "فتح",
+            "grammar": "This indefinite nominative adjective is the predicate. It agrees with the subject in gender and number.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "a": "مِفْتَاحُ الْبَيْتِ عَلَى الْكِتَابِ.",
+        "b": "The key of the house is on the book.",
+        "info": [
+          {
+            "lemma": "مِفْتَاح",
+            "pos": "noun",
+            "gloss": "the key",
+            "root": "فتح",
+            "grammar": "This is the first noun of an iḍāfa. It has no tanwīn. Here it is nominative as the subject.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              0,
+              1
+            ]
+          },
+          {
+            "lemma": "بَيْت",
+            "pos": "noun",
+            "gloss": "of the house",
+            "root": "بيت",
+            "grammar": "The second noun of an iḍāfa is genitive. It is definite, making the whole phrase definite.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "lemma": "عَلَى",
+            "pos": "prep",
+            "gloss": "is on",
+            "root": "",
+            "grammar": "The preposition عَلَى makes the following noun genitive.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              5,
+              6
+            ]
+          },
+          {
+            "lemma": "كِتَاب",
+            "pos": "noun",
+            "gloss": "the book",
+            "root": "كتب",
+            "grammar": "This noun is genitive after عَلَى. The final kasra marks its case.",
+            "source": "Juthoor · lesson notes",
+            "features": {},
+            "reviewed": true,
+            "englishPositions": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "topic": "Definite and indefinite iḍāfa",
+      "phrase": "بَابُ بَيْتٍ صَغِيرٌ.",
+      "questions": [
+        {
+          "prompt": "What does بَابُ بَيْتٍ mean?",
+          "choices": [
+            "A door of a house",
+            "The door of the house",
+            "A door of the school"
+          ],
+          "explain": "بَيْتٍ is indefinite and genitive. The entire construct phrase is indefinite."
+        },
+        {
+          "prompt": "Which ending marks the second noun in بَابُ الْبَيْتِ?",
+          "choices": [
+            "Kasra",
+            "Ḍamma",
+            "Fatḥa"
+          ],
+          "explain": "The second noun of a construct phrase is genitive. الْبَيْتِ ends in kasra."
+        }
+      ]
+    }
   }
 ]

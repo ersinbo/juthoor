@@ -88,20 +88,28 @@ boundary=len(items)
 items+=sorted(set(map(key,lines))-set(items))
 # Append later lessons separately so existing offline files remain reusable.
 old_end=len(items)
-extra_words=set()
-extra_lines=set()
-for lesson in read('lessons'):
-    if lesson['lesson']<=2:continue
-    for part in lesson['parts']:
-        extra_lines.add(key(part['a']))
-        extra_words.update(key(w) for w in re.findall(r'[ء-يً-ٰٱ]+',part['a']))
-items+=sorted(extra_words-set(items))
-sentences_start=len(items)
-items+=sorted(extra_lines-set(items))
+# Preserve pack boundaries when adding a new pair of lessons.
+sentence_keys=set(items[boundary:old_end])
+breaks={boundary,old_end}
+lessons=read('lessons')
+for first in range(3,max(x['lesson'] for x in lessons)+1,2):
+    extra_words=set()
+    extra_lines=set()
+    for lesson in lessons:
+        if lesson['lesson'] not in (first,first+1):continue
+        for part in lesson['parts']:
+            extra_lines.add(key(part['a']))
+            extra_words.update(key(w) for w in re.findall(r'[ء-يً-ٰٱ]+',part['a']))
+    breaks.add(len(items))
+    items+=sorted(extra_words-set(items))
+    breaks.add(len(items))
+    new_lines=extra_lines-set(items)
+    sentence_keys.update(new_lines)
+    items+=sorted(new_lines)
 print(len(items),'forms',flush=True)
 for i,w in enumerate(items):
-    if i in (boundary,old_end,sentences_start):flush()
-    data=render(spoken(w),boundary<=i<old_end or i>=sentences_start)
+    if i in breaks:flush()
+    data=render(spoken(w),w in sentence_keys)
     if len(bundle)+len(data)>480000:flush()
     index[w]=[len(shards),len(bundle),len(data)]
     bundle.extend(data)

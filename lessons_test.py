@@ -9,12 +9,23 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.set_default_timeout(12000)
  p.goto(url+'#lessons')
- p.wait_for_selector('.bookStats')
- assert p.locator('.bookStats').count()==16
+ p.wait_for_selector('.lessonTopic')
+ assert p.locator('.lessonTopic').count()==6
+ assert not p.locator('.lessonCard').count()
  p.wait_for_function('navigator.serviceWorker.controller != null',timeout=90000)
  p.context.set_offline(True)
  p.reload()
- p.wait_for_selector('.bookStats')
+ for n,count in enumerate([4,4,4,4,2,2],1):
+  p.click(f'.lessonTopic[href="#lessons/{n}"]')
+  p.wait_for_selector('.lessonGuide')
+  assert p.locator('.lessonCard').count()==count
+  assert p.locator('.bookStats').count()==count
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  if n<6:
+   p.click(f'.lessonNav a[href="#lessons/{n+1}"]')
+   p.wait_for_selector(f'.lessonNav a[href="#lessons/{n}"]')
+  p.click('.lessonNav a[href="#lessons"]')
+  p.wait_for_selector('.lessonTopic')
  for story in json.load(open('dist/lessons.json')):
   p.goto(url+'#read/'+story['id'])
   p.wait_for_function('id=>active?.x.id===id',arg=story['id'])
@@ -43,13 +54,13 @@ with sync_playwright() as pw:
    p.click('#word-audio button')
    p.wait_for_function('player?.currentTime>0 && player.playbackRate===0.7')
    p.evaluate('stopRecording()')
- print('Sixteen offline readings and 32 checks passed',flush=True)
- for shelf,count in [('lessons',16),('fiqh',31),('hadith',42),('quran',114),('samples',26),('conversations',12)]:
+ print('Twenty offline readings and 40 checks passed',flush=True)
+ for shelf,count in [('lessons/1',4),('fiqh',31),('hadith',42),('quran',114),('samples',26),('conversations',12)]:
   p.goto(url+'#'+shelf)
   p.wait_for_function('n=>document.querySelectorAll(".bookStats").length===n',arg=count)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),shelf
   assert p.locator('.bookStats .mixBar').count()==count
-  if shelf=='lessons':
+  if shelf=='lessons/1':
    card=p.locator('.bookStats').first
    assert '% known' not in card.inner_text()
    assert 'Good 42.9%' in card.inner_text() and 'Unrated 57.1%' in card.inner_text()
