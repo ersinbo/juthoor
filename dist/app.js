@@ -330,6 +330,7 @@ function finish() {
 function resizeText(n) {
   db.size = Math.min(56, Math.max(20, (db.size || 30) + n));
   document.body.style.setProperty('--size', db.size + 'px');
+  $('#readingPreview')?.style.removeProperty('--size')
   save()
 }
 
@@ -591,24 +592,18 @@ let previewObserver
 function setupReadingPreview(){
   const box=$('#readingPreview')
   const book=lessonBooks.find(x=>x.id==='m7').parts
-  const bag=lessonBooks.find(x=>x.id==='m1').parts
-  const examples=[[book.slice(0,3),book.slice(3,6)],[[book[0],book[1]],[book[2],book[3]]],[[book[0]],[book[1]]],[[bag[0]],[bag[1]]]]
-  const ratings=new Map()
-  for(const part of [...book,...bag]){
-    tokensOf(part.a).forEach((w,i)=>{
-      const id=cardId(w,part.info[i])
-      if(!ratings.has(id))ratings.set(id,[3,5,4,2,1,0][ratings.size%6])
-    })
-  }
+  // The swatch order is fixed, even when every word has the same saved rating.
+  const examples=[[book.slice(0,3),book.slice(3,6)],[[book[0],book[1]],[book[2],book[3]]],[[book[0]],[book[1]]],[[book[3]],[book[5]]]]
   function fit(){
     if(!box.isConnected)return
     const counts=levels.map(()=>0)
+    box.style.removeProperty("--size")
     for(const lines of examples){
       counts.fill(0)
+      let position=0
       box.innerHTML=lines.map((line,n)=>'<div class="ar" lang="ar" dir="rtl">'+line.map((part,j)=>{
-        const example=tokensOf(part.a).map((w,k)=>{
-          const id=cardId(w,part.info[k])
-          const rating=db.cards[id]?.rating??ratings.get(id)
+        const example=part.info.map(()=>{
+          const rating=position++%levels.length
           counts[rating]++
           return rating
         })
@@ -617,6 +612,12 @@ function setupReadingPreview(){
       }).join(' ')+'</div>').join('')
       box.querySelectorAll('.sentencePlay').forEach((button,k)=>button.previewText=lines.flat()[k].a)
       if([...box.children].every(row=>row.scrollWidth<=row.clientWidth))break
+    }
+    // Keep all six swatches in view even with oversized type on narrow phones.
+    const width=Math.max(...Array.from(box.children,row=>row.scrollWidth))
+    if(width>box.clientWidth&&box.clientWidth){
+      const size=parseFloat(getComputedStyle(box.firstElementChild).fontSize)
+      box.style.setProperty('--size',Math.floor(size*(box.clientWidth-40)/(width-40))+'px')
     }
     $('#previewRatings').innerHTML=cardMix('Sample ratings',counts,levels,levels.map((_,i)=>'var(--bg'+i+')'))
   }
@@ -736,7 +737,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v8b8bd7413b1e8d'
+const CACHE = 'juthoor-v204fbb3c8fc306'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')

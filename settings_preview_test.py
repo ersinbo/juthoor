@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   assert p.evaluate('''()=>{
     const bars=[...document.querySelectorAll('#previewRatings .mixBar>span')]
     const sample=document.querySelectorAll('#readingPreview .word')
-    return bars.length>0&&bars.reduce((sum,b)=>sum+Number(b.style.flexGrow),0)===sample.length&&
+    return bars.length===6&&[...sample].every((word,i)=>word.classList.contains("level"+i%6))&&bars.reduce((sum,b)=>sum+Number(b.style.flexGrow),0)===sample.length&&
       bars.every(b=>{const i=levels.findIndex(label=>b.title.startsWith(label+' '))
         return i>=0&&Number(b.style.flexGrow)===document.querySelectorAll('#readingPreview .level'+i).length&&
           getComputedStyle(b).backgroundColor===getComputedStyle(document.querySelector('.badge.level'+i)).backgroundColor})
@@ -56,4 +56,11 @@ with sync_playwright() as pw:
  p.locator('.prefs select').first.select_option('2.5')
  check()
  assert p.evaluate('words.length===0&&Object.keys(db.cards).length===0&&db.reviews.length===0')
+ p.evaluate('''()=>{
+   for (const part of lessonBooks.find(x=>x.id==='m7').parts)
+    tokensOf(part.a).forEach((w,i)=>{const id=cardId(w,part.info[i]);db.cards[id]={id,w,rating:5}})
+   settings()
+ }''')
+ check()
+ assert p.evaluate('Object.values(db.cards).every(c=>c.rating===5)')
  assert not errors,errors
