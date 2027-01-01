@@ -1,0 +1,97 @@
+/* Paper, ink and a quiet chapter index */
+:root{--paper:#f5f1e7;--card:#faf7ef;--ink:#203d34;--mute:#53695e;--line:#d6d4c4;--soft:#e6e9db;--accent:#276450}
+body.dark{--paper:#15251f;--card:#1b3028;--ink:#edf0df;--mute:#b5c6b6;--line:#405448;--soft:#283e32;--accent:#39775e}
+body{font-family:Georgia,'Times New Roman',serif;font-size:17px}
+button,select,input,textarea,small,.muted,.breadcrumbs,header nav,.headerTools,#lessonIndex,.label,.lessonNumber,.lessonProgress{font-family:system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}
+.textbookLayout{max-width:1380px;margin:auto}
+.textbookLayout main{min-width:0;width:100%;margin:0 auto}
+#lessonIndex{padding:14px 16px 0;max-width:1120px;margin:auto;color:var(--ink);font-size:14px}
+.indexDisclosure{border-bottom:1px solid var(--line)}
+.indexDisclosure summary{padding:10px 0;font-weight:650;min-height:44px}
+.indexDisclosure summary span{font-weight:400;color:var(--mute);margin-left:6px}
+.indexHeading{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--mute)}
+.indexOverview{display:block;font:600 19px Georgia,serif;margin:5px 0}
+.indexProgress{font-size:12px;color:var(--mute);margin:5px 0 12px}
+#lessonIndex nav{display:block;position:static;background:none;border:0;padding:0}
+#lessonIndex ol{list-style:none;padding:0;margin:0 0 12px}
+#lessonIndex li{border-top:1px solid var(--line)}
+#lessonIndex li a{display:flex;align-items:baseline;gap:12px;padding:10px 6px;font-weight:550;min-height:44px}
+#lessonIndex a[aria-current]{color:var(--accent);box-shadow:inset 3px 0 var(--accent);background:var(--soft)}
+body.dark #lessonIndex a[aria-current]{color:var(--ink)}
+.indexNumber{font:15px Georgia,serif;color:var(--mute)}
+#lessonIndex small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+@media(min-width:1100px){
+ .textbookLayout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;padding:0 28px}
+ #lessonIndex{padding:36px 0 0;width:100%}
+ .indexDisclosure{position:sticky;top:18px;border:0;border-right:1px solid var(--line);padding-right:18px;max-height:calc(100dvh - 36px);overflow:auto}
+ .indexDisclosure summary{display:none}
+ .textbookLayout main{padding-inline:0}
+}
+.focusReader .textbookLayout{display:block}
+.focusReader #lessonIndex{display:none}
+.focusReader .textbookLayout main{max-width:1120px}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4vw,48px)}
+p{line-height:1.65}
+button,.btn,select{border-radius:5px}
+#mainNav a,#browseToggle{border-radius:4px}
+.panel,.item,.tile,dialog,.lessonTopic,.lessonCard{border-radius:5px;box-shadow:none}
+.hero{border-radius:5px}
+.tile .ar,.lessonExample{border-radius:3px}
+.lessonTopics{display:block;margin:24px 0;border-top:2px solid var(--ink)}
+.lessonTopic,.lessonTopic:hover{display:grid;grid-template-columns:68px minmax(0,1fr) minmax(110px,auto);gap:3px 16px;align-items:center;padding:18px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;box-shadow:none}
+.lessonTopic .lessonNumber{grid-column:1;grid-row:1 / 3;align-self:start;padding-top:5px}
+.lessonTopic h2{grid-column:2;grid-row:1;margin:0;font-size:24px}
+.lessonTopic .lessonExample{grid-column:3;grid-row:1 / 3;background:none;font-size:28px;padding:0;line-height:1.6}
+.lessonTopic .lessonMeaning{display:block;grid-column:2;grid-row:2;margin:0;font:italic 16px Georgia,serif}
+.lessonTopic .lessonProgress{grid-column:2 / -1;grid-row:3;display:flex;flex-direction:row;align-items:center;gap:12px;margin:5px 0 0;padding:0;font-size:12px}
+.lessonTopic progress{width:90px;height:5px}
+.lessonTopic:hover h2{text-decoration:underline;text-underline-offset:4px}
+.lessonGuide{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;padding:20px 0}
+.lessonReadings{display:block}
+.lessonCard{border:0;border-bottom:1px solid var(--line);padding:16px 0;background:transparent}
+@media(max-width:600px){
+ body{font-size:16px}
+ .lessonTopic,.lessonTopic:hover{grid-template-columns:1fr minmax(80px,35%);gap:3px 8px;padding:14px 0}
+ .lessonTopic .lessonNumber{grid-column:1;grid-row:1;padding:0}
+ .lessonTopic h2{grid-column:1;grid-row:2;font-size:20px}
+ .lessonTopic .lessonExample{grid-column:2;grid-row:1 / 3;font-size:22px}
+ .lessonTopic .lessonMeaning{grid-column:1 / -1;grid-row:3}
+ .lessonTopic .lessonProgress{grid-column:1 / -1;grid-row:4}
+}
+@media(min-width:1100px){
+ header>div{max-width:1380px}
+ #lessonIndex{margin:0;align-self:start;position:sticky;top:18px}
+ .indexDisclosure{position:static}
+}
+.lessonTopic .lessonProgress progress{flex:0 0 90px;width:90px}
+.indexNumber,.lessonNumber{color:#896122}
+body.dark .indexNumber,body.dark .lessonNumber{color:#d9b677}
+.collections{display:block;border-top:2px solid var(--ink);margin:18px 0 32px}
+.collections .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:2px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 0}
+.collections .tile .ar{grid-column:1;grid-row:1 / 3;background:none;color:var(--ink);white-space:normal;overflow-wrap:anywhere;margin:0;padding:0 8px;font-size:clamp(23px,3vw,34px)}
+.collections .tile h3,.collections .tile small{grid-column:2}
+.collections .tile h3{margin:0}
+.collections .tile:hover h3{text-decoration:underline;text-underline-offset:4px}
+.reading.panel,.lessonReading,.reading .practice,.reading .panel{border:0;background:transparent;border-radius:0;box-shadow:none}
+.reading.panel{padding-inline:0}
+.item:not(.entry),.lessonCard{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:14px 4px;margin:0}
+.reading .practiceBlock,.practiceBlock{border-top:1px solid var(--line);border-radius:0}
+@media(min-width:1050px){
+ .hasWordBar .textbookLayout{display:block;padding:0}
+ .hasWordBar #lessonIndex{display:none}
+ .hasWordBar .textbookLayout main{max-width:1250px;padding-right:388px;padding-left:28px}
+}
+.focusReader .textbookLayout main{padding-inline:28px}
+@media(max-width:600px){
+ .focusReader .textbookLayout main{padding-inline:15px}
+ .collections .tile{grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:2px 10px}
+ .collections .tile .ar{padding:0;font-size:22px}
+}
+.grid.collections .tile .ar{background:none;color:var(--ink)}
+.practice fieldset{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0}
+.lessonTopic .lessonProgress{flex-wrap:wrap}
+@media(min-width:1050px){
+ .focusReader.hasWordBar .textbookLayout main{padding-right:388px}
+}

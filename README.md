@@ -18,6 +18,8 @@ The first online visit installs the offline cache. Check Settings before disconn
 
 ## Updates
 
+The project owner has given standing approval to publish completed Juthoor updates to [the live site](https://ersinbo.github.io/juthoor/) after checks pass. No separate confirmation is needed for routine releases. Verify the deployment and report any failures. Destructive operations and paid services still require explicit approval.
+
 The target repository is `ersinbo/juthoor`. Choose GitHub Actions under Settings → Pages once. The workflow validates each push to main and deploys only dist. No server, runtime AI calls or paid services are required.
 
 * Run `node check.cjs` to validate the reading data. Run `./publish.sh --check` to refresh the offline cache version and validate without committing or pushing.
@@ -105,3 +107,13 @@ The supplied English dataset has missing passages in reports 6, 8, 9, 10, 16, 19
 The site uses a 1200 × 630 social card rendered from the existing artwork. Run `python3 share_preview.py` after changing the branding. With Python Playwright, Chrome and full Git history available, `python3 upgrade_test.py` checks the original public build upgrading in place. `python3 playback_test.py URL` decodes all cached MP3s and checks seeking, interruption, recovery and paused playback. Device voices vary. The reader resumes device speech at the start of the paused line.
 
 For a dialogue-only audio refresh run `python3 narrate.py /path/to/Arabic_lute --dialogues` and then `python3 narrate.py --index`. Stage only the filenames in dist/narration.js. Do not publish incomplete renders or add private voice inputs.
+
+## Site navigation
+
+Use the main navigation for Library, Vocabulary, Roots and Review. Browse opens the collection list on desktop and mobile. Settings remains in the header. Breadcrumbs show the current location and link back to its collection, including individual lesson topics. The reader’s focus mode hides site navigation until you exit focus mode.
+
+Collection paths and reading return links share the destination definitions in `dist/navigation.js`. Run `python3 navigation_test.py URL` against a local server with Playwright and Chrome installed to check desktop and mobile navigation.
+
+## Textbook layout
+
+The lesson index appears beside the reading area on wide screens and as a disclosure on narrow screens. It tracks completed readings and the current lesson. Focus mode hides the index. The paper and ink styles live in `dist/textbook.css` and support both themes. Run `python3 textbook_test.py URL` against a local server for layout checks.

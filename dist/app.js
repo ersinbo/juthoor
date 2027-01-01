@@ -740,7 +740,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vc4ebc2b56a3b99'
+const CACHE = 'juthoor-v57e5084692bfc3'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')
@@ -1051,6 +1051,7 @@ function moveWord(key){
 
 installHelp()
 window.onhashchange = async () => {
+  mobileIndexOpen=false
   await route()
   main.focus({preventScroll:true})
 };

@@ -52,6 +52,7 @@ function closeBrowse(restore=false){
   if(restore)button.focus()
 }
 function updateNavigation(t,id){
+  renderLessonIndex(t,id)
   closeBrowse()
   const x=t==='read'&&id&&samples?library().find(v=>v.id===id):null
   const collection=x?readingCollection(x):siteDestinations.collections.find(d=>d.path===t)
@@ -89,4 +90,33 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('focusout',e=>{
   if(e.target.closest('.browseWrap')&&!e.relatedTarget?.closest('.browseWrap'))closeBrowse()
+})
+
+const wideIndex=matchMedia('(min-width:1100px)')
+let mobileIndexOpen=false
+function renderLessonIndex(t,id){
+  const host=$('#lessonIndex')
+  if(!host)return
+  const x=t==='read'&&samples?library().find(v=>v.id===id):null
+  const current=t==='lessons'?Number(id):x?.lesson
+  const overview=t==='lessons'&&!id
+  const done=lessonBooks.filter(b=>db.pos[b.id]?.done).length
+  host.innerHTML='<details class="indexDisclosure" '+(wideIndex.matches||mobileIndexOpen?'open':'')+'>'+
+    '<summary>Lesson index <span>'+done+' / '+lessonBooks.length+' readings</span></summary>'+
+    '<nav aria-label="First lessons index"><div class="indexHeading">Study index</div>'+
+    '<a class="indexOverview" href="#lessons" '+(overview?'aria-current="page"':'')+'>First lessons</a>'+
+    '<p class="indexProgress">'+done+' of '+lessonBooks.length+' readings completed</p><ol>'+
+    lessonTopics.map((topic,i)=>{
+      const books=lessonBooks.filter(b=>b.lesson===i+1)
+      const completed=books.filter(b=>db.pos[b.id]?.done).length
+      return '<li><a href="#lessons/'+(i+1)+'" '+(current===i+1?'aria-current="location"':'')+'>'+
+        '<span class="indexNumber">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(topic.title)+
+        '<small>'+completed+' / '+books.length+' readings</small></span></a></li>'
+    }).join('')+'</ol></nav></details>'
+  const details=host.querySelector('details')
+  details.ontoggle=()=>{if(!wideIndex.matches)mobileIndexOpen=details.open}
+}
+wideIndex.addEventListener('change',()=>{
+  const details=$('#lessonIndex details')
+  if(details)details.open=wideIndex.matches||mobileIndexOpen
 })
