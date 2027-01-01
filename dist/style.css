@@ -340,3 +340,16 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
 #previewRatings{max-width:762px;margin:20px auto 0}
 #previewRatings .mixBar,#previewRatings i{outline:1px solid var(--line);outline-offset:-1px}
 #previewRatings .mixBar>span+span{border-inline-start:1px solid var(--card)}
+
+#previewColors{max-width:762px;margin:0 auto;border-top:1px solid var(--line);padding-top:16px}
+#previewColors h2{font-size:21px}
+#previewColors .actions button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#previewColors .muted{font-size:14px;margin:12px 0 6px}
+.colorPickers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.colorPickers .badge{padding:7px;text-align:center;cursor:pointer}
+.colorPickers input[type=color]{width:100%;max-width:none;cursor:pointer;margin:4px 0 0}
+@media(max-width:650px){
+ .colorPickers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #previewColors .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #previewColors .actions button{height:100%;padding:8px 4px;font-size:13px}
+}

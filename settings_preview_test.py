@@ -25,6 +25,17 @@ with sync_playwright() as pw:
  p.locator('.prefs select').first.select_option('1.6')
  check()
  if not sys.argv[1].startswith('https'):p.locator('.panel').first.screenshot(path='../qa/preview-desktop.png')
+ assert p.locator('#readingPreview + #previewColors .colorPickers input').count()==6
+ for preset in ['Sage gradient','Colorful','Original soft colors','Muted earth']:
+  button=p.get_by_role('button',name=preset,exact=True)
+  button.click()
+  assert button.get_attribute('aria-pressed')=='true'
+  check()
+ p.locator('#previewColors input').nth(3).fill('#aa55cc')
+ assert p.locator('#previewColors .actions [aria-pressed=true]').count()==0
+ assert p.evaluate("getComputedStyle(document.querySelector('#readingPreview .level3')).backgroundColor==='rgb(170, 85, 204)'")
+ check()
+ p.get_by_role('button',name='Muted earth',exact=True).click()
  p.locator('#readingPreview .sentencePlay').first.click()
  p.wait_for_function('player?.currentTime>0')
  p.get_by_text('Hide diacritics',exact=True).click()

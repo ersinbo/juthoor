@@ -65,11 +65,19 @@ function redraw() {
 }
 
 function colorsPanel() {
-  return '<section class="panel"><h2>Word colors'+infoButton('Word colors')+'</h2>' + actions(...Object.keys(learningPalettes).map((k, i) => btn(
+  return '<section id="previewColors"><h2>Word colors'+infoButton('Word colors')+'</h2>' + actions(...Object.keys(learningPalettes).map((k, i) => btn(
       learningPalettes[k].name, 'useColors(' + i + ')'))) + '<p class="muted">Customize the current ' + (db.dark ? 'dark' :
-      'light') + ' theme.</p><div class="actions">' + palette().map((v, i) => '<label class="badge level' + i + '">' +
-      visibleLevel(i) + '<input type="color" value="' + v + '" onchange="setColor(' + i + ',this.value)"></label>').join(
+      'light') + ' theme.</p><div class="colorPickers">' + palette().map((v, i) => '<label class="badge level' + i + '">' +
+      visibleLevel(i) + '<input type="color" value="' + v + '" oninput="setColor(' + i + ',this.value)"></label>').join(
     '') + '</div></section>'
+}
+
+function syncPaletteButtons(){
+  const selected=palette(),theme=db.dark?'dark':'light'
+  document.querySelectorAll('#previewColors .actions button').forEach((button,i)=>{
+    const colors=Object.values(learningPalettes)[i][theme]
+    button.setAttribute('aria-pressed',String(colors.every((v,j)=>v===selected[j])))
+  })
 }
 
 function useColors(i) {
@@ -79,8 +87,9 @@ function useColors(i) {
     dark: [...p.dark]
   };
   save();
-  appearance();
-  settings()
+  appearance()
+  document.querySelectorAll('#previewColors input').forEach((input,j)=>input.value=palette()[j])
+  syncPaletteButtons()
 }
 
 function setColor(i, v) {
@@ -93,6 +102,7 @@ function setColor(i, v) {
   };
   save();
   appearance()
+  syncPaletteButtons()
 }
 
 function weekly() {

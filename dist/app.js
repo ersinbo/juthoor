@@ -638,8 +638,9 @@ function settings() {
     '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. Reviewed web texts with new IDs are added to your library.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
     credit('q') + credit('h') +
     '<p>CAMeL Tools · <a href="dictionary-LICENSE.txt">Aramorph license</a> · <a href="ROOT-NOTICE.txt">Quranic Arabic Corpus</a> · <a href="fonts/LICENSE.txt">Noto Naskh Arabic</a></p></div>'
-  $('.panel').insertAdjacentHTML('beforeend', readerPrefs());
-  $('.panel').insertAdjacentHTML('afterend', colorsPanel());
+  $('#previewRatings').insertAdjacentHTML('beforebegin', readerPrefs());
+  $('#readingPreview').insertAdjacentHTML('afterend', colorsPanel());
+  syncPaletteButtons()
   audioSettings();$('main input[type=file]').onchange = restore;
   setupReadingPreview()
   offlineStatus()
@@ -735,7 +736,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v22976f4ee88cf3'
+const CACHE = 'juthoor-v964eeb4c710cd8'
 async function route() {
   previewObserver?.disconnect()
   stopRecording()
