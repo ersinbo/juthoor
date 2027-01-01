@@ -45,9 +45,8 @@ function dialoguePage(parts){
       '</div></div>').join('')+'</section>'
 }
 function playLine(order){
-  const select=$('#partChoice')
-  if(select)select.value=String(listeningParts().findIndex(p=>p.order===order))
-  speakReading()
+  const p=listeningParts().find(part=>part.order===order)
+  if(p)speakReading({p})
 }
 function nextLesson(x){
   const group=x.lesson?lessonBooks:(x.task?dialogues:samples).filter(t=>t.level===x.level)

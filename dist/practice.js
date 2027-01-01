@@ -1,19 +1,3 @@
-// Only public, built-in IDs may be copied. Personal text never goes in the URL.
-async function copyReadingLink(){
-  const id=active.x.id
-  if(!/^[sqhfm]\d+$/.test(id))return
-  const url=new URL(location.href)
-  url.search=''
-  url.hash='read/'+id
-  try{
-    await navigator.clipboard.writeText(url.href)
-    msg('Reading link copied')
-  }catch{
-    dialog('<label>Copy this reading link<input readonly value="'+esc(url.href)+'"></label>')
-    $('dialog input').select()
-  }
-}
-
 let practiceBank={}
 function practiceBlock(x){
   const lesson=practiceBank[x.id]

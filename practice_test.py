@@ -6,7 +6,7 @@ url=sys.argv[1]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome')
     for width in (360,1280):
-        ctx=browser.new_context(viewport={'width':width,'height':845},permissions=['clipboard-write','clipboard-read'])
+        ctx=browser.new_context(viewport={'width':width,'height':845})
         p=ctx.new_page()
         p.set_default_timeout(10000)
         errors=[]
@@ -14,15 +14,16 @@ with sync_playwright() as pw:
         p.goto(url+'#read/s2')
         p.wait_for_selector('#listenPage')
         p.wait_for_function('navigator.serviceWorker.controller != null',timeout=60000)
-        p.click('.copyLink')
-        assert p.evaluate('navigator.clipboard.readText()')==url+'#read/s2'
+        assert not p.locator('.copyLink,#partChoice').count()
+        assert p.locator('#listenStatus').inner_text()==''
+        assert p.locator('.listenBar select').count()==1
         ctx.set_offline(True)
         p.reload()
         p.select_option('#pageRate','0.85')
         p.click('#listenPage')
         p.wait_for_function('player?.currentTime>0 && player.playbackRate===0.85 && player.src.startsWith("data:audio/")')
         p.wait_for_selector('[data-sentence="1"].playingLine')
-        p.select_option('#partChoice','4')
+        p.click('[data-sentence="4"] .sentencePlay')
         p.wait_for_selector('[data-sentence="4"].playingLine')
         p.wait_for_function('player?.currentTime>0')
         p.click('#stopPage')
@@ -46,5 +47,5 @@ with sync_playwright() as pw:
         p.goto(url+'#conversations')
         expect(p.locator('main')).to_contain_text('12 of 12 conversations practised')
         assert not errors,errors
-        print(width,'offline speech, sharing and 76 exercises passed',flush=True)
+        print(width,'offline speech, toolbar and 76 exercises passed',flush=True)
         ctx.close()

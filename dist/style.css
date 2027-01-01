@@ -151,7 +151,6 @@ dialog:has(#textReview){width:min(94%,760px)}
 .listenBar,.answerList{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .listenBar{margin:16px 0 5px}
 .listenBar button,.listenBar select{padding:10px 12px;color:var(--ink);background:var(--soft);border:1px solid var(--line);min-height:42px}
-.listenBar .copyLink{background:transparent;margin-left:auto}
 .listenBar .primary{color:white;background:var(--accent)}
 .listenBar [hidden]{display:none}
 .listenBar button span{font-size:.8rem;margin-right:3px}
@@ -186,7 +185,6 @@ dialog:has(#textReview){width:min(94%,760px)}
   .collections .ar{padding:12px 3px;font-size:24px;white-space:normal}
   .readerHint span{display:none}
   .listenBar button,.listenBar select{padding:8px}
-  .listenBar .copyLink{margin:0}
   .practice fieldset{padding:12px}
   .answerList button:not([lang=ar]){width:100%}
 }
@@ -200,7 +198,6 @@ dialog:has(#textReview){width:min(94%,760px)}
 .punctuated{white-space:nowrap}
 .punctuated .word{white-space:normal}
 @media(max-width:600px){
-  .listenBar .copyLink{font-size:14px}
   .listenBar select{max-width:31%}
   .reading .row h2{max-width:100%;overflow-wrap:anywhere}
   .reading .ar{overflow-wrap:anywhere}
@@ -227,16 +224,12 @@ dialog:has(#textReview){width:min(94%,760px)}
   .roleOptions select{margin:6px 0 0}
 }
 
-.listenBar .copyLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px}
-.listenBar .copyLink span{font-size:14px;margin:0}
 .roleOptions{margin-top:4px}
 .roleOptions select{padding:10px}
 .roleOptions small:empty{display:none}
 .reading .conversation{padding-top:8px}
 @media(max-width:600px){
   .listenBar{gap:5px;margin:12px 0 4px}
-  .listenBar .copyLink{margin-left:auto}
-  .listenBar .copyLink span{display:none}
   .listenBar select{padding-inline:6px;max-width:29%}
   .listenBar #pageRate{max-width:24%}
   .readerHint{font-size:14px}
@@ -293,7 +286,6 @@ label.longFilter{display:flex;align-items:center;gap:10px;cursor:pointer;margin:
 .reading{margin-inline:auto}
 .reading .listenBar{margin:16px 0 8px;gap:7px}
 .listenBar #listenStatus{margin:0 6px;font-size:13px;color:var(--mute)}
-.listenBar .copyLink{order:2}
 .readerSettings{display:flex;align-items:center;gap:14px 26px;border-bottom:1px solid var(--line);padding:4px 0 14px;margin-bottom:16px}
 #readingProfile{flex:1;min-width:0}
 .readerSettings .wordProfile,.readerSettings .readingTools{margin:0;padding:0;border:0}
@@ -361,3 +353,4 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
 .dark #themeToggle .sun{display:inline}
 @media(max-width:350px){header>div{gap:4px;padding-inline:10px}.brand{gap:5px;font-size:23px}.brand b{font-size:22px;padding-left:5px}}
 @media(min-width:851px) and (max-width:930px){nav{gap:4px}nav a{padding-inline:10px}}
+.listenBar #listenStatus:empty{display:none}

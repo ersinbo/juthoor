@@ -7,18 +7,12 @@ function listeningParts(){
   return db.continuous?active.pages.flat():active.pages[page]
 }
 function listenBar(){
-  const x=active.x,parts=listeningParts(),isQuran=x.id.startsWith('q')
-  const label=isQuran?'Verse':x.task?'Line':x.parts?'Sentence':'Passage'
-  const source=isQuran?'Alafasy · online':x.task&&parts.every(p=>narration[p.a])?'SILMA · offline':parts.every(p=>spokenSlices(p).every(t=>packedRef(t.trim())||narration[t.trim()]))?'Offline audio':'Device voice'
   return '<div class="listenBar">'+
     '<button class="primary" id="listenPage" onclick="toggleListening()"><span aria-hidden="true">▶</span> Listen</button>'+
     '<button id="stopPage" onclick="stopRecording()" hidden>Stop</button>'+
     '<select aria-label="Playback speed" id="pageRate" onchange="setReadingSpeed(this.value)">'+
     [0.7,0.85,1,1.15].map(n=>'<option value="'+n+'" '+(n===speed()?'selected':'')+'>'+n+'×</option>').join('')+'</select>'+
-    (parts.length>1?'<select id="partChoice" aria-label="Listen to a single '+label.toLowerCase()+'" onchange="speakReading()"><option value="">All</option>'+
-      parts.map((p,i)=>'<option value="'+i+'">'+label+' '+(p.n||p.order+1)+'</option>').join('')+'</select>':'')+
-    (x.id.startsWith('u')?'':'<button aria-label="Copy link" title="Copy link" onclick="copyReadingLink()" class="copyLink"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>')+
-    '<small id="listenStatus" aria-live="polite" data-source="'+esc(source)+'">'+source+'</small></div>'
+    '<small id="listenStatus" aria-live="polite"></small></div>'
 }
 function setReadingSpeed(n){
   db.speechRate=Number(n)
@@ -36,7 +30,7 @@ function endListening(){
   main.querySelectorAll('.playingLine').forEach(el=>el.classList.remove('playingLine'))
   const status=$('#listenStatus')
   if(status){
-    status.textContent=status.dataset.source
+    status.textContent=''
     $('#stopPage').hidden=true
     $('#listenPage').innerHTML='<span aria-hidden="true">▶</span> Listen'
   }
@@ -66,14 +60,13 @@ function toggleListening(){
 }
 function speakReading(single=null){
   stopRecording()
-  const x=active.x,parts=listeningParts(),choice=$('#partChoice')?.value
+  const x=active.x
   const quran=x.id.startsWith('q')
-  if(single&&$('#partChoice'))$('#partChoice').value=''
-  const selected=single?[single.p]:choice?[parts[Number(choice)]]:parts
+  const selected=single?[single.p]:listeningParts()
   const queue=selected.flatMap(p=>{
-    if(!single&&x.task&&narration[p.a])return [{p,src:narration[p.a],text:p.a}]
+    if(single?.i==null&&x.task&&narration[p.a])return [{p,src:narration[p.a],text:p.a}]
     return spokenSlices(p).flatMap((piece,i)=>{
-      if(single&&i!==single.i)return []
+      if(single?.i!=null&&i!==single.i)return []
       const text=piece.trim()
       return [{p,key:p.order+'-'+i,text,src:x.task||!packedRef(text)?narration[text]:null}]
     })
@@ -87,7 +80,7 @@ function speakReading(single=null){
       queue.unshift({src:base+'001001.mp3',p:queue[0].p})
   }
   session={queue,single,index:0,quran,audio:new Audio(),device:false}
-  if(single){
+  if(single?.i!=null){
     const button=main.querySelector('[data-audio="'+single.p.order+'-'+single.i+'"] .sentencePlay')
     if(button){
       session.button=button
