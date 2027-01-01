@@ -602,15 +602,23 @@ function setupReadingPreview(){
   }
   function fit(){
     if(!box.isConnected)return
+    const counts=levels.map(()=>0)
     for(const lines of examples){
+      counts.fill(0)
       box.innerHTML=lines.map((line,n)=>'<div class="ar" lang="ar" dir="rtl">'+line.map((part,j)=>{
-        const example=tokensOf(part.a).map((w,k)=>ratings.get(cardId(w,part.info[k])))
+        const example=tokensOf(part.a).map((w,k)=>{
+          const id=cardId(w,part.info[k])
+          const rating=db.cards[id]?.rating??ratings.get(id)
+          counts[rating]++
+          return rating
+        })
         return '<span data-sentence="'+n+'-'+j+'">'+renderArabic(part,part.a,0,example)+
           replayIcon('Play sample '+(n+1)+' · '+(j+1),'playPreview(this)')+'</span>'
       }).join(' ')+'</div>').join('')
       box.querySelectorAll('.sentencePlay').forEach((button,k)=>button.previewText=lines.flat()[k].a)
       if([...box.children].every(row=>row.scrollWidth<=row.clientWidth))break
     }
+    $('#previewRatings').innerHTML=cardMix('Sample ratings',counts,levels,levels.map((_,i)=>'var(--bg'+i+')'))
   }
   fit()
   previewObserver?.disconnect()
@@ -625,7 +633,7 @@ function playPreview(button){
 function settings() {
   main.innerHTML = title('Settings') + '<div class="panel"><h2>Reading</h2>' + actions(btn('Toggle dark mode',
       'db.dark=!db.dark;save();route()'), btn('A−', 'resizeText(-2)'), btn('A+', 'resizeText(2)')) +
-    '<div id="readingPreview" class="reading lessonReading" aria-label="Reading preview" role="group"></div></div><div class="panel"><h2>Backup and transfer'+infoButton('Backup and transfer')+'</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
+    '<div id="previewRatings" class="bookStats"></div><div id="readingPreview" class="reading lessonReading" aria-label="Reading preview" role="group"></div></div><div class="panel"><h2>Backup and transfer'+infoButton('Backup and transfer')+'</h2><p>Progress stays in this browser. Download a backup before clearing site data or switching devices. Import replaces this browser’s progress after confirmation.</p>' +
     btn('Download backup', 'backup()', 'primary') +
     '<p class="top">Import a web backup or a desktop Juthoor JSON export. Import transfers saved cards and review history. Existing local texts stay on this device. Reviewed web texts with new IDs are added to your library.</p><input aria-label="Import backup" type="file" accept=".json"><p id="offline"></p></div><div class="panel"><h2>Sources</h2>' +
     credit('q') + credit('h') +
@@ -727,7 +735,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vbb3fee928553ba'
+const CACHE = 'juthoor-v22976f4ee88cf3'
 async function route() {
   previewObserver?.disconnect()
   stopRecording()

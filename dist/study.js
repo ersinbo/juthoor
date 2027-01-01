@@ -133,7 +133,7 @@ function renderArabic(part,text=part.a,i=0,preview=false) {
       idx = words.length
     const display=db.plain?w.replace(/\p{M}/gu,''):w
     if(preview){
-      const rating=db.cards[cardId(w,a)]?.rating??preview[wordIndex]
+      const rating=preview[wordIndex]
       return '<button class="word '+(rating==null?'':'saved level'+rating)+'" disabled>'+display+'</button>'
     }
     words.push(w);

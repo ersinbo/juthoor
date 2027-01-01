@@ -11,6 +11,14 @@ with sync_playwright() as pw:
  p.evaluate('document.fonts.ready')
  def check():
   p.wait_for_function('''()=>{const box=document.querySelector('#readingPreview');return box.children.length===2&&[...box.children].every(row=>row.scrollWidth<=row.clientWidth+1&&row.getBoundingClientRect().height<1.5*parseFloat(getComputedStyle(row).lineHeight))&&document.documentElement.scrollWidth<=innerWidth}''',timeout=3000)
+  assert p.evaluate('''()=>{
+    const bars=[...document.querySelectorAll('#previewRatings .mixBar>span')]
+    const sample=document.querySelectorAll('#readingPreview .word')
+    return bars.length>0&&bars.reduce((sum,b)=>sum+Number(b.style.flexGrow),0)===sample.length&&
+      bars.every(b=>{const i=levels.findIndex(label=>b.title.startsWith(label+' '))
+        return i>=0&&Number(b.style.flexGrow)===document.querySelectorAll('#readingPreview .level'+i).length&&
+          getComputedStyle(b).backgroundColor===getComputedStyle(document.querySelector('.badge.level'+i)).backgroundColor})
+  }''')
  check()
  p.get_by_text('Toggle dark mode',exact=True).click()
  p.select_option('#wordHighlights','full')

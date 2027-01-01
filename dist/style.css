@@ -337,3 +337,6 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
 #readingPreview .ar{white-space:nowrap;overflow-wrap:normal}
 #readingPreview [data-sentence]{max-width:none}
 #readingPreview .word:disabled{opacity:1;pointer-events:none;-webkit-text-fill-color:currentColor}
+#previewRatings{max-width:762px;margin:20px auto 0}
+#previewRatings .mixBar,#previewRatings i{outline:1px solid var(--line);outline-offset:-1px}
+#previewRatings .mixBar>span+span{border-inline-start:1px solid var(--card)}
