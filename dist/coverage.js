@@ -39,12 +39,17 @@ function distribution(values,names,colors,legend=false){
  return '<span class="mixBar" role="img" aria-label="'+items.map(label).join(', ')+'">'+items.map(i=>'<span title="'+label(i)+'" style="background:'+colors[i]+';flex:'+values[i]+'"></span>').join('')+'</span>'+
  (legend?'<span class="mixKey">'+values.map((n,i)=>'<span><i style="background:'+colors[i]+'"></i>'+label(i)+'</span>').join('')+'</span>':'')
 }
+function cardMix(title,values,names,colors){
+ const total=values.reduce((sum,n)=>sum+n,0)
+ const labels=values.map((n,i)=>n?'<span><i style="background:'+colors[i]+'"></i>'+names[i]+' '+coveragePercent(n,total)+'</span>':'').filter(Boolean)
+ return distribution(values,names,colors)+'<small class="bandCaption">'+title+' · '+labels.join(' · ')+'</small>'
+}
 function bookStats(x){
  const f=profileFor(x)
  if(!f.total)return ''
- return '<span class="bookStats"><small>'+coveragePercent(f.known,f.total)+' known · '+f.known+' of '+f.total+' words</small>'+
- distribution(f.bands,bandNames,bandColors)+
- '<small class="bandCaption">Vocabulary estimate · '+f.bands.map((n,i)=>n?'<span><i style="background:'+bandColors[i]+'"></i>'+bandNames[i]+' '+coveragePercent(n,f.total)+'</span>':'').filter(Boolean).join(' · ')+'</small></span>'
+ return '<span class="bookStats">'+
+ cardMix('Your ratings',f.ratings,[...levels,'Unrated'],ratingColors)+
+ cardMix('Vocabulary estimate',f.bands,bandNames,bandColors)+'</span>'
 }
 function readerProfile(){
  const f=profileFor(active.x,active.pages.flat())

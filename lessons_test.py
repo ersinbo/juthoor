@@ -48,7 +48,12 @@ with sync_playwright() as pw:
   p.goto(url+'#'+shelf)
   p.wait_for_function('n=>document.querySelectorAll(".bookStats").length===n',arg=count)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),shelf
-  if shelf=='lessons':assert '18 of 42' in p.inner_text('.bookStats')
+  assert p.locator('.bookStats .mixBar').count()==2*count
+  if shelf=='lessons':
+   card=p.locator('.bookStats').first
+   assert '% known' not in card.inner_text()
+   assert 'Good 42.9%' in card.inner_text() and 'Unrated 57.1%' in card.inner_text()
+   assert 'A1 100%' in card.inner_text()
  for id in ['q1','h2','f5','m8','s13','s26']:
   p.goto(url+'#read/'+id)
   p.wait_for_function('id=>active?.x.id===id',arg=id)
