@@ -49,7 +49,7 @@ function bookStats(x){
 function readerProfile(){
  const f=profileFor(active.x,active.pages.flat())
  if(!f.total)return ''
- return '<details class="wordProfile"><summary><strong>'+coveragePercent(f.known,f.total)+' known</strong> · '+f.known+' of '+f.total+' words · Full text'+distribution(f.ratings,[...levels,'Unrated'],ratingColors)+'</summary>'+
+ return '<details class="wordProfile"><summary><strong>'+coveragePercent(f.known,f.total)+' known</strong> <span class="ratingTotal">'+f.known+' of '+f.total+' words</span>'+distribution(f.ratings,[...levels,'Unrated'],ratingColors)+'</summary>'+
  '<h3>Your ratings</h3>'+distribution(f.ratings,[...levels,'Unrated'],ratingColors,true)+
  '<p>Good, Easy and Very easy count as known. Seen and Hard are still in progress. Each occurrence counts, including repeats. You know <strong>'+f.mastered+' of '+f.unique+'</strong> distinct vocabulary entries.</p></details>'
 }

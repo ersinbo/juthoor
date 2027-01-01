@@ -18,7 +18,7 @@ function listenBar(){
     (parts.length>1?'<select id="partChoice" aria-label="Listen to a single '+label.toLowerCase()+'" onchange="speakReading()"><option value="">All</option>'+
       parts.map((p,i)=>'<option value="'+i+'">'+label+' '+(p.n||p.order+1)+'</option>').join('')+'</select>':'')+
     (x.id.startsWith('u')?'':'<button aria-label="Copy link" title="Copy link" onclick="copyReadingLink()" class="copyLink"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link</span></button>')+
-    '</div><small id="listenStatus" aria-live="polite" data-source="'+esc(source)+'">'+source+'</small>'
+    '<small id="listenStatus" aria-live="polite" data-source="'+esc(source)+'">'+source+'</small></div>'
 }
 function setReadingSpeed(n){
   db.speechRate=Number(n)

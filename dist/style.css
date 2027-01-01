@@ -288,3 +288,47 @@ label.longFilter{display:flex;align-items:center;gap:10px;cursor:pointer;margin:
 @media(pointer:coarse){.reading .sentencePlay{width:30px;height:32px}}
 .sentencePlay[data-stop] svg{display:none}
 .sentencePlay[data-stop]::after{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+
+/* Keep playback, progress and reader preferences together above the text. */
+.reading{margin-inline:auto}
+.reading .listenBar{margin:16px 0 8px;gap:7px}
+.listenBar #listenStatus{margin:0 6px;font-size:13px;color:var(--mute)}
+.listenBar .copyLink{order:2}
+.readerSettings{display:flex;align-items:center;gap:14px 26px;border-bottom:1px solid var(--line);padding:4px 0 14px;margin-bottom:16px}
+#readingProfile{flex:1;min-width:0}
+.readerSettings .wordProfile,.readerSettings .readingTools{margin:0;padding:0;border:0}
+.readerSettings .readingTools>summary{font-size:14px;cursor:pointer}
+.readerSettings .wordProfile summary{padding:4px 0}
+.ratingTotal{margin-left:8px;color:var(--mute);font-size:13px}
+.readerSettings .mixBar{height:6px}
+.readerSettings:has(details[open]){display:block}
+.readerSettings:has(details[open]) .readingTools{margin-top:14px}
+.readerSettings .readingTools[open] .readerHint{margin-top:14px}
+.reading .sceneIntro{margin:0 0 24px;line-height:1.6;max-width:70ch}
+.reading .sceneTitle{display:flex;align-items:baseline;gap:10px;font:600 17px/1.5 system-ui;color:var(--ink);margin:22px 0 0}
+.sceneTitle span{font-size:13px;letter-spacing:.04em;color:var(--mute);font-variant-numeric:tabular-nums}
+.reading.lessonReading section[data-page]{padding:6px 0 20px}
+.reading.lessonReading section p.ar{margin:6px 0 12px}
+.lessonReading [data-sentence]{display:inline-block;max-width:100%;vertical-align:baseline}
+.reading section:not(.conversation)>.naturalLine{padding-inline-start:14px;border-inline-start:2px solid var(--line);margin:10px 0}
+.reading .naturalLine small,.reading .literalLine summary{color:var(--mute);font-weight:600;font-size:13px}
+.reading .naturalLine p{line-height:1.65;margin:3px 0 0}
+.reading .word.saved{border-bottom:0}
+.level0{--rating:var(--bg0)}.level1{--rating:var(--bg1)}.level2{--rating:var(--bg2)}
+.level3{--rating:var(--bg3)}.level4{--rating:var(--bg4)}.level5{--rating:var(--bg5)}
+body[data-highlights=subtle] .reading .word.saved,body[data-highlights=none] .reading .word.saved{background:transparent;color:var(--ink)}
+body[data-highlights=subtle] .reading .word.saved:not([aria-pressed=true]){
+ background:linear-gradient(to top,color-mix(in srgb,var(--rating,#cf984a) 81%,var(--ink)) 0 2px,transparent 2px) center bottom .16em/100% 100% no-repeat;
+ border-radius:0
+}
+body[data-highlights] .reading .word:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--soft);color:var(--ink);border-radius:4px}
+body.dark .reading .sentencePlay{color:#c3dfd3}
+@media(max-width:680px){
+ .readerSettings{display:block;padding-bottom:10px;margin-bottom:12px}
+ .readerSettings .readingTools{margin-top:10px}
+ .listenBar #listenStatus{order:3;flex-basis:100%;margin:0}
+ .reading .listenBar{margin-bottom:0}
+ .reading .sceneIntro{font-size:15px;margin-bottom:16px}
+ .reading .sceneTitle{margin-top:16px}
+ .reading section:not(.conversation)>.naturalLine{padding-inline-start:10px}
+}

@@ -31,6 +31,7 @@ function palette() {
 }
 
 function appearance() {
+  document.body.dataset.highlights=['full','none'].includes(db.highlights)?db.highlights:'subtle'
   const root = document.body.style
   root.setProperty('--leading', [1.6, 2, 2.5].includes(db.leading) ? db.leading : 2)
   palette().forEach((v, i) => {
@@ -46,7 +47,8 @@ function readerPrefs() {
     [1.6, 2, 2.5].map((n, i) => '<option value="' + n + '" ' + ((db.leading || 2) === n ? 'selected' : '') + '>' + [
       'Compact', 'Regular', 'Wide'
     ][i] + '</option>').join('') + '</select></label>' + btn(db.plain ? 'Show diacritics' : 'Hide diacritics',
-      'toggleMarks()') + '</div>'
+      'toggleMarks()') + '<label>Word highlights <select id="wordHighlights" onchange="db.highlights=this.value;save();appearance()">'+
+      ['subtle','full','none'].map(v=>'<option value="'+v+'" '+(v===(db.highlights||'subtle')?'selected':'')+'>'+({subtle:'Subtle',full:'Full color',none:'Off'})[v]+'</option>').join('')+'</select></label></div>'
 }
 
 function toggleMarks() {
@@ -126,7 +128,7 @@ function readerTools() {
       i + '" ' + (i === page ? 'selected' : '') + '>' + (i + 1) + (ps[0].n ? ' · verse ' + ps[0].n : '') + '</option>').join(
       '') + '</select></label> <label>Words per page <select onchange="repaginate(Number(this.value))">' + [60, 120, 240,
       480].map(n => '<option ' + ((db.limit || 120) === n ? 'selected' : '') + '>' + n + '</option>').join('') +
-    '</select></label></details>'
+    '</select></label><small class="readerHint">Select a word for its meaning or tap a speaker to listen.<span> Use the arrow keys to move, Enter for details and 0–5 to rate.</span></small></details>'
 }
 
 function focusReader() {

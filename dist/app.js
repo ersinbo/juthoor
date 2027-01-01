@@ -302,10 +302,11 @@ function draw(delta = 0) {
   contexts = []
   main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(x.lesson?go('First lessons','lessons'):k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
-      'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
+      'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading'+(x.lesson?' lessonReading':'')+'">' + row(
       '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    listenBar() + '<div id="readingProfile">'+readerProfile()+'</div>' + readerTools() + (x.lesson?'<p>'+esc(x.setting)+'</p>':'') + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning or use the speaker to hear a '+(k==='q'?'verse':'sentence')+'.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.lesson?lessonPage:x.task?dialoguePage:gradedPage).join('') : (db
+    listenBar() + '<div class="readerSettings"><div id="readingProfile">'+readerProfile()+'</div>'+readerTools()+'</div>'+
+    (x.lesson?'<p class="sceneIntro">'+esc(x.setting)+'</p>':'') + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.lesson?lessonPage:x.task?dialoguePage:gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + sentenceArabic(v) + '</p>' + translationView(v,k,k==='h'&&db.continuous&&v.order>0) +
@@ -689,7 +690,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v249dd800d52152'
+const CACHE = 'juthoor-v7385b6c7f831c0'
 async function route() {
   stopRecording()
   clearPreview()

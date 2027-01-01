@@ -13,5 +13,5 @@ function lessonPage(parts){
   if(!scenes.length||p.scene)scenes.push([])
   scenes.at(-1).push(p)
  }
- return scenes.map(scene=>(scene[0].scene?'<h3 class="sceneTitle">'+esc(scene[0].scene)+'</h3>':'')+gradedPage(scene)).join('')
+ return scenes.map(scene=>(scene[0].scene?'<h3 class="sceneTitle"><span>'+String(active.x.parts.slice(0,scene[0].order+1).filter(p=>p.scene).length).padStart(2,'0')+'</span>'+esc(scene[0].scene)+'</h3>':'')+gradedPage(scene)).join('')
 }
