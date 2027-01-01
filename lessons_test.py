@@ -20,7 +20,7 @@ with sync_playwright() as pw:
   p.wait_for_function('id=>active?.x.id===id',arg=story['id'])
   assert p.locator('.word').count()==sum(len(v['info']) for v in story['parts'])
   p.click('.wordProfile summary')
-  assert p.locator('.mixKey>span').count()==14
+  assert p.locator('.mixKey>span').count()==7
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),story['id']
   for i,q in enumerate(story['practice']['questions']):
    p.locator('#questions fieldset').nth(i).get_by_role('button',name=q['choices'][0],exact=True).click()
@@ -48,12 +48,12 @@ with sync_playwright() as pw:
   p.goto(url+'#'+shelf)
   p.wait_for_function('n=>document.querySelectorAll(".bookStats").length===n',arg=count)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),shelf
-  assert p.locator('.bookStats .mixBar').count()==2*count
+  assert p.locator('.bookStats .mixBar').count()==count
   if shelf=='lessons':
    card=p.locator('.bookStats').first
    assert '% known' not in card.inner_text()
    assert 'Good 42.9%' in card.inner_text() and 'Unrated 57.1%' in card.inner_text()
-   assert 'A1 100%' in card.inner_text()
+   assert 'Vocabulary estimate' not in card.inner_text()
  for id in ['q1','h2','f5','m8','s13','s26']:
   p.goto(url+'#read/'+id)
   p.wait_for_function('id=>active?.x.id===id',arg=id)
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
      const id=cardId(w,p.info[i]);db.cards[id]={id,w,rating:i%7===6?null:i%7}
     }))
     const a=profileFor(active.x),b=profileFor(active.x,active.pages.flat())
-    return JSON.stringify(a)===JSON.stringify(b)&&a.total===a.ratings.reduce((a,b)=>a+b)&&a.total===a.bands.reduce((a,b)=>a+b)
+    return JSON.stringify(a)===JSON.stringify(b)&&a.total===a.ratings.reduce((a,b)=>a+b)
   }"""),id
   if id.startswith('q'):continue
   p.evaluate('()=>{speak(words[0]);speak(words[1]);speak(words[2])}')

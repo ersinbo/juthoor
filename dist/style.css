@@ -286,4 +286,3 @@ main:focus{outline:none}
 .bandCaption span{white-space:nowrap}.bandCaption i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
 label.longFilter{display:flex;align-items:center;gap:10px;cursor:pointer;margin:8px 0}
 .longFilter input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
-.bookStats .bandCaption + .mixBar{margin-top:5px;height:6px}

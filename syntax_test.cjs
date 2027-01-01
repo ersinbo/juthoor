@@ -3,9 +3,7 @@ const read=name=>require('./dist/'+name+'.json')
 const ctx=vm.createContext({active:{},currentWord:{dataset:{}},esc:String,highlight:t=>t,load:async name=>read(name),norm:w=>w.replace(/[\p{M}ـ۞۩]/gu,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')})
 for(const name of ['study','syntax','text-review','fiqh'])vm.runInContext(fs.readFileSync('dist/'+name+'.js','utf8'),ctx)
 ctx.db={cards:{}}
-const profiles={},forms=[],ids=new Map(),bands={}
-const levels=Object.fromEntries([...read('graded'),...read('conversations')].map(x=>[x.id,x.level]))
-Object.assign(levels,{s0:'A1',s1:'A2'})
+const profiles={},forms=[],ids=new Map()
 const sounds=vm.runInContext(fs.readFileSync('dist/word-index.js','utf8')+';wordOffsets',ctx)
 async function test(){
  const gaps={};let count=0,total=0,context=0,unparsed=0
@@ -24,8 +22,6 @@ async function test(){
     if(!ids.has(key))ids.set(key,forms.push(form)-1)
     const idx=ids.get(key)
     freq.set(idx,(freq.get(idx)||0)+1)
-    const band=id.startsWith('m')?'A1':levels[id]
-    if(band&&(!bands[base]||bands[base]>band))bands[base]=band
     if(id.startsWith('q'))assert(a.recording?.[0]?.length,id+' '+word)
     else assert(sounds[word.normalize('NFC').replaceAll('ـ','')],id+' '+word)
     ctx.currentWord.dataset.index=index
@@ -48,7 +44,7 @@ async function test(){
  for(const [i,x] of read('samples').entries())await check('s'+i,[{a:x[1]}])
  for(const x of [...read('graded'),...read('conversations'),...read('lessons'),...ctx.buildFiqh(read('fiqh'))])await check(x.id,x.parts)
  assert.equal(count,233)
- const out='const vocabularyIndex='+JSON.stringify({forms,profiles,bands})+';\n'
+ const out='const vocabularyIndex='+JSON.stringify({forms,profiles})+';\n'
  if(process.argv.includes('--index'))fs.writeFileSync('dist/profiles.js',out)
  else assert(fs.readFileSync('dist/profiles.js','utf8')===out,'Run node syntax_test.cjs --index')
  assert.equal(unparsed,0)
