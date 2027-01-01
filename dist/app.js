@@ -210,7 +210,10 @@ function credit(k) {
 
 async function reader(id, seq) {
   let x = library().find(v => v.id === id);
-  if (!x) return home()
+  if (!x) {
+    main.innerHTML=title('Reading not found')+'<p>This reading is unavailable.</p>'+go('Return to Library','')
+    return
+  }
   let i = +id.slice(1),
     k = id[0],
     parts = []
@@ -300,7 +303,7 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(x.lesson?go('First lessons','lessons/'+x.lesson):k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = breadcrumbs('read',x) + btn('Exit focus', 'focusReader()', 'leaveFocus') + row('', actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading'+(x.lesson?' lessonReading':'')+'">' + row(
       '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
@@ -324,7 +327,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = active.x.lesson?'lessons/'+active.x.lesson:active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
+  location.hash = readingCollection(active.x)?.path || ''
 }
 
 function resizeText(n) {
@@ -498,7 +501,7 @@ async function lookup(i, existing) {
 function review(show = false) {
   let a = due(),
     c = a[0],pair=show&&c?cardExamples(c):[];
-  main.innerHTML = title('Review') + '<div class="panel center"><p>' + a.length + ' due · ' + db.reviews.length +
+  main.innerHTML = breadcrumbs('review') + title('Review') + '<div class="panel center"><p>' + a.length + ' due · ' + db.reviews.length +
     ' reviews completed</p>' + (c ? '<p class="ar big">' + esc(c.w) + '</p>' + btn('Listen', 'hear()') + (show ?
       '<h2 class="top">' + esc(c.m || 'No meaning saved') + '</h2>' + ar(c.r) + '<p>' + esc(c.note) + '</p>' + (c.example ?
         '<p class="ar cardExample">' + pair[0] + '</p>' : '') + actions(...levels.map((x, i) => btn(x, 'rate(' + i + ')',
@@ -562,7 +565,7 @@ async function roots(id, seq) {
   }
   let r = decodeURIComponent(id),
     o = data.roots[r]?.occurrences || []
-  main.innerHTML += go('← All roots', 'roots') + '<div class="ar center big">' + esc(r) + '</div>' + '<h2>Saved words ('+(groups.get(rootKey(r))?.length||0)+')</h2>'+familyEntries(groups.get(rootKey(r))||[])+'<h2 class="top">Related forms</h2>' + (data.families[r] || [])
+  main.innerHTML += '<div class="ar center big">' + esc(r) + '</div>' + '<h2>Saved words ('+(groups.get(rootKey(r))?.length||0)+')</h2>'+familyEntries(groups.get(rootKey(r))||[])+'<h2 class="top">Related forms</h2>' + (data.families[r] || [])
     .map(f => '<div class="item">' + row(ar(f.lemma), esc(f.gloss)) + '</div>').join('') + '<h2>' + o.length +
     ' Qur’an occurrences</h2>' + o.map(v => '<a class="item row" href="#read/q' + (v.chapter - 1) + '/' + v.ayah + '">' +
       ar(v.surface) + ' ' + v.chapter + ':' + v.ayah + '</a>').join('')
@@ -737,7 +740,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v6ab6a40d7166bf'
+const CACHE = 'juthoor-vc4ebc2b56a3b99'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')
@@ -766,9 +769,7 @@ async function route() {
   document.body.classList.remove('focusReader');
   applyTheme()
   document.body.style.setProperty('--size', (db.size || 30) + 'px');
-  $('nav').innerHTML = links.map((x, i) => '<a class="' + ((i ? x.toLowerCase() === t : !['review', 'roots', 'vocabulary',
-    'settings'
-  ].includes(t)) ? 'active' : '') + '" href="#' + (i ? x.toLowerCase() : '') + '">' + x + '</a>').join('');
+  updateNavigation(t,id)
   main.innerHTML = 'Loading…';
   scrollTo(0, 0)
   try {
@@ -799,6 +800,7 @@ async function route() {
       hadith = h.hadiths.map((v,i)=>({...v,guide:guide[i]}))
     }
     if (seq !== token) return
+    updateNavigation(t,id)
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
     else if(t==='fiqh')fiqhShelf();
     else if(t==='lessons')lessonShelf(id);
@@ -808,7 +810,9 @@ async function route() {
     else if (t === 'review') review();
     else if (t === 'settings') settings();
     else if (t === 'vocabulary') vocabulary();
-    else home()
+    else if(!t||t==='add') home();
+    else main.innerHTML=title('Page not found')+'<p>This page is unavailable.</p>'+go('Return to Library','');
+    if(seq===token&&!['read','review','add'].includes(t))main.insertAdjacentHTML('afterbegin',breadcrumbs(location.hash.slice(1)))
   } catch (e) {
     console.error(e);
     main.innerHTML = 'Unable to open this section. ' + btn('Retry', 'route()')
@@ -1011,7 +1015,7 @@ function adjacentLine(el,step){
 }
 document.addEventListener('keydown',e=>{
   if(!location.hash.startsWith('#read/')||dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-     e.target.matches('input,textarea,select,[contenteditable]'))return
+     e.target.matches('input,textarea,select,[contenteditable]')||e.target.closest('header,.breadcrumbs,button:not(.word),a,dialog'))return
   if(e.key==='Enter'&&currentWord&&!wordBar.contains(e.target)&&(e.target===document.body||e.target.matches('.word'))){e.preventDefault();openWordDetails();return}
   if(e.key==='Escape'){clearPreview();return}
   if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)||!$('.reading .word'))return
@@ -1046,7 +1050,10 @@ function moveWord(key){
 }
 
 installHelp()
-window.onhashchange = route;
+window.onhashchange = async () => {
+  await route()
+  main.focus({preventScroll:true})
+};
 route()
 if ('serviceWorker' in navigator){
   let controlled=!!navigator.serviceWorker.controller

@@ -1,0 +1,92 @@
+// Shared destinations for navigation, breadcrumbs and reading return links.
+const siteDestinations = {
+  primary: [
+    {path:'',label:'Library'}, {path:'vocabulary',label:'Vocabulary'},
+    {path:'roots',label:'Roots'}, {path:'review',label:'Review'}
+  ],
+  collections: [
+    {path:'lessons',label:'First lessons'}, {path:'samples',label:'Short readings'},
+    {path:'conversations',label:'Everyday conversations'}, {path:'fiqh',label:'Towards al-Fiqh al-Akbar'},
+    {path:'quran',label:'Qur’an'}, {path:'hadith',label:'Nawawi’s Forty'}
+  ],
+  settings:{path:'settings',label:'Settings'}
+}
+function readingCollection(x){
+  if(x.lesson)return {path:'lessons/'+x.lesson,label:'Lesson '+x.lesson+' · '+lessonTopics[x.lesson-1].title}
+  if(x.task)return siteDestinations.collections.find(d=>d.path==='conversations')
+  const path=({s:'samples',f:'fiqh',q:'quran',h:'hadith'})[x.id[0]]
+  return siteDestinations.collections.find(d=>d.path===path)
+}
+function navigationTrail(path,x){
+  const home=siteDestinations.primary[0]
+  if(path==='')return []
+  if(path==='read'&&x){
+    const collection=readingCollection(x)
+    return [home,...(x.lesson?[siteDestinations.collections[0]]:[]),...(collection?[collection]:[]),{label:x.en}]
+  }
+  if(path.startsWith('lessons/')&&/^[1-6]$/.test(path.split('/')[1])){
+    const n=Number(path.split('/')[1])
+    return [home,siteDestinations.collections[0],{label:'Lesson '+n+' · '+lessonTopics[n-1].title}]
+  }
+  if(path.startsWith('roots/')){
+    let root=path.slice(6)
+    try{root=decodeURIComponent(root)}catch{}
+    return [home,siteDestinations.primary[2],{label:root}]
+  }
+  const section=[...siteDestinations.primary,...siteDestinations.collections,siteDestinations.settings]
+    .find(d=>d.path===path.split('/')[0])
+  return section?[home,{label:section.label}]:[]
+}
+function breadcrumbs(path,x){
+  const trail=navigationTrail(path,x)
+  if(trail.length<2)return ''
+  return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>'+trail.map((d,i)=>
+    '<li>'+(i===trail.length-1?'<span aria-current="page">'+esc(d.label)+'</span>':
+      '<a href="#'+d.path+'">'+esc(d.label)+'</a>')+'</li>').join('')+'</ol></nav>'
+}
+function closeBrowse(restore=false){
+  const button=$('#browseToggle'), panel=$('#browsePanel')
+  if(!button||!panel||panel.hidden)return
+  panel.hidden=true
+  button.setAttribute('aria-expanded','false')
+  if(restore)button.focus()
+}
+function updateNavigation(t,id){
+  closeBrowse()
+  const x=t==='read'&&id&&samples?library().find(v=>v.id===id):null
+  const collection=x?readingCollection(x):siteDestinations.collections.find(d=>d.path===t)
+  const primary=siteDestinations.primary.some(d=>d.path===t&&d.path!=='')?t:
+    t==='settings'||collection?null:''
+  const nav=$('#mainNav')
+  nav.innerHTML=siteDestinations.primary.map(d=>
+    '<a href="#'+d.path+'"'+(primary===d.path?' class="active" aria-current="'+
+      (t===d.path||(!t&&!d.path)?'page':'true')+'"':'')+'>'+d.label+'</a>').join('')+
+    '<div class="browseWrap"><button id="browseToggle" type="button" aria-expanded="false" aria-controls="browsePanel"'+
+    (collection?' class="active"':'')+'>Browse <span aria-hidden="true">⌄</span></button>'+
+    '<div id="browsePanel" class="browsePanel" hidden><strong>Collections</strong>'+
+    siteDestinations.collections.map(d=>'<a href="#'+d.path+'"'+
+      (collection?.path.split('/')[0]===d.path?' aria-current="'+(t===d.path?'page':'true')+'"':'')+
+      '>'+d.label+'</a>').join('')+'</div></div>'
+  $('#browseToggle').onclick=()=>{
+    const panel=$('#browsePanel'),button=$('#browseToggle')
+    if(!panel.hidden){closeBrowse();return}
+    panel.hidden=false
+    button.setAttribute('aria-expanded','true')
+  }
+  const settings=$('#settings')
+  if(t==='settings')settings.setAttribute('aria-current','page')
+  else settings.removeAttribute('aria-current')
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#browsePanel')&&!$('#browsePanel').hidden){
+    e.preventDefault()
+    closeBrowse(true)
+  }
+})
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.browseWrap')||e.target.closest('#browsePanel a'))closeBrowse()
+})
+
+document.addEventListener('focusout',e=>{
+  if(e.target.closest('.browseWrap')&&!e.relatedTarget?.closest('.browseWrap'))closeBrowse()
+})
