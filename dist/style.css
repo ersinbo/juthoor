@@ -332,3 +332,8 @@ body.dark .reading .sentencePlay{color:#c3dfd3}
  .reading .sceneTitle{margin-top:16px}
  .reading section:not(.conversation)>.naturalLine{padding-inline-start:10px}
 }
+
+#readingPreview{max-width:762px;margin:18px auto;overflow-x:auto}
+#readingPreview .ar{white-space:nowrap;overflow-wrap:normal}
+#readingPreview [data-sentence]{max-width:none}
+#readingPreview .word:disabled{opacity:1;pointer-events:none;-webkit-text-fill-color:currentColor}

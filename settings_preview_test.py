@@ -1,0 +1,40 @@
+from playwright.sync_api import sync_playwright
+import sys
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome')
+ p=b.new_page(viewport={'width':1233,'height':820})
+ p.set_default_timeout(12000)
+ errors=[]
+ p.on('pageerror',lambda e: errors.append(str(e)))
+ p.goto(sys.argv[1]+'#settings')
+ p.wait_for_selector('#readingPreview .word')
+ p.evaluate('document.fonts.ready')
+ def check():
+  p.wait_for_function('''()=>{const box=document.querySelector('#readingPreview');return box.children.length===2&&[...box.children].every(row=>row.scrollWidth<=row.clientWidth+1&&row.getBoundingClientRect().height<1.5*parseFloat(getComputedStyle(row).lineHeight))&&document.documentElement.scrollWidth<=innerWidth}''',timeout=3000)
+ check()
+ p.get_by_text('Toggle dark mode',exact=True).click()
+ p.select_option('#wordHighlights','full')
+ p.locator('.prefs select').first.select_option('1.6')
+ check()
+ if not sys.argv[1].startswith('https'):p.locator('.panel').first.screenshot(path='../qa/preview-desktop.png')
+ p.locator('#readingPreview .sentencePlay').first.click()
+ p.wait_for_function('player?.currentTime>0')
+ p.get_by_text('Hide diacritics',exact=True).click()
+ assert p.evaluate(r"!/\p{M}/u.test(document.querySelector('#readingPreview').textContent)")
+ p.get_by_text('Show diacritics',exact=True).click()
+ assert p.evaluate(r"/\p{M}/u.test(document.querySelector('#readingPreview').textContent)")
+ for width in [320,360,390,768,1233]:
+  p.set_viewport_size({'width':width,'height':830})
+  for size in [30,56,20]:
+   p.evaluate('size=>resizeText(size-(db.size||30))',size)
+   p.wait_for_timeout(120)
+   check()
+   if width==360 and size==30 and not sys.argv[1].startswith('https'):p.locator('.panel').first.screenshot(path='../qa/preview-mobile.png')
+  print(width,'passed',flush=True)
+ for mode in ('subtle','none','full'):
+  p.select_option('#wordHighlights',mode)
+  assert p.evaluate('document.body.dataset.highlights')==mode
+ p.locator('.prefs select').first.select_option('2.5')
+ check()
+ assert p.evaluate('words.length===0&&Object.keys(db.cards).length===0&&db.reviews.length===0')
+ assert not errors,errors

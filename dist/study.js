@@ -126,11 +126,16 @@ function cardId(word, a) {
   return !db.cards[id]&&a.priorLexeme&&db.cards[a.priorLexeme]?a.priorLexeme:id
 }
 
-function renderArabic(part,text=part.a,i=0) {
+function renderArabic(part,text=part.a,i=0,preview=false) {
   return esc(text).replace(tokenPattern, w => {
     if (!isWord(w)) return w
     const wordIndex=i++,a = part.info?.[wordIndex],
       idx = words.length
+    const display=db.plain?w.replace(/\p{M}/gu,''):w
+    if(preview){
+      const rating=db.cards[cardId(w,a)]?.rating??preview[wordIndex]
+      return '<button class="word '+(rating==null?'':'saved level'+rating)+'" disabled>'+display+'</button>'
+    }
     words.push(w);
     infos.push({
       ...a,
@@ -141,7 +146,7 @@ function renderArabic(part,text=part.a,i=0) {
     let c = db.cards[cardId(w, a)]
     return '<button class="word ' + (c ? 'saved level' + Number(c.rating) : '') + '" data-index="' + idx +
       '" onclick="pinWord(this)">' +
-      (db.plain ? w.replace(/\p{M}/gu, '') : w) + '</button>'
+      display + '</button>'
   }).replace(/(«|“)?(<button class="word [^>]+>[^<]+<\/button>)([؟،؛.!»”]+)?/gu,
     (html,open,word,close)=>open||close?'<span class="punctuated">'+html+'</span>':word)
 }
