@@ -21,7 +21,7 @@ function pathStats(x){
   let known=0,total=0
   for(const [id,n] of map){
     total+=n
-    if(db.cards[id]?.rating>=4)known+=n
+    if(db.cards[id]?.rating>=3)known+=n
   }
   return Math.round(100*known/total)
 }
@@ -46,10 +46,10 @@ function fiqhShelf(){
     '<div class="bar"><div style="width:'+done/31*100+'%"></div></div><p>'+ (done===31?'Revisit the original':db.pos[next.id]?'Continue':'Suggested next')+'</p>'+
     go(esc(next.en)+' →','read/'+next.id,'primary')+
     '<p>Each unit mixes everyday Islamic readings with simplified explanations. Every fifth reading revisits the preceding four without adding vocabulary.</p>'+
-    '<details><summary>How the path adapts</summary><p>Your ratings on this device guide the next suggestion within each unit. Pages aim for 5–10 unfamiliar words, keeping sentences intact. Rate words as you read. Reopening a text recalculates the breaks. Continuous mode shows everything.</p><p>Coverage counts word occurrences rated Easy or Very easy, using the reading’s vocabulary entries. It estimates vocabulary readiness, not comprehension. Practice readings are teaching material, not quotations.</p></details></article>'+
+    '<details><summary>How the path adapts</summary><p>Your ratings on this device guide the next suggestion within each unit. Pages aim for 5–10 unfamiliar words, keeping sentences intact. Rate words as you read. Reopening a text recalculates the breaks. Continuous mode shows everything.</p><p>Coverage counts word occurrences rated Good, Easy or Very easy, using the reading’s vocabulary entries. It estimates vocabulary readiness, not comprehension. Practice readings are teaching material, not quotations.</p></details></article>'+
     fiqhBooks.map((x,i)=>(i%5===0?'<h2>'+(i===30?'The original text':(1+i/5)+' · '+units[i/5])+'</h2>':'')+
       '<a class="item" href="#read/'+x.id+'">'+row('<strong>'+(i+1)+'. '+esc(x.en)+'</strong>',ar(x.ar))+
-      '<small>'+x.desc+' · '+pathStats(x)+'% known'+(db.pos[x.id]?.done?' · Completed ✓':db.pos[x.id]?' · In progress':'')+'</small></a>').join('')
+      '<small>'+x.desc+(db.pos[x.id]?.done?' · Completed ✓':db.pos[x.id]?' · In progress':'')+'</small>'+bookStats(x)+'</a>').join('')
 }
 function pathLinks(x){
   const n=+x.id.slice(1)

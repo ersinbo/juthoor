@@ -7,6 +7,8 @@ if [[ ${1:-} == --rebuild ]]; then
     "$desktop/.venv311/bin/python" -B "$script" "$desktop"
   done
 fi
+python3 lessons.py
+for script in coverage lessons profiles word-index word-sound; do node --check "dist/$script.js"; done
 node --check dist/dialogue.js
 node --check dist/listen.js
 node --check dist/practice.js
@@ -21,7 +23,7 @@ node --check dist/tools.js
 node --check dist/formation.js
 node --check dist/sw.js
 node check.cjs
-node syntax_test.cjs
+node syntax_test.cjs --index
 # Hash static assets so a new release never reuses a previous offline cache.
 python3 - <<'PY'
 from pathlib import Path

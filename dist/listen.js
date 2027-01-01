@@ -1,5 +1,5 @@
 function offlineReading(x){
-  return !!clips[x.id]||!!x.parts?.every(p=>narration[p.a])
+  return !!x.lesson||!!clips[x.id]||!!x.parts?.every(p=>narration[p.a])
 }
 // The queue belongs to one reading and one play action. Ignore late events after navigation.
 let session=null
@@ -9,7 +9,7 @@ function listeningParts(){
 function listenBar(){
   const x=active.x,parts=listeningParts(),isQuran=x.id.startsWith('q')
   const label=isQuran?'Verse':x.task?'Line':x.parts?'Sentence':'Passage'
-  const source=isQuran?'Alafasy · online':clips[x.id]||parts.every(p=>narration[p.a])?'SILMA · offline':'Device voice'
+  const source=isQuran?'Alafasy · online':x.lesson?'Piper · offline':clips[x.id]||parts.every(p=>narration[p.a])?'SILMA · offline':'Device voice'
   return '<div class="listenBar">'+
     '<button class="primary" id="listenPage" onclick="toggleListening()"><span aria-hidden="true">▶</span> Listen</button>'+
     '<button id="stopPage" onclick="stopRecording()" hidden>Stop</button>'+
@@ -52,7 +52,7 @@ function toggleListening(){
   }
   s.paused=false
   $('#listenPage').textContent='Pause'
-  if(s.device)return startItem(s)
+  if(s.device||s.loading)return startItem(s)
   $('#listenStatus').textContent=s.description
   const attempt=s.attempt
   s.audio.play().catch(()=>{
@@ -79,11 +79,11 @@ function speakReading(){
   $('#listenPage').textContent='Pause'
   startItem(session)
 }
-function startItem(s){
+async function startItem(s){
   if(s!==session)return
   const item=s.queue[s.index]
   if(!item){stopRecording();return}
-  const {p,src,text}=item
+  let {p,src,text}=item
   const attempt=Symbol()
   s.attempt=attempt
   const current=()=>session===s&&s.attempt===attempt&&!s.paused
@@ -118,6 +118,12 @@ function startItem(s){
     describe('Device voice')
     speechSynthesis.speak(u)
   }
+  if(!src&&active.x.lesson){
+    s.loading=true
+    try{src=await packedSound(text)}catch{}
+    if(!current())return
+    s.loading=false
+  }
   if(!src)return device()
   s.device=false
   const audio=s.audio
@@ -125,6 +131,6 @@ function startItem(s){
   audio.onended=next
   audio.src=src
   audio.playbackRate=speed()
-  describe(s.quran?'Alafasy':'SILMA')
+  describe(s.quran?'Alafasy':active.x.lesson?'Piper':'SILMA')
   audio.play().catch(device)
 }

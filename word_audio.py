@@ -1,0 +1,72 @@
+"""Render public word forms using local Piper and pack independent MP3s into offline shards."""
+from pathlib import Path
+import hashlib,json,os,re,subprocess,sys,unicodedata
+import numpy as np
+from piper import PiperVoice,SynthesisConfig
+out=Path(__file__).parent/'dist'
+cache=Path(sys.argv[2])
+cache.mkdir(exist_ok=True,parents=True)
+def read(k):return json.loads((out/(k+'.json')).read_text())
+def key(s):return unicodedata.normalize('NFC',s.replace('ـ',''))
+def collect():
+    words=set()
+    def add(a):
+        words.update(key(w) for w in re.findall(r'[\u0621-\u065f\u0670\u0671]+',a) if re.search('[ء-يٱ]',w))
+    for _,a in read('samples'):add(a)
+    for x in read('nawawi40')['hadiths']:add(x['arabic'])
+    f=read('fiqh')
+    for p in f['original']:add(p['a'])
+    for x in f['practice']+read('conversations')+read('graded'):
+        for p in x['parts']:add(p['a'])
+    if (out/'lessons.json').exists():
+        for x in read('lessons'):
+            for p in x['parts']:
+                add(p['a'])
+                words.add(key(p['a']))
+    return sorted(words)
+def spoken(w):
+    # eSpeak needs the long vowel in the demonstratives made explicit. Never modify displayed text.
+    for a,b in [('هَٰذَا','هَاذَا'),('هَذَا','هَاذَا'),('هَٰذِهِ','هَاذِهِ'),('هَذِهِ','هَاذِهِ'),('ذَٰلِكَ','ذَالِكَ'),('ذَلِكَ','ذَالِكَ')]:
+        w=w.replace(a,b)
+    return w.replace('ٱ','ا').replace('ءَا','آ')
+def render(text):
+    f=cache/(hashlib.sha256(text.encode()).hexdigest()+'.mp3')
+    if f.exists():return f.read_bytes()
+    chunks=[c.audio_float_array for c in voice.synthesize(text,config)]
+    if not chunks:raise ValueError(text)
+    samples=np.concatenate(chunks)
+    voiced=np.flatnonzero(abs(samples)>.012)
+    if not voiced.size:raise ValueError(text)
+    samples=samples[max(0,voiced[0]-1200):voiced[-1]+2200]
+    rms=np.sqrt(np.mean(samples**2))
+    samples*=min(.135/rms,.82/np.max(abs(samples)))
+    pcm=(np.pad(samples,(1900,3800))*32767).astype('<i2').tobytes()
+    data=subprocess.run(['lame','--silent','-r','-s','22.05','-m','m','-b','64','-','-'],input=pcm,stdout=subprocess.PIPE,check=True).stdout
+    assert len(data)>2000,text
+    f.write_bytes(data)
+    return data
+voice=PiperVoice.load(sys.argv[1])
+voice.use_tashkeel=False
+config=SynthesisConfig(length_scale=1.19,noise_scale=.35,noise_w_scale=.22)
+index={}
+bundle=bytearray()
+folder=out/'sounds'
+folder.mkdir(exist_ok=True)
+shards=[]
+def flush():
+    if not bundle:return
+    path='sounds/'+hashlib.sha256(bundle).hexdigest()[:16]+'.bin'
+    (out/path).write_bytes(bundle)
+    shards.append(path)
+    bundle.clear()
+items=collect()
+print(len(items),'forms',flush=True)
+for i,w in enumerate(items):
+    data=render(spoken(w))
+    if len(bundle)+len(data)>480000:flush()
+    index[w]=[len(shards),len(bundle),len(data)]
+    bundle.extend(data)
+    if i%250==0:print(i,w,flush=True)
+flush()
+(out/'word-index.js').write_text('const wordPacks='+json.dumps(shards)+',wordOffsets='+json.dumps(index,ensure_ascii=False,separators=(',',':'))+';\n')
+print(len(shards),'packs',len(index),'keys',flush=True)

@@ -7,7 +7,7 @@ function dialogueShelf(){
   searchable(dialogues.map(x=>({...x,search:[x.en,x.ar,x.task,x.level,x.english,x.body,practiceBank[x.id].topic].join(' ')})),
     x=>'<a class="item dialogueCard" href="#read/'+x.id+'">'+row('<strong>'+esc(x.en)+'</strong>',ar(x.ar))+
       '<small>'+esc(x.desc)+(db.pos[x.id]?.practised?' · Practised ✓':db.pos[x.id]?.done?' · Completed':'')+'</small>'+
-      '<p>'+esc(x.task)+'</p></a>')
+      '<p>'+esc(x.task)+'</p>'+bookStats(x)+'</a>')
 }
 
 function roleOptions(x){
@@ -50,7 +50,7 @@ function playLine(order){
   speakReading()
 }
 function nextLesson(x){
-  const group=(x.task?dialogues:samples).filter(t=>t.level===x.level)
+  const group=x.lesson?lessonBooks:(x.task?dialogues:samples).filter(t=>t.level===x.level)
   const next=group[group.indexOf(x)+1]
-  return next?'<a class="nextLesson" href="#read/'+next.id+'">Next at '+esc(x.level)+' · '+esc(next.en)+'</a>':''
+  return next?'<a class="nextLesson" href="#read/'+next.id+'">Next · '+esc(next.level)+' · '+esc(next.en)+'</a>':''
 }

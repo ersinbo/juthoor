@@ -28,5 +28,5 @@ try:
 finally:
  proc.stdin.close()
  proc.wait()
-(assets/'NOTICE.txt').write_text('Synthetic speech generated with the Juthoor SILMA worker.\n'+(base/'data/tts/silma/NOTICE.txt').read_text().replace('Local CPU synthesis','Local synthesis').replace('See REFERENCE-NOTICE.txt.', 'See attribution below.')+(base/'data/tts/silma/REFERENCE-NOTICE.txt').read_text())
+(assets/'NOTICE.txt').write_text('Synthetic speech generated with the Juthoor SILMA worker.\n'+(base/'data/tts/silma/NOTICE.txt').read_text().replace('Local CPU synthesis','Local synthesis').replace('See REFERENCE-NOTICE.txt.', 'See attribution below.')+(base/'data/tts/silma/REFERENCE-NOTICE.txt').read_text()+'\n\nIndividual word packs and First lessons use locally synthesized Piper Arabic (Jordan), Kareem medium.\nModel and training data information:\nhttps://huggingface.co/rhasspy/piper-voices/tree/v1.0.0/ar/ar_JO/kareem/medium\nhttps://github.com/AliMokhammad/arabicttstrain/\n')
 (out/'voices.js').write_text('const clips='+json.dumps(items,ensure_ascii=False)+';\n')

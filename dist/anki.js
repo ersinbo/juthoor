@@ -30,6 +30,10 @@ function ankiPanel(){
 function clipUrls(c){
  if(Object.hasOwn(clips,c.w))return [clips[c.w]]
  const q=c.recording?.[0]
+ if(!q&&packedRef(c.w)){
+  const [pack,start]=packedRef(c.w)
+  return ['packed-'+wordPacks[pack].slice(7,-4)+'-'+start+'.mp3']
+ }
  if(!Array.isArray(q)||!q.length||!q.every(s=>/^\d{1,3}:\d{1,3}:\d{1,3}$/.test(s)))return []
  return q.map(s=>'https://audio.qurancdn.com/wbw/'+s.split(':').map(n=>n.padStart(3,'0')).join('_')+'.mp3')
 }
@@ -204,11 +208,15 @@ async function ankiMedia(list,rows,enabled,report){
    for(const url of urls){
     const name='juthoor-web-'+url.split('/').pop()
     if(!files.has(name)){
+     if(url.startsWith('packed-')){
+      files.set(name,await packedBytes(list[i].w))
+     }else{
      const res=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(10000)})
      if(!res.ok)throw Error()
      const bytes=new Uint8Array(await res.arrayBuffer())
      if(bytes.length<128||!(bytes[0]===255||bytes[0]===73))throw Error()
      files.set(name,bytes)
+     }
     }
     names.push('[sound:'+name+']')
    }

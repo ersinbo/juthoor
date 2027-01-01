@@ -1,7 +1,7 @@
 // Only public, built-in IDs may be copied. Personal text never goes in the URL.
 async function copyReadingLink(){
   const id=active.x.id
-  if(!/^[sqhf]\d+$/.test(id))return
+  if(!/^[sqhfm]\d+$/.test(id))return
   const url=new URL(location.href)
   url.search=''
   url.hash='read/'+id

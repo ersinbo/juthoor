@@ -110,8 +110,8 @@ function weekly() {
 
 function pageStats() {
   const ids = words.map((w, i) => cardId(w, infos[i]))
-  const known = ids.filter(id => db.cards[id]?.rating >= 4).length
-  const learning = ids.filter(id => db.cards[id]?.rating > 0 && db.cards[id].rating < 4).length
+  const known = ids.filter(id => db.cards[id]?.rating >= 3).length
+  const learning = ids.filter(id => db.cards[id]?.rating > 0 && db.cards[id].rating < 3).length
   return '<small>' + (db.continuous ? 'Full reading' : 'This page') + ' · ' + words.length + ' words · ' + Math.round(100 *
       known / (ids.length || 1)) + '% known · ' + learning + ' learning · ' + (ids.length - known - learning) +
     ' unknown</small>'
@@ -467,7 +467,7 @@ function familiarity(x) {
   for (const [id, n] of map) {
     count += n
     const rating = db.cards[id]?.rating
-    if (rating >= 4) known += n
+    if (rating >= 3) known += n
     else if (rating > 0) learning += n
   }
   return {
@@ -484,13 +484,15 @@ function refreshSummary() {
   save()
   const el = $('#stats');
   if (el) el.innerHTML = pageStats()
+  const profile=$('#readingProfile')
+  if(profile){
+    const open=profile.firstElementChild?.open
+    profile.innerHTML=readerProfile()
+    if(open&&profile.firstElementChild)profile.firstElementChild.open=true
+  }
 }
 
-function readingBadge(x) {
-  const f = db.pos[x.id]?.familiarity
-  if (!f || !Number.isSafeInteger(f.count) || !Number.isSafeInteger(f.known)) return ''
-  return ' · ' + f.count + ' words · ' + Math.round(100 * f.known / Math.max(1, f.count)) + '% known at last read'
-}
+
 
 // Shared contextual help. Keep one tooltip outside scrolling reader panels.
 const helpText = new Map(Object.entries({

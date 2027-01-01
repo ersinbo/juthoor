@@ -72,7 +72,7 @@ function dialog(html) {
 }
 
 function library() {
-  return [...db.texts, ...samples, ...dialogues, ...fiqhBooks, ...chapters.map((c, i) => ({
+  return [...db.texts, ...samples, ...lessonBooks, ...dialogues, ...fiqhBooks, ...chapters.map((c, i) => ({
     id: 'q' + i,
     en: c.transliteration,
     ar: c.name,
@@ -90,14 +90,14 @@ function library() {
 function tile(x) {
   return '<a class="tile" href="#read/' + x.id + '"><span class="ar">' + esc(x.ar) + '</span><h3 dir="auto">' + esc(x.en) +
     '</h3><small>' + esc(x.desc || 'Personal text') + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ? ' · Page ' + (db
-      .pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>'
+      .pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small>'+(x.id.startsWith('u')?bookStats(x):'')+'</a>'
 }
 
 function home() {
   const all=library()
   let x=all.find(v=>v.id===db.last)||samples[0]
-  if(db.pos[x.id]?.done&&x.id.startsWith('s')){
-    const sameLevel=(x.task?dialogues:samples).filter(v=>v.level===x.level&&!db.pos[v.id]?.done)
+  if(db.pos[x.id]?.done&&(x.lesson||x.id.startsWith('s'))){
+    const sameLevel=(x.lesson?lessonBooks:x.task?dialogues:samples).filter(v=>v.level===x.level&&!db.pos[v.id]?.done)
     x=sameLevel[0]||x
   }
   const p=db.pos[x.id],dueCount=due().length
@@ -111,6 +111,8 @@ function home() {
     '</article></div>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
     '<div class="grid collections">'+
     [{
+      id:'lessons',ar:'الدَّرْسُ الأَوَّلُ وَالثَّانِي',en:'First lessons',desc:'Lessons 1 and 2 · 8 guided readings'
+    }, {
       id: 'samples',
       ar: 'نصوص قصيرة',
       en: 'Short readings',
@@ -187,8 +189,8 @@ function collection(t) {
     i,
     search: [x.en, x.ar, x.desc, ...(x.guide?[hadith[i].arabic,hadith[i].english.narrator,x.guide.aid,x.guide.incomplete?'':hadith[i].english.text,x.guide.note]:[]), practiceBank[x.id]?.topic, practiceBank[x.id]?.phrase, ...(x.focus||[]), i + 1].join(' ')
   })), x => '<a class="item" href="#read/' + x.id + '">' + row('<strong>' + (x.i + 1) + '. ' + esc(x.en) + '</strong>',
-    ar(x.ar)) + '<small>' + (x.guide?'<span class="hadithTopic">'+esc(x.desc)+'</span>':esc(x.desc)) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(offlineReading(x)?' · Offline audio':'')+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + readingBadge(x) + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
-    ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small></a>')
+    ar(x.ar)) + '<small>' + (x.guide?'<span class="hadithTopic">'+esc(x.desc)+'</span>':esc(x.desc)) + (practiceBank[x.id]?' · '+esc(practiceBank[x.id].topic)+(offlineReading(x)?' · Offline audio':'')+(db.pos[x.id]?.practised?' · Practised ✓':''):'') + (db.pos[x.id]?.done ? ' · Completed' : db.pos[x.id] ?
+    ' · Page ' + (db.pos[x.id].page + 1) + ' of ' + db.pos[x.id].total : '') + '</small>'+bookStats(x)+'</a>')
 }
 
 function hadithNote(x){
@@ -298,12 +300,12 @@ function draw(delta = 0) {
   words = [];
   infos = [];
   contexts = []
-  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
+  main.innerHTML = btn('Exit focus', 'focusReader()', 'leaveFocus') + row(x.lesson?go('First lessons','lessons'):k==='f'?go('← Reading path','fiqh'):k==='h'?go('Nawawi’s Forty','hadith'):x.task?go('Dialogues','conversations'):k==='s'?go('Stories','samples'):go('← Library', ''), actions(btn('A−',
       'resizeText(-2)'), btn('A+', 'resizeText(2)'), btn(db.hide ?
       'English on' : 'English off', 'db.hide=!db.hide;redraw()'))) + '<article class="panel reading">' + row(
       '<h2 dir="auto">' + esc(x.en) + (x.guide?' · '+esc(x.guide.title):'') + '</h2>', pages.length===1 ? '' : db.continuous ? '<small>Continuous reading</small>' : '<small>Page ' + (page +
         1) + ' / ' + pages.length + '</small>') + (x.level?'<small>'+esc(x.desc)+'</small>':'') + credit(x.credit||k) + (k==='f'?pathLinks(x):'') +
-    listenBar() + readerTools() + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.task?dialoguePage:gradedPage).join('') : (db
+    listenBar() + '<div id="readingProfile">'+readerProfile()+'</div>' + readerTools() + (x.lesson?'<p>'+esc(x.setting)+'</p>':'') + hadithNote(x) + (x.task?roleOptions(x):'') + focusRoots(x) + '<small class="readerHint">Select a word for its meaning and grammar.<span> Use arrow keys to move, Enter for details and 0–5 to rate.</span></small>' + (x.parts ? (db.continuous?pages:[pages[page]]).map(x.lesson?lessonPage:x.task?dialoguePage:gradedPage).join('') : (db
       .continuous ? pages.flat() : pages[page]).map(v => '<section data-page="' + v.page + '" id="verse' + (v.n || 'part' + v
         .order) + '">' + (v.n ? '<small>' +
         v.n + '</small>' : '') + '<p class="ar" lang="ar">' + renderArabic(v) + '</p>' + translationView(v,k,k==='h'&&db.continuous&&v.order>0) +
@@ -321,7 +323,7 @@ function draw(delta = 0) {
 function finish() {
   db.pos[db.last].done = true;
   save();
-  location.hash = active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
+  location.hash = active.x.lesson?'lessons':active.x.guide?'hadith':active.x.task?'conversations':db.last.startsWith('f')?'fiqh':db.last.startsWith('s')?'samples':''
 }
 
 function resizeText(n) {
@@ -353,7 +355,7 @@ function voiceOptions(){
 function audioSettings(){
   const box=document.createElement('section')
   box.className='panel audio-settings'
-  box.innerHTML='<h2>Arabic audio</h2><p>All 12 dialogues and stories marked “Offline audio” use synthetic Arabic narration by SILMA. The first online visit saves these recordings for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. Other text uses your device’s Arabic voices.</p>'+
+  box.innerHTML='<h2>Arabic audio</h2><p>All 12 dialogues and stories marked “Offline audio” use synthetic Arabic narration by SILMA. The first online visit saves these recordings for offline listening. Choose a sentence to replay it at your own pace. Qur’an words and Alafasy verse recitation stream from Quran.com. First lessons and individual words in the other built-in collections use offline synthetic speech by Piper or SILMA. Unmatched words in your own texts and other passages use your device’s Arabic voice.</p>'+
     '<label>Playback speed <select id="speechRate">'+[0.7,0.85,1,1.15].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')+'</select></label>'+
     '<label>Device voice <select id="arabicVoice"></select></label>'+
     actions(btn('Try SILMA',"speak(samples[0].body,'s0')"),btn('Try device voice',"speak(samples[0].body,null,true)"),btn('Stop audio','stopRecording()'))+
@@ -364,14 +366,19 @@ function audioSettings(){
   voiceOptions()
 }
 window.speechSynthesis?.addEventListener('voiceschanged',voiceOptions)
-function speak(w,key=w,deviceOnly=false){
+async function speak(w,key=w,deviceOnly=false,rate=speed()){
   stopRecording()
-  const src=key&&Object.hasOwn(clips,key)&&clips[key]
+  const request=soundRequest
+  let src=key&&Object.hasOwn(clips,key)&&clips[key]
+  if(!src&&!deviceOnly&&packedRef(w)){
+    try{src=await packedSound(w)}catch{}
+    if(request!==soundRequest)return
+  }
   if(!deviceOnly&&src){
     const audio=new Audio(src)
     player=audio
-    audio.playbackRate=speed()
-    audio.play().catch(()=>{if(player===audio)speak(w,null,true)})
+    audio.playbackRate=rate
+    audio.play().catch(()=>{if(player===audio)speak(w,null,true,rate)})
     return
   }
   if(!window.speechSynthesis)return alert('Speech is unavailable on this device.')
@@ -379,7 +386,7 @@ function speak(w,key=w,deviceOnly=false){
   const u=new SpeechSynthesisUtterance(w)
   if(voice)u.voice=voice
   u.lang=voice?.lang||'ar-SA'
-  u.rate=speed()
+  u.rate=rate
   u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Arabic speech unavailable. Check your device’s Arabic voices.')}
   speechSynthesis.speak(u)
 }
@@ -682,7 +689,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v863f606d4348c5'
+const CACHE = 'juthoor-vf8e48945ae1f07'
 async function route() {
   stopRecording()
   clearPreview()
@@ -701,8 +708,10 @@ async function route() {
   scrollTo(0, 0)
   try {
     if (!samples) {
-      let [s, c, h, graded, fiqh, practice, conversations, guide] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice','conversations','hadith-guide'].map(load));
+      let [s, c, h, graded, fiqh, practice, conversations, guide, lessons] = await Promise.all(['samples', 'chapters', 'nawawi40','graded','fiqh','practice','conversations','hadith-guide','lessons'].map(load));
       practiceBank=practice
+      lessonBooks=lessons.map(x=>({...x,body:x.parts.map(p=>p.a).join('\n'),english:x.parts.map(p=>p.b).join(' ')}))
+      for(const x of lessonBooks)practiceBank[x.id]=x.practice
       dialogues=conversations.map(x=>({...x,body:x.parts.map(p=>p.a).join('\n'),english:x.parts.map(p=>p.b).join(' '),desc:x.level+' · '+x.parts.length+' lines · '+practice[x.id].topic}))
       fiqhBooks=buildFiqh(fiqh)
       samples = s.map(([name, body], i) => ({
@@ -727,6 +736,7 @@ async function route() {
     if (seq !== token) return
     if (['samples', 'quran', 'hadith'].includes(t)) collection(t);
     else if(t==='fiqh')fiqhShelf();
+    else if(t==='lessons')lessonShelf();
     else if(t==='conversations')dialogueShelf();
     else if (t === 'read') await reader(id, seq);
     else if (t === 'roots') await roots(id, seq);
@@ -801,7 +811,11 @@ function wordFacts(i){
   saveWord.onclick=()=>saveReaderWord(i)
   listenWord.textContent=a?.recording?'Play audio':'Listen'
   listenWord.onclick=()=>{if(a?.recording)playWord(a.recording);else speak(w)}
-  $('#word-audio').innerHTML=a?.recording?'<span id="playStatus">Quran.com · online'+(a.recording[1]?' · shared recording '+esc(a.recording[1]):'')+'</span>':Object.hasOwn(clips,w)?'SILMA · offline':'Device voice'
+  $('#word-audio').innerHTML=a?.recording?'<span id="playStatus">Quran.com · online'+(a.recording[1]?' · shared recording '+esc(a.recording[1]):'')+'</span>':Object.hasOwn(clips,w)?'SILMA · offline':packedRef(w)?'Piper · offline':'Device voice'
+  const slow=document.createElement('button')
+  slow.textContent='Slow replay · 0.7×'
+  slow.onclick=()=>a?.recording?playWord(a.recording,0.7):speak(w,w,false,0.7)
+  $('#word-audio').prepend(slow)
   $('#word-notes').innerHTML=rowText('Notes',c?.note)+formationPanel(a,c)
 }
 function keepVisible(el){
