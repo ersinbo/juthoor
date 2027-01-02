@@ -117,3 +117,7 @@ Collection paths and reading return links share the destination definitions in `
 ## Textbook layout
 
 The lesson index appears beside the reading area on wide screens and as a disclosure on narrow screens. It tracks completed readings and the current lesson. Focus mode hides the index. The paper and ink styles live in `dist/textbook.css` and support both themes. Run `python3 textbook_test.py URL` against a local server for layout checks.
+
+## Study paths
+
+The library offers a beginner path through First lessons and A1–A2 stories, and an intermediate path to B1–B2 stories. Story filters can be shared using `#samples/beginner`, `#samples/intermediate` or an individual level. Clear the filter to browse every level. The lesson index appears only in First lessons and its readings. Run `python3 study_paths_test.py URL` against a local server for browser checks.

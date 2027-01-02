@@ -94,6 +94,7 @@ function tile(x) {
 }
 
 function home() {
+  storyReturnPath='samples'
   const all=library()
   let x=all.find(v=>v.id===db.last)||samples[0]
   if(db.pos[x.id]?.done&&(x.lesson||x.id.startsWith('s'))){
@@ -108,7 +109,11 @@ function home() {
     (p?'<div class="bar"><div style="width:'+Math.round((p.done?1:p.page/p.total)*100)+'%"></div></div>Page '+(p.page+1)+' of '+p.total:
       '<p>Read in Arabic with English alongside. Select a word to hear it, explore its root or save it for review.</p>')+
     actions(go(p?'Resume →':'Open reader →','read/'+x.id),go('Browse stories','samples','ghost'))+
-    '</article></div>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
+    '</article></div>'+ '<section class="studyPaths"><h2>Choose a study path</h2><div class="pathChoices">'+
+    '<article><small>Beginner · A1–A2</small><h3>Build your foundations</h3><p>Learn core sentence patterns in First lessons, then practise with short everyday stories.</p>'+
+    go('First lessons →','lessons')+' '+go('Beginner stories →','samples/beginner')+'</article>'+
+    '<article><small>Intermediate · B1–B2</small><h3>Read longer stories</h3><p>Practise connected passages and broader vocabulary with intermediate readings.</p>'+
+    go('Intermediate stories →','samples/intermediate')+'</article></div></section>'+row('<h2>Collections</h2>', dueCount?go(dueCount+' due for review','review'):'<small>'+all.length+' readings</small>')+
     '<div class="grid collections">'+
     [{
       id:'lessons',ar:'الدُّرُوسُ الْأُولَى',en:'First lessons',desc:'Lessons 1–'+Math.max(...lessonBooks.map(x=>x.lesson))+' · '+lessonBooks.length+' guided readings'
@@ -143,6 +148,12 @@ function searchable(list, render) {
   if(list.some(x=>x.level)){
    input.insertAdjacentHTML('beforebegin','<div id="readingLevels" class="actions" role="group" aria-label="Reading level">'+['All levels',...new Set(list.map(x=>x.level))].map((name,i)=>'<button data-level="'+(i?name:'')+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('')+'</div>')
    levels=$('#readingLevels')
+   if(location.hash.startsWith('#samples/')){
+    const selected=location.hash.split('/')[1]
+    const group=selected==='beginner'?['A1','A2']:selected==='intermediate'?['B1','B2']:null
+    if(group)for(const button of levels.children)button.setAttribute('aria-pressed',String(group.includes(button.dataset.level)))
+    else if(/^[ABC][12]$/.test(selected))for(const button of levels.children)button.setAttribute('aria-pressed',String(button.dataset.level===selected))
+   }
    if(list.some(x=>x.focus)){
    levels.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="longBeginner"> Longer beginner stories · A1 and A2</label>')
    $('#longBeginner').parentElement.insertAdjacentHTML('afterend','<label class="longFilter"><input type="checkbox" id="offlineAudio"> Offline narration</label>')
@@ -158,14 +169,19 @@ function searchable(list, render) {
     if(!e.target.matches('button'))return
     if(longOnly&&/^[BC]/.test(e.target.dataset.level))longOnly.checked=false
     for(const button of levels.children)button.setAttribute('aria-pressed',String(button===e.target))
+    if(location.hash.startsWith('#samples')){
+      storyReturnPath='samples'+(e.target.dataset.level?'/'+e.target.dataset.level:'')
+      history.replaceState(null,'','#'+storyReturnPath)
+      $('.filterNotice')?.remove()
+    }
     filter()
    }
   }
 
   function filter() {
     let q = norm(input.value.toLowerCase());
-    const level=levels?.querySelector('[aria-pressed=true]').dataset.level
-    $('#results').innerHTML = list.filter(x => (!offlineOnly?.checked||offlineReading(x))&&(!longOnly?.checked||x.focus)&&(!level||x.level===level)&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
+    const selected=[...(levels?.querySelectorAll('[aria-pressed=true]')||[])].map(b=>b.dataset.level)
+    $('#results').innerHTML = list.filter(x => (!offlineOnly?.checked||offlineReading(x))&&(!longOnly?.checked||x.focus)&&(!selected.length||selected.includes('')||selected.includes(x.level))&&norm(x.search.toLowerCase()).includes(q)).map(render).join('') ||
       '<p>No matching entries.</p>'
   }
   input.oninput = filter;
@@ -180,6 +196,10 @@ function collection(t) {
   } [t]) + credit(t[0]);
   if(t==='hadith')main.innerHTML+='<p>Search by number, topic or Arabic wording. Open a reading for a short language note and a link to the full reference.</p>'
   if(t==='samples'){
+    const group=location.hash.split('/')[1]
+    storyReturnPath=['beginner','intermediate','A1','A2','B1','B2','C1','C2'].includes(group)?'samples/'+group:'samples'
+    if(storyReturnPath!=='samples')main.innerHTML+='<p class="filterNotice">'+
+      (group==='beginner'?'Beginner · A1–A2':group==='intermediate'?'Intermediate · B1–B2':group)+' · <a href="#samples">Clear level filter</a> · <a href="#">Back to Library</a></p>'
     const done=samples.filter(x=>db.pos[x.id]?.practised).length
     main.innerHTML+='<p>Start with A1 for short, everyday sentences. B1–B2 introduce longer stories, and C1–C2 explore style and inference.</p>'+
       '<p class="muted">Practice completed for '+done+' of '+samples.length+' stories · Levels are approximate.</p>'
@@ -740,7 +760,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-v57e5084692bfc3'
+const CACHE = 'juthoor-veec08766193f24'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')

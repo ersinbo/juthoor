@@ -11,10 +11,12 @@ const siteDestinations = {
   ],
   settings:{path:'settings',label:'Settings'}
 }
+let storyReturnPath='samples'
 function readingCollection(x){
   if(x.lesson)return {path:'lessons/'+x.lesson,label:'Lesson '+x.lesson+' · '+lessonTopics[x.lesson-1].title}
   if(x.task)return siteDestinations.collections.find(d=>d.path==='conversations')
   const path=({s:'samples',f:'fiqh',q:'quran',h:'hadith'})[x.id[0]]
+  if(path==='samples')return {path:storyReturnPath,label:'Short readings'}
   return siteDestinations.collections.find(d=>d.path===path)
 }
 function navigationTrail(path,x){
@@ -100,6 +102,10 @@ function renderLessonIndex(t,id){
   const x=t==='read'&&samples?library().find(v=>v.id===id):null
   const current=t==='lessons'?Number(id):x?.lesson
   const overview=t==='lessons'&&!id
+  const show=(t==='lessons'&&(!id||/^[1-6]$/.test(id)))||Boolean(x?.lesson)
+  host.hidden=!show
+  host.parentElement.classList.toggle('withLessonIndex',show)
+  if(!show){host.innerHTML='';return}
   const done=lessonBooks.filter(b=>db.pos[b.id]?.done).length
   host.innerHTML='<details class="indexDisclosure" '+(wideIndex.matches||mobileIndexOpen?'open':'')+'>'+
     '<summary>Lesson index <span>'+done+' / '+lessonBooks.length+' readings</span></summary>'+

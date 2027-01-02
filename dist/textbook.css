@@ -95,3 +95,20 @@ body.dark .indexNumber,body.dark .lessonNumber{color:#d9b677}
 @media(min-width:1050px){
  .focusReader.hasWordBar .textbookLayout main{padding-right:388px}
 }
+/* Reserve the index column only inside the lesson area. */
+#lessonIndex[hidden]{display:none}
+@media(min-width:1100px){
+ .textbookLayout:not(.withLessonIndex){display:block;padding:0}
+ .textbookLayout:not(.withLessonIndex) main{max-width:1120px;padding-inline:28px}
+}
+.studyPaths{margin:24px 0 34px;border-top:2px solid var(--ink);padding-top:16px}
+.pathChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pathChoices article{border-bottom:1px solid var(--line);padding:10px 0 16px}
+.pathChoices h3{margin:4px 0 8px}
+.pathChoices .btn{padding:9px 10px;margin:3px 0}
+.filterNotice{border-bottom:1px solid var(--line);padding-bottom:10px}
+.filterNotice a{text-decoration:underline}
+@media(max-width:600px){.pathChoices{grid-template-columns:1fr;gap:6px}}
+@media(min-width:1050px){
+ .hasWordBar .textbookLayout:not(.withLessonIndex) main{padding-right:388px}
+}
