@@ -30,8 +30,12 @@ function palette() {
     v)
 }
 
+function wordHighlightMode() {
+  return ['subtle','none'].includes(db.highlights) ? db.highlights : 'full'
+}
+
 function appearance() {
-  document.body.dataset.highlights=['full','none'].includes(db.highlights)?db.highlights:'subtle'
+  document.body.dataset.highlights=wordHighlightMode()
   const root = document.body.style
   root.setProperty('--leading', [1.6, 2, 2.5].includes(db.leading) ? db.leading : 2)
   palette().forEach((v, i) => {
@@ -48,7 +52,7 @@ function readerPrefs() {
       'Compact', 'Regular', 'Wide'
     ][i] + '</option>').join('') + '</select></label>' + btn(db.plain ? 'Show diacritics' : 'Hide diacritics',
       'toggleMarks()') + '<label>Word highlights <select id="wordHighlights" onchange="db.highlights=this.value;save();appearance()">'+
-      ['subtle','full','none'].map(v=>'<option value="'+v+'" '+(v===(db.highlights||'subtle')?'selected':'')+'>'+({subtle:'Subtle',full:'Full color',none:'Off'})[v]+'</option>').join('')+'</select></label></div>'
+      ['subtle','full','none'].map(v=>'<option value="'+v+'" '+(v===wordHighlightMode()?'selected':'')+'>'+({subtle:'Subtle',full:'Full color',none:'Off'})[v]+'</option>').join('')+'</select></label></div>'
 }
 
 function toggleMarks() {

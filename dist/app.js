@@ -760,7 +760,7 @@ async function restore(e) {
     alert('Invalid backup or insufficient storage. Existing library retained.')
   }
 }
-const CACHE = 'juthoor-vc0dc8eb33f25ff'
+const CACHE = 'juthoor-v9c3445e1d0149b'
 function applyTheme(){
   document.body.classList.toggle('dark',!!db.dark)
   const button=$('#themeToggle')

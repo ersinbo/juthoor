@@ -21,7 +21,8 @@ with sync_playwright() as pw:
   }''')
  check()
  p.get_by_text('Toggle dark mode',exact=True).click()
- p.select_option('#wordHighlights','full')
+ assert p.input_value('#wordHighlights')=='full'
+ assert p.evaluate('document.body.dataset.highlights')=='full'
  p.locator('.prefs select').first.select_option('1.6')
  check()
  if not sys.argv[1].startswith('https'):p.locator('.panel').first.screenshot(path='../qa/preview-desktop.png')
