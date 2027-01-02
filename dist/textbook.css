@@ -112,3 +112,90 @@ body.dark .indexNumber,body.dark .lessonNumber{color:#d9b677}
 @media(min-width:1050px){
  .hasWordBar .textbookLayout:not(.withLessonIndex) main{padding-right:388px}
 }
+
+/* Reading surfaces and navigation */
+:root{
+ --paper:#f7f3e8;--card:#fcf9f0;--ink:#18392e;--mute:#465c50;
+ --line:#bcbfac;--soft:#e1e8d8;--accent:#205c46;
+ --rule:#a6ae99;--chapter:#795018;--hover:#e9ecdd;--focus:#995817
+}
+body.dark{
+ --paper:#15251f;--card:#203229;--ink:#f2efdd;--mute:#c2d0bd;
+ --line:#52675a;--soft:#304738;--accent:#38795d;
+ --rule:#627b68;--chapter:#edc482;--hover:#293e31;--focus:#efc886
+}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+header{border-bottom:2px solid var(--ink)}
+#mainNav a,#browseToggle{border-bottom:2px solid transparent;border-radius:0}
+#mainNav a[aria-current],#browseToggle.active,#browseToggle[aria-expanded=true]{
+ background:var(--soft);border-bottom-color:var(--accent);font-weight:700
+}
+body.dark #mainNav a[aria-current],body.dark #browseToggle.active{border-bottom-color:#a6d6aa}
+.browsePanel{border:1px solid var(--rule);border-radius:4px;box-shadow:0 5px 16px #13291e26}
+.browsePanel a{border-radius:0;border-bottom:1px solid var(--line)}
+.browsePanel a:hover,.browsePanel a[aria-current]{background:var(--hover)}
+.breadcrumbs{color:var(--mute)}
+.breadcrumbs a{color:var(--ink)}
+.grid.collections{border-top:2px solid var(--ink)}
+.grid.collections .tile{
+ position:relative;grid-template-columns:minmax(0,30%) minmax(0,1fr);
+ gap:0 20px;padding:15px 34px 15px 8px;min-height:88px;
+ border-bottom:1px solid var(--rule);color:var(--ink)
+}
+.grid.collections .tile .ar{
+ font-size:clamp(23px,2.7vw,34px);line-height:1.55;text-align:right;
+ color:var(--ink);background:none;overflow-wrap:anywhere
+}
+.grid.collections .tile h3,.lessonCard>strong,.item>strong,.item .row strong{
+ font-weight:600;color:var(--ink);text-decoration:underline;
+ text-decoration-color:var(--rule);text-underline-offset:4px
+}
+.grid.collections .tile small,.lessonCard small,.item small{color:var(--mute);font-weight:500}
+.grid.collections .tile::after,.lessonCard::after{
+ content:'→';position:absolute;right:8px;top:50%;transform:translateY(-50%);
+ color:var(--chapter);font:20px Georgia,serif
+}
+.grid.collections .tile:hover,.grid.collections .tile:focus-visible,
+ .lessonCard:hover,.lessonCard:focus-visible,a.item:hover,a.item:focus-visible{
+ background:var(--hover);text-decoration:none
+}
+.grid.collections .tile:hover h3,.lessonCard:hover>strong{text-decoration-color:var(--ink)}
+.lessonGuide{
+ background:var(--card);border:0;border-inline-start:4px solid var(--chapter);
+ padding:22px clamp(16px,3vw,30px);margin:22px 0 28px
+}
+.lessonGuide h2{color:var(--ink);font-size:25px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lessonGuide p{max-width:65ch;line-height:1.75;color:var(--ink)}
+.lessonGuide b[lang=ar]{font-size:1.45em;line-height:1.85;color:var(--ink)}
+.lessonReadings{border-top:1px solid var(--rule)}
+.lessonCard{position:relative;padding:16px 34px 16px 8px;border-bottom:1px solid var(--rule)}
+.lessonCard>strong{font:600 22px Georgia,serif}
+.lessonCard p{margin:5px 0;color:var(--mute)}
+.lessonCard .bookStats,.item .bookStats{max-width:340px;margin-top:8px}
+.bookStats .mixBar{height:5px;border-radius:2px}
+.bookStats .mixKey{font-size:11px;gap:4px 9px;color:var(--mute);flex-wrap:wrap}
+.bookStats .bandCaption{font-size:12px;color:var(--mute)}
+.lessonTopic{border-bottom-color:var(--rule)}
+.lessonTopic .lessonNumber,.indexNumber{color:var(--chapter);font-weight:700}
+.lessonTopic h2{font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.lessonTopic:hover,.lessonTopic:focus-visible{background:var(--hover)}
+#lessonIndex a[aria-current]{box-shadow:inset 3px 0 var(--chapter);color:var(--ink);font-weight:700}
+#lessonIndex li{border-color:var(--rule)}
+#lessonIndex li a:hover{background:var(--hover)}
+#readingLevels button[aria-pressed=true]{background:var(--accent);color:white}
+button:not(:disabled):hover,.btn:hover{filter:none;outline:1px solid var(--rule);outline-offset:1px}
+.lessonNav .btn,.pathChoices .btn{border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.practice fieldset{border-top:1px solid var(--rule)}
+@media(max-width:600px){
+ .grid.collections .tile{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:0 9px;padding:12px 23px 12px 0}
+ .grid.collections .tile .ar{font-size:21px}
+ .grid.collections .tile::after{right:2px;font-size:16px}
+ .lessonGuide{padding:14px 14px 14px 16px}
+}
+.lessonReadings .lessonCard{padding:16px 34px 16px 8px;border-bottom:1px solid var(--rule)}
+.lessonReadings a.lessonCard:focus-visible,.lessonReadings a.lessonCard:hover{background:var(--hover)}
+.bookStats .bandCaption,.bookStats .mixKey{font-size:13px}
+.naturalLine small,.literalLine summary,.practice legend{color:var(--ink)}
+body.dark{--label-ink:#b8dfbb}
+body:not(.dark){--label-ink:#205c46}
+.naturalLine small,.bandCaption,.indexHeading{color:var(--label-ink)}

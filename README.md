@@ -121,3 +121,7 @@ The lesson index appears beside the reading area on wide screens and as a disclo
 ## Study paths
 
 The library offers a beginner path through First lessons and A1–A2 stories, and an intermediate path to B1–B2 stories. Story filters can be shared using `#samples/beginner`, `#samples/intermediate` or an individual level. Clear the filter to browse every level. The lesson index appears only in First lessons and its readings. Run `python3 study_paths_test.py URL` against a local server for browser checks.
+
+## Reading appearance
+
+The textbook stylesheet provides high-contrast bilingual collection links, chapter headings, grammar notes and compact reading progress indicators. Both themes retain the existing vocabulary rating colours and reading controls.
